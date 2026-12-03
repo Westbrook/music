@@ -1980,7 +1980,7 @@
       <section
         class="chassis"
         aria-label="Interactive King 2B mute and pedal signal chain"
-        data-en-theme=${t.overdrive?`blue-note-overdrive`:`blue-note-sleeve`}
+        data-en-theme=${t.overdrive?`blue-note-cyan`:`blue-note-sleeve`}
         data-overdrive=${t.overdrive?`true`:`false`}
       >
         <div class="top-bar">
@@ -2077,13 +2077,13 @@
     }
 
     .cat-no {
-      font-family: var(--en-font-heading-small-family);
-      font-weight: 700;
-      font-size: 1.375rem;
-      line-height: 1;
+      font-family: var(--en-font-heading-medium-family);
+      font-weight: 800;
+      font-size: 2rem;
+      line-height: 0.9;
       color: var(--en-color-action-text);
       font-variant-numeric: tabular-nums;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.02em;
     }
 
     .meta-right {
@@ -2102,9 +2102,10 @@
     .title {
       margin: var(--en-space-2, 0.5rem) 0 0;
       font-family: var(--en-font-heading-small-family);
-      font-size: 1.25rem;
-      line-height: 1.22;
-      letter-spacing: -0.02em;
+      font-size: 1.5rem;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
       color: var(--en-color-text);
     }
 
@@ -2170,7 +2171,7 @@
               `:``}
         </div>
       </en-card>
-    `}};customElements.get(`wj-work-card`)||customElements.define(`wj-work-card`,Ha);var Ua=[116.54,110,103.83,98,92.5,87.31,82.41];function Wa(e){let t=new Float32Array(new ArrayBuffer(2048)),n=Math.PI/180;for(let r=0;r<512;r+=1){let i=r*2/512-1;t[r]=(3+e)*i*20*n/(Math.PI+e*Math.abs(i))}return t}var Ga=class{constructor(){this.ctx=null,this.activeStopTimer=null,this.activeNodes=[]}ensureContext(){if(typeof window>`u`)return null;let e=window.AudioContext||window.webkitAudioContext;return e?(this.ctx||=new e,this.ctx.state===`suspended`&&this.ctx.resume(),this.ctx):null}stop(){this.activeStopTimer!==null&&typeof window<`u`&&(window.clearTimeout(this.activeStopTimer),this.activeStopTimer=null);for(let e of this.activeNodes)try{`stop`in e&&typeof e.stop==`function`&&e.stop(),e.disconnect()}catch{}this.activeNodes=[]}playTestTone(e,t,n,r){let i=this.ensureContext();if(!i)return!1;this.stop();let a=i.currentTime,o=t===`bypass`?.95:1.45,s=Ua[Math.min(7,Math.max(1,Math.round(n)))-1],c=i.createOscillator();c.type=`sawtooth`,c.frequency.setValueAtTime(s*.96,a),c.frequency.exponentialRampToValueAtTime(s,a+.08),c.frequency.setValueAtTime(s,a+.55),c.frequency.exponentialRampToValueAtTime(s*1.122,a+.78);let l=i.createOscillator();l.type=`triangle`,l.frequency.setValueAtTime(s*2,a),l.frequency.setValueAtTime(s*2,a+.55),l.frequency.exponentialRampToValueAtTime(s*2*1.122,a+.78);let u=i.createGain();u.gain.setValueAtTime(.35,a);let d=i.createBiquadFilter();d.type=`lowpass`,d.frequency.setValueAtTime(340,a),d.frequency.exponentialRampToValueAtTime(1500,a+.14),d.frequency.exponentialRampToValueAtTime(980,a+o),d.Q.setValueAtTime(2.2,a);let f=i.createGain();f.gain.setValueAtTime(1e-4,a),f.gain.linearRampToValueAtTime(.26,a+.06),f.gain.setValueAtTime(.22,a+.65),f.gain.exponentialRampToValueAtTime(1e-4,a+o),c.connect(d),l.connect(u),u.connect(d),d.connect(f);let p=[c,l,u,d,f],m=f;if(e===`harmon`){let e=i.createBiquadFilter();e.type=`bandpass`,e.frequency.setValueAtTime(1450,a),e.Q.setValueAtTime(4.2,a);let t=i.createBiquadFilter();t.type=`peaking`,t.frequency.setValueAtTime(2800,a),t.gain.setValueAtTime(9,a),m.connect(e),e.connect(t),m=t,p.push(e,t)}else if(e===`plunger`){let e=i.createBiquadFilter();e.type=`bandpass`,e.Q.setValueAtTime(3.2,a),e.frequency.setValueAtTime(380,a),e.frequency.exponentialRampToValueAtTime(1550,a+.24),e.frequency.exponentialRampToValueAtTime(420,a+.52),e.frequency.exponentialRampToValueAtTime(1400,a+.78),m.connect(e),m=e,p.push(e)}else if(e===`cd-r`){let e=i.createDelay(.05);e.delayTime.setValueAtTime(.0045,a);let t=i.createGain();t.gain.setValueAtTime(.65,a);let n=i.createBiquadFilter();n.type=`highpass`,n.frequency.setValueAtTime(750,a);let r=i.createGain();r.gain.setValueAtTime(.85,a),m.connect(n),n.connect(r),n.connect(e),e.connect(t),t.connect(r),m=r,p.push(e,t,n,r)}else if(e===`chicago-stinger`){let e=i.createBiquadFilter();e.type=`peaking`,e.frequency.setValueAtTime(1950,a),e.Q.setValueAtTime(3,a),e.gain.setValueAtTime(10,a);let t=i.createBiquadFilter();t.type=`highpass`,t.frequency.setValueAtTime(240,a),m.connect(t),t.connect(e),m=e,p.push(t,e)}if(t===`boss-me-50`){let e=i.createWaveShaper();e.curve=Wa(70),e.oversample=`2x`;let t=i.createBiquadFilter();t.type=`lowpass`,t.frequency.setValueAtTime(2400,a);let n=i.createDelay(.6);n.delayTime.setValueAtTime(.24,a);let r=i.createGain();r.gain.setValueAtTime(.32,a);let o=i.createGain();o.gain.setValueAtTime(.45,a);let s=i.createGain();s.gain.setValueAtTime(.75,a),m.connect(e),e.connect(t),t.connect(s),t.connect(n),n.connect(r),r.connect(n),n.connect(o),o.connect(s),m=s,p.push(e,t,n,r,o,s)}else if(t===`particle-1`){let e=i.createGain(),t=i.createOscillator();t.type=`square`,t.frequency.setValueAtTime(11.5,a);let n=i.createGain();n.gain.setValueAtTime(.45,a),e.gain.setValueAtTime(.55,a),t.connect(n),n.connect(e.gain);let r=i.createDelay(.8);r.delayTime.setValueAtTime(.145,a);let s=i.createGain();s.gain.setValueAtTime(.52,a);let c=i.createGain();c.gain.setValueAtTime(.6,a);let l=i.createGain();l.gain.setValueAtTime(.8,a),m.connect(e),e.connect(l),e.connect(r),r.connect(s),s.connect(r),r.connect(c),c.connect(l),t.start(a),t.stop(a+o+.05),m=l,p.push(e,t,n,r,s,c,l)}let h=i.createGain();return h.gain.setValueAtTime(.85,a),m.connect(h),h.connect(i.destination),p.push(h),c.start(a),l.start(a),c.stop(a+o+.05),l.stop(a+o+.05),this.activeNodes=p,typeof window<`u`&&(this.activeStopTimer=window.setTimeout(()=>{this.stop(),r?.()},(o+.15)*1e3)),!0}dispose(){this.stop(),this.ctx&&=(this.ctx.close(),null)}},Ka=class{constructor(){this.activeTrack=new I.State(null),this.isPlaying=new I.State(!1),this.currentTime=new I.State(0),this.duration=new I.State(0),this.error=new I.State(``),this.snapshot=new I.Computed(()=>({activeTrack:this.activeTrack.get(),isPlaying:this.isPlaying.get(),currentTime:this.currentTime.get(),duration:this.duration.get(),error:this.error.get()})),this.audioEl=null,this.synth=null,this.listeners=new Set}subscribe(e){return this.listeners.add(e),()=>{this.listeners.delete(e)}}notify(){for(let e of this.listeners)e()}ensureAudioEl(){if(typeof window>`u`||typeof Audio>`u`)return null;if(!this.audioEl){let e=new Audio;e.preload=`metadata`,e.addEventListener(`timeupdate`,()=>{this.currentTime.set(e.currentTime||0),this.notify()}),e.addEventListener(`loadedmetadata`,()=>{this.duration.set(Number.isFinite(e.duration)?e.duration:0),this.notify()}),e.addEventListener(`ended`,()=>{this.isPlaying.set(!1),this.currentTime.set(0),this.notify()}),e.addEventListener(`pause`,()=>{this.activeTrack.get()?.kind===`clip`&&(this.isPlaying.set(!1),this.notify())}),e.addEventListener(`play`,()=>{this.activeTrack.get()?.kind===`clip`&&(this.isPlaying.set(!0),this.error.set(``),this.notify())}),e.addEventListener(`error`,()=>{this.activeTrack.get()?.kind===`clip`&&(this.isPlaying.set(!1),this.error.set(`Audio stream unavailable in this browser — use the MP3 link.`),this.notify())}),this.audioEl=e}return this.audioEl}pauseClipOnly(){this.audioEl&&!this.audioEl.paused&&this.audioEl.pause()}stopSynthOnly(){this.synth?.stop()}async playClip(e){this.error.set(``);let t=this.activeTrack.get();if(t?.id===e.id&&t.kind===`clip`){let e=this.ensureAudioEl();if(!e)return;if(this.isPlaying.get())e.pause(),this.isPlaying.set(!1),this.notify();else{this.stopSynthOnly();try{await e.play(),this.isPlaying.set(!0)}catch{this.isPlaying.set(!1),this.error.set(`Playback blocked — use the direct MP3 link.`)}this.notify()}return}this.stopSynthOnly(),this.pauseClipOnly(),this.activeTrack.set({id:e.id,title:e.title,subtitle:`${e.ensemble} · ${e.date} · ${e.venue}`,kind:`clip`,src:e.src}),this.currentTime.set(0),this.duration.set(0),this.notify();let n=this.ensureAudioEl();if(n){n.src=e.src,n.currentTime=0;try{await n.play(),this.isPlaying.set(!0)}catch{this.isPlaying.set(!1),this.error.set(`Playback blocked or unavailable — use the direct MP3 link.`)}this.notify()}}playSynth(e,t,n,r){if(this.activeTrack.get()?.kind===`synth`&&this.isPlaying.get())return this.stop(),!1;this.pauseClipOnly(),this.error.set(``),this.synth||=new Ga,this.activeTrack.set({id:`synth-${e}-${t}-${n}`,title:`King 2B Test Tone`,subtitle:r,kind:`synth`}),this.currentTime.set(0),this.duration.set(0);let i=this.synth.playTestTone(e,t,n,()=>{this.activeTrack.get()?.kind===`synth`&&(this.isPlaying.set(!1),this.notify())});return this.isPlaying.set(i),this.notify(),i}async togglePlayPause(){let e=this.activeTrack.get();if(!e)return;if(e.kind===`synth`){this.stop();return}let t=this.ensureAudioEl();if(t){if(this.isPlaying.get())t.pause(),this.isPlaying.set(!1);else{this.stopSynthOnly();try{await t.play(),this.isPlaying.set(!0)}catch{this.isPlaying.set(!1),this.error.set(`Playback blocked — use the direct MP3 link.`)}}this.notify()}}seek(e){let t=this.activeTrack.get();if(!t||t.kind!==`clip`||!this.audioEl)return;let n=this.duration.get(),r=Math.max(0,n>0?Math.min(n,e):e);this.audioEl.currentTime=r,this.currentTime.set(r),this.notify()}stop(){this.stopSynthOnly(),this.audioEl&&(this.audioEl.pause(),this.audioEl.currentTime=0),this.isPlaying.set(!1),this.currentTime.set(0),this.notify()}dispose(){this.stop(),this.synth?.dispose(),this.synth=null}};function qa(){return new Ka}var Ja=[`1st · B♭2 (116.5 Hz)`,`2nd · A2 (110.0 Hz)`,`3rd · A♭2 (103.8 Hz)`,`4th · G2 (98.0 Hz)`,`5th · G♭2 (92.5 Hz)`,`6th · F2 (87.3 Hz)`,`7th · E2 (82.4 Hz)`];function Ya(){let e=new I.State(`open-bell`),t=new I.State(`bypass`),n=new I.State(1),r=new I.State(`all`),i=new I.State(`full`),a=new I.State(`auto`),o=new I.State(null),s=new I.State(!1),c=new I.Computed(()=>{let t=e.get();return La.find(e=>e.id===t)??La[0]}),l=new I.Computed(()=>{let e=t.get();return $.find(t=>t.id===e)??$[0]});return{muteId:e,pedalId:t,slidePosition:n,activeCategory:r,bioView:i,appearance:a,selectedWorkId:o,contactOpen:s,currentMute:c,currentPedal:l,themeName:new I.Computed(()=>l.get().overdrive?`blue-note-overdrive`:`blue-note-sleeve`),filteredWorks:new I.Computed(()=>{let e=r.get();return e===`all`?Ra:Ra.filter(t=>t.categories.includes(e))}),selectedWork:new I.Computed(()=>{let e=o.get();return e?Ra.find(t=>t.id===e)??null:null}),slideNoteLabel:new I.Computed(()=>Ja[Math.min(7,Math.max(1,Math.round(n.get())))-1])}}var Xa=`color-scheme`,Za=[{value:`all`,label:`All Works`},{value:`albums`,label:`Albums`},{value:`solo`,label:`Solo & Notation`},{value:`ensembles`,label:`Ensembles`},{value:`live`,label:`Live Audio`}],Qa=class extends A{constructor(...e){super(...e),this.store=Ya(),this.audio=qa(),this.unsubscribeAudio=null,this.storageListener=null,this.contactSubmitted=!1}static{this.properties={contactSubmitted:{type:Boolean,state:!0}}}static{this.styles=O`
+    `}};customElements.get(`wj-work-card`)||customElements.define(`wj-work-card`,Ha);var Ua=[116.54,110,103.83,98,92.5,87.31,82.41];function Wa(e){let t=new Float32Array(new ArrayBuffer(2048)),n=Math.PI/180;for(let r=0;r<512;r+=1){let i=r*2/512-1;t[r]=(3+e)*i*20*n/(Math.PI+e*Math.abs(i))}return t}var Ga=class{constructor(){this.ctx=null,this.activeStopTimer=null,this.activeNodes=[]}ensureContext(){if(typeof window>`u`)return null;let e=window.AudioContext||window.webkitAudioContext;return e?(this.ctx||=new e,this.ctx.state===`suspended`&&this.ctx.resume(),this.ctx):null}stop(){this.activeStopTimer!==null&&typeof window<`u`&&(window.clearTimeout(this.activeStopTimer),this.activeStopTimer=null);for(let e of this.activeNodes)try{`stop`in e&&typeof e.stop==`function`&&e.stop(),e.disconnect()}catch{}this.activeNodes=[]}playTestTone(e,t,n,r){let i=this.ensureContext();if(!i)return!1;this.stop();let a=i.currentTime,o=t===`bypass`?.95:1.45,s=Ua[Math.min(7,Math.max(1,Math.round(n)))-1],c=i.createOscillator();c.type=`sawtooth`,c.frequency.setValueAtTime(s*.96,a),c.frequency.exponentialRampToValueAtTime(s,a+.08),c.frequency.setValueAtTime(s,a+.55),c.frequency.exponentialRampToValueAtTime(s*1.122,a+.78);let l=i.createOscillator();l.type=`triangle`,l.frequency.setValueAtTime(s*2,a),l.frequency.setValueAtTime(s*2,a+.55),l.frequency.exponentialRampToValueAtTime(s*2*1.122,a+.78);let u=i.createGain();u.gain.setValueAtTime(.35,a);let d=i.createBiquadFilter();d.type=`lowpass`,d.frequency.setValueAtTime(340,a),d.frequency.exponentialRampToValueAtTime(1500,a+.14),d.frequency.exponentialRampToValueAtTime(980,a+o),d.Q.setValueAtTime(2.2,a);let f=i.createGain();f.gain.setValueAtTime(1e-4,a),f.gain.linearRampToValueAtTime(.26,a+.06),f.gain.setValueAtTime(.22,a+.65),f.gain.exponentialRampToValueAtTime(1e-4,a+o),c.connect(d),l.connect(u),u.connect(d),d.connect(f);let p=[c,l,u,d,f],m=f;if(e===`harmon`){let e=i.createBiquadFilter();e.type=`bandpass`,e.frequency.setValueAtTime(1450,a),e.Q.setValueAtTime(4.2,a);let t=i.createBiquadFilter();t.type=`peaking`,t.frequency.setValueAtTime(2800,a),t.gain.setValueAtTime(9,a),m.connect(e),e.connect(t),m=t,p.push(e,t)}else if(e===`plunger`){let e=i.createBiquadFilter();e.type=`bandpass`,e.Q.setValueAtTime(3.2,a),e.frequency.setValueAtTime(380,a),e.frequency.exponentialRampToValueAtTime(1550,a+.24),e.frequency.exponentialRampToValueAtTime(420,a+.52),e.frequency.exponentialRampToValueAtTime(1400,a+.78),m.connect(e),m=e,p.push(e)}else if(e===`cd-r`){let e=i.createDelay(.05);e.delayTime.setValueAtTime(.0045,a);let t=i.createGain();t.gain.setValueAtTime(.65,a);let n=i.createBiquadFilter();n.type=`highpass`,n.frequency.setValueAtTime(750,a);let r=i.createGain();r.gain.setValueAtTime(.85,a),m.connect(n),n.connect(r),n.connect(e),e.connect(t),t.connect(r),m=r,p.push(e,t,n,r)}else if(e===`chicago-stinger`){let e=i.createBiquadFilter();e.type=`peaking`,e.frequency.setValueAtTime(1950,a),e.Q.setValueAtTime(3,a),e.gain.setValueAtTime(10,a);let t=i.createBiquadFilter();t.type=`highpass`,t.frequency.setValueAtTime(240,a),m.connect(t),t.connect(e),m=e,p.push(t,e)}if(t===`boss-me-50`){let e=i.createWaveShaper();e.curve=Wa(70),e.oversample=`2x`;let t=i.createBiquadFilter();t.type=`lowpass`,t.frequency.setValueAtTime(2400,a);let n=i.createDelay(.6);n.delayTime.setValueAtTime(.24,a);let r=i.createGain();r.gain.setValueAtTime(.32,a);let o=i.createGain();o.gain.setValueAtTime(.45,a);let s=i.createGain();s.gain.setValueAtTime(.75,a),m.connect(e),e.connect(t),t.connect(s),t.connect(n),n.connect(r),r.connect(n),n.connect(o),o.connect(s),m=s,p.push(e,t,n,r,o,s)}else if(t===`particle-1`){let e=i.createGain(),t=i.createOscillator();t.type=`square`,t.frequency.setValueAtTime(11.5,a);let n=i.createGain();n.gain.setValueAtTime(.45,a),e.gain.setValueAtTime(.55,a),t.connect(n),n.connect(e.gain);let r=i.createDelay(.8);r.delayTime.setValueAtTime(.145,a);let s=i.createGain();s.gain.setValueAtTime(.52,a);let c=i.createGain();c.gain.setValueAtTime(.6,a);let l=i.createGain();l.gain.setValueAtTime(.8,a),m.connect(e),e.connect(l),e.connect(r),r.connect(s),s.connect(r),r.connect(c),c.connect(l),t.start(a),t.stop(a+o+.05),m=l,p.push(e,t,n,r,s,c,l)}let h=i.createGain();return h.gain.setValueAtTime(.85,a),m.connect(h),h.connect(i.destination),p.push(h),c.start(a),l.start(a),c.stop(a+o+.05),l.stop(a+o+.05),this.activeNodes=p,typeof window<`u`&&(this.activeStopTimer=window.setTimeout(()=>{this.stop(),r?.()},(o+.15)*1e3)),!0}dispose(){this.stop(),this.ctx&&=(this.ctx.close(),null)}},Ka=class{constructor(){this.activeTrack=new I.State(null),this.isPlaying=new I.State(!1),this.currentTime=new I.State(0),this.duration=new I.State(0),this.error=new I.State(``),this.snapshot=new I.Computed(()=>({activeTrack:this.activeTrack.get(),isPlaying:this.isPlaying.get(),currentTime:this.currentTime.get(),duration:this.duration.get(),error:this.error.get()})),this.audioEl=null,this.synth=null,this.listeners=new Set}subscribe(e){return this.listeners.add(e),()=>{this.listeners.delete(e)}}notify(){for(let e of this.listeners)e()}ensureAudioEl(){if(typeof window>`u`||typeof Audio>`u`)return null;if(!this.audioEl){let e=new Audio;e.preload=`metadata`,e.addEventListener(`timeupdate`,()=>{this.currentTime.set(e.currentTime||0),this.notify()}),e.addEventListener(`loadedmetadata`,()=>{this.duration.set(Number.isFinite(e.duration)?e.duration:0),this.notify()}),e.addEventListener(`ended`,()=>{this.isPlaying.set(!1),this.currentTime.set(0),this.notify()}),e.addEventListener(`pause`,()=>{this.activeTrack.get()?.kind===`clip`&&(this.isPlaying.set(!1),this.notify())}),e.addEventListener(`play`,()=>{this.activeTrack.get()?.kind===`clip`&&(this.isPlaying.set(!0),this.error.set(``),this.notify())}),e.addEventListener(`error`,()=>{this.activeTrack.get()?.kind===`clip`&&(this.isPlaying.set(!1),this.error.set(`Audio stream unavailable in this browser — use the MP3 link.`),this.notify())}),this.audioEl=e}return this.audioEl}pauseClipOnly(){this.audioEl&&!this.audioEl.paused&&this.audioEl.pause()}stopSynthOnly(){this.synth?.stop()}async playClip(e){this.error.set(``);let t=this.activeTrack.get();if(t?.id===e.id&&t.kind===`clip`){let e=this.ensureAudioEl();if(!e)return;if(this.isPlaying.get())e.pause(),this.isPlaying.set(!1),this.notify();else{this.stopSynthOnly();try{await e.play(),this.isPlaying.set(!0)}catch{this.isPlaying.set(!1),this.error.set(`Playback blocked — use the direct MP3 link.`)}this.notify()}return}this.stopSynthOnly(),this.pauseClipOnly(),this.activeTrack.set({id:e.id,title:e.title,subtitle:`${e.ensemble} · ${e.date} · ${e.venue}`,kind:`clip`,src:e.src}),this.currentTime.set(0),this.duration.set(0),this.notify();let n=this.ensureAudioEl();if(n){n.src=e.src,n.currentTime=0;try{await n.play(),this.isPlaying.set(!0)}catch{this.isPlaying.set(!1),this.error.set(`Playback blocked or unavailable — use the direct MP3 link.`)}this.notify()}}playSynth(e,t,n,r){if(this.activeTrack.get()?.kind===`synth`&&this.isPlaying.get())return this.stop(),!1;this.pauseClipOnly(),this.error.set(``),this.synth||=new Ga,this.activeTrack.set({id:`synth-${e}-${t}-${n}`,title:`King 2B Test Tone`,subtitle:r,kind:`synth`}),this.currentTime.set(0),this.duration.set(0);let i=this.synth.playTestTone(e,t,n,()=>{this.activeTrack.get()?.kind===`synth`&&(this.isPlaying.set(!1),this.notify())});return this.isPlaying.set(i),this.notify(),i}async togglePlayPause(){let e=this.activeTrack.get();if(!e)return;if(e.kind===`synth`){this.stop();return}let t=this.ensureAudioEl();if(t){if(this.isPlaying.get())t.pause(),this.isPlaying.set(!1);else{this.stopSynthOnly();try{await t.play(),this.isPlaying.set(!0)}catch{this.isPlaying.set(!1),this.error.set(`Playback blocked — use the direct MP3 link.`)}}this.notify()}}seek(e){let t=this.activeTrack.get();if(!t||t.kind!==`clip`||!this.audioEl)return;let n=this.duration.get(),r=Math.max(0,n>0?Math.min(n,e):e);this.audioEl.currentTime=r,this.currentTime.set(r),this.notify()}stop(){this.stopSynthOnly(),this.audioEl&&(this.audioEl.pause(),this.audioEl.currentTime=0),this.isPlaying.set(!1),this.currentTime.set(0),this.notify()}dispose(){this.stop(),this.synth?.dispose(),this.synth=null}};function qa(){return new Ka}var Ja=[`1st · B♭2 (116.5 Hz)`,`2nd · A2 (110.0 Hz)`,`3rd · A♭2 (103.8 Hz)`,`4th · G2 (98.0 Hz)`,`5th · G♭2 (92.5 Hz)`,`6th · F2 (87.3 Hz)`,`7th · E2 (82.4 Hz)`];function Ya(){let e=new I.State(`open-bell`),t=new I.State(`bypass`),n=new I.State(1),r=new I.State(`all`),i=new I.State(`full`),a=new I.State(`auto`),o=new I.State(null),s=new I.State(!1),c=new I.Computed(()=>{let t=e.get();return La.find(e=>e.id===t)??La[0]}),l=new I.Computed(()=>{let e=t.get();return $.find(t=>t.id===e)??$[0]});return{muteId:e,pedalId:t,slidePosition:n,activeCategory:r,bioView:i,appearance:a,selectedWorkId:o,contactOpen:s,currentMute:c,currentPedal:l,themeName:new I.Computed(()=>l.get().overdrive?`blue-note-cyan`:`blue-note-sleeve`),filteredWorks:new I.Computed(()=>{let e=r.get();return e===`all`?Ra:Ra.filter(t=>t.categories.includes(e))}),selectedWork:new I.Computed(()=>{let e=o.get();return e?Ra.find(t=>t.id===e)??null:null}),slideNoteLabel:new I.Computed(()=>Ja[Math.min(7,Math.max(1,Math.round(n.get())))-1])}}var Xa=`color-scheme`,Za=[{value:`all`,label:`All Works`},{value:`albums`,label:`Albums`},{value:`solo`,label:`Solo & Notation`},{value:`ensembles`,label:`Ensembles`},{value:`live`,label:`Live Audio`}],Qa=class extends A{constructor(...e){super(...e),this.store=Ya(),this.audio=qa(),this.unsubscribeAudio=null,this.storageListener=null,this.contactSubmitted=!1}static{this.properties={contactSubmitted:{type:Boolean,state:!0}}}static{this.styles=O`
     :host {
       display: block;
       color: var(--en-color-text);
@@ -2186,7 +2187,6 @@
       padding: 0.5rem 0.875rem;
       background: var(--en-color-action);
       color: var(--en-color-on-action);
-      border-radius: var(--en-radius-control, 0.25rem);
       text-decoration: none;
       font-weight: 700;
     }
@@ -2196,18 +2196,18 @@
     }
 
     .shell {
-      max-width: 72rem;
+      max-width: 74rem;
       margin-inline: auto;
-      padding-inline: clamp(1rem, 3vw, 2rem);
+      padding-inline: clamp(1rem, 3vw, 2.25rem);
     }
 
     header.site-header {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: color-mix(in srgb, var(--en-color-canvas) 92%, transparent);
-      backdrop-filter: blur(10px);
-      border-bottom: 2px solid var(--en-color-text);
+      background: color-mix(in srgb, var(--en-color-canvas) 94%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--en-color-line);
     }
 
     .header-inner {
@@ -2216,36 +2216,35 @@
       align-items: center;
       justify-content: space-between;
       gap: var(--en-space-3, 0.75rem);
-      padding-block: 0.75rem;
+      padding-block: 0.65rem;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 0.625rem;
+      gap: 0.5rem;
       text-decoration: none;
       color: var(--en-color-text);
     }
 
-    .brand-mark {
+    .brand-oval {
       display: inline-grid;
       place-items: center;
-      width: 2rem;
-      height: 2rem;
-      background: var(--en-color-action);
-      color: var(--en-color-on-action);
-      font-family: var(--en-font-heading-small-family);
-      font-weight: 700;
-      font-size: 0.875rem;
-      letter-spacing: -0.02em;
-      border-radius: 2px;
+      padding: 0.125rem 0.55rem;
+      border: 1.5px solid var(--en-color-text);
+      border-radius: 9999px;
+      font-family: var(--en-font-code-family, ui-monospace, monospace);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
     }
 
     .brand-name {
       font-family: var(--en-font-heading-small-family);
-      font-weight: 700;
-      font-size: 1.0625rem;
-      letter-spacing: -0.02em;
+      font-weight: 800;
+      font-size: 1.1875rem;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
     }
 
     .nav-links {
@@ -2257,216 +2256,304 @@
 
     main {
       display: grid;
-      gap: clamp(3rem, 6vw, 4.75rem);
-      padding-block: clamp(1.5rem, 3.5vw, 2.75rem) clamp(3.5rem, 6vw, 5rem);
+      gap: clamp(3.5rem, 7vw, 5.5rem);
+      padding-block: clamp(1.5rem, 3vw, 2.75rem) clamp(4rem, 7vw, 6rem);
     }
 
     main > section {
       scroll-margin-top: 5rem;
     }
 
-    /* Reid Miles / Blue Note LP Jacket Hero */
-    .sleeve-hero {
+    /* Reid Miles / Blue Note Poster Hero
+     * Draws directly from Unity (split giant type + tumbling red circles),
+     * Destination... Out! (daring white space + tilted OUT! stamp + stacked red/black condensed type),
+     * Out to Lunch! (pipe-separated credit strip + oval catalog emblem + wide heavy quote + cyan panel),
+     * and Cafe Bohemia (edge-to-edge vermilion display energy).
+     */
+    .poster-hero {
+      position: relative;
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
-      border: 2px solid var(--en-color-text);
-      border-radius: var(--en-radius-container, 0.375rem);
-      overflow: hidden;
-      background: var(--en-color-surface);
+      gap: 0;
+      border-bottom: 2px solid var(--en-color-text);
+      padding-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
     }
 
-    @media (max-width: 820px) {
-      .sleeve-hero {
+    .poster-upper {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: start;
+      gap: 1.5rem;
+      padding-top: clamp(0.5rem, 2vw, 1.5rem);
+    }
+
+    @media (max-width: 720px) {
+      .poster-upper {
         grid-template-columns: 1fr;
       }
     }
 
-    .sleeve-cobalt {
-      background: #1455b0;
-      color: #ffffff;
-      padding: clamp(1.75rem, 4.5vw, 3.25rem);
-      display: grid;
-      align-content: space-between;
-      gap: 1.5rem;
-      position: relative;
-    }
-
-    .sleeve-top-strip {
+    .poster-stamps {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      font-family: var(--en-font-code-family, ui-monospace, monospace);
-      font-size: 0.8125rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.35);
-      padding-bottom: 0.75rem;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 1.25rem;
+      padding-top: 0.25rem;
     }
 
-    .sleeve-cobalt h1 {
+    @media (max-width: 720px) {
+      .poster-stamps {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    /* Delicate Out to Lunch! / Unity catalog badge */
+    .bn-emblem {
+      display: grid;
+      justify-items: end;
+      gap: 0.2rem;
+      font-family: var(--en-font-code-family, ui-monospace, monospace);
+      font-size: 0.6875rem;
+      letter-spacing: 0.08em;
+      color: var(--en-color-text-muted);
+    }
+
+    .bn-stereo-box {
+      border: 1px solid var(--en-color-text-muted);
+      padding: 0.1rem 0.4rem;
+      font-weight: 600;
+    }
+
+    .bn-oval-row {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .bn-oval {
+      border: 1px solid var(--en-color-text-muted);
+      border-radius: 9999px;
+      padding: 0.1rem 0.5rem;
+      font-weight: 600;
+    }
+
+    /* Destination... Out! playfully tilted stamp */
+    .tilted-stamp {
+      display: inline-grid;
+      justify-items: center;
+      gap: 0.25rem;
+      padding: 0.65rem 1rem;
+      background: var(--en-color-text);
+      color: var(--en-color-canvas);
+      transform: rotate(-11deg);
+      transform-origin: center;
+      box-shadow: 6px 6px 0 var(--en-color-action);
+    }
+
+    .tilted-stamp strong {
+      font-family: var(--en-font-heading-large-family);
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      line-height: 0.88;
+      letter-spacing: -0.02em;
+    }
+
+    .tilted-stamp span {
+      font-family: var(--en-font-code-family, ui-monospace, monospace);
+      font-size: 0.6875rem;
+      letter-spacing: 0.12em;
+    }
+
+    /* Unity + Cafe Bohemia + Destination... Out! monumental stacked typography */
+    .monumental-lockup {
+      display: grid;
+      gap: 0.15rem;
+    }
+
+    .word-row {
+      display: flex;
+      align-items: center;
+      gap: clamp(0.75rem, 2vw, 1.75rem);
+      flex-wrap: wrap;
+    }
+
+    .poster-hero h1 {
       margin: 0;
       font-family: var(--en-font-heading-large-family);
-      font-size: clamp(2.75rem, 6.5vw, 4.75rem);
-      line-height: 0.94;
-      letter-spacing: -0.04em;
-      color: #ffffff;
+      font-weight: 800;
+      font-size: clamp(4.25rem, 12.5vw, 9.75rem);
+      line-height: 0.82;
+      letter-spacing: -0.03em;
       text-transform: uppercase;
+      color: var(--en-color-text);
     }
 
-    .sleeve-cobalt .hero-lead {
+    .poster-surname {
+      display: block;
+      color: var(--en-color-action);
+    }
+
+    /* Unity's 4 tumbling vermilion circles */
+    .unity-dots {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.35rem;
+      align-self: center;
+      padding-block: 0.25rem;
+    }
+
+    .unity-dot {
+      width: clamp(1.25rem, 2.8vw, 2.35rem);
+      height: clamp(1.25rem, 2.8vw, 2.35rem);
+      border-radius: 9999px;
+      background: var(--en-color-action);
+    }
+
+    .unity-dot:nth-child(2) {
+      transform: translateX(22%);
+    }
+
+    .unity-dot:nth-child(3) {
+      transform: translateX(-18%);
+    }
+
+    .unity-dots[data-playing='true'] .unity-dot {
+      @media (prefers-reduced-motion: no-preference) {
+        animation: unity-pulse 1.1s ease-in-out infinite alternate;
+      }
+    }
+
+    .unity-dots[data-playing='true'] .unity-dot:nth-child(2) {
+      animation-delay: 0.18s;
+    }
+
+    .unity-dots[data-playing='true'] .unity-dot:nth-child(3) {
+      animation-delay: 0.36s;
+    }
+
+    .unity-dots[data-playing='true'] .unity-dot:nth-child(4) {
+      animation-delay: 0.54s;
+    }
+
+    @keyframes unity-pulse {
+      from {
+        transform: scale(0.88);
+        opacity: 0.85;
+      }
+      to {
+        transform: scale(1.06);
+        opacity: 1;
+      }
+    }
+
+    /* Out to Lunch! pipe-separated condensed credit strip */
+    .credit-strip {
+      margin-top: clamp(1.25rem, 2.5vw, 2rem);
+      padding-block: 0.6rem;
+      border-top: 1px solid var(--en-color-text);
+      border-bottom: 1px solid var(--en-color-text);
+      font-family: var(--en-font-heading-small-family);
+      font-weight: 700;
+      font-size: clamp(0.9375rem, 1.8vw, 1.25rem);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--en-color-text);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+    }
+
+    .credit-sep {
+      color: var(--en-color-action);
+      font-weight: 400;
+    }
+
+    /* Wide heavy 'OUT TO LUNCH!' contrast bar + cyan editorial strip */
+    .hero-bottom-band {
+      margin-top: 1.25rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 780px) {
+      .hero-bottom-band {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .wide-motto {
       margin: 0;
-      font-size: clamp(1.0625rem, 2vw, 1.25rem);
-      line-height: 1.5;
-      color: rgba(255, 255, 255, 0.92);
-      max-width: 36ch;
+      font-family: 'Syne', var(--en-font-heading-large-family);
+      font-weight: 800;
+      font-size: clamp(1.75rem, 4vw, 3rem);
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      color: var(--en-color-text);
     }
 
-    .sleeve-actions {
+    .hero-cta-col {
+      display: grid;
+      gap: 0.875rem;
+      justify-items: start;
+    }
+
+    .hero-lead {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.55;
+      color: var(--en-color-text-muted);
+    }
+
+    .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 0.75rem;
     }
 
-    .sleeve-art {
-      background: #101318;
-      color: #f4efe4;
-      padding: clamp(1.5rem, 3.5vw, 2.5rem);
-      display: grid;
-      place-items: center;
-      gap: 1.25rem;
-      position: relative;
-      border-inline-start: 2px solid var(--en-color-text);
-    }
-
-    @media (max-width: 820px) {
-      .sleeve-art {
-        border-inline-start: none;
-        border-top: 2px solid var(--en-color-text);
-      }
-    }
-
-    .vinyl-wrap {
-      width: min(16.5rem, 62vw);
-      aspect-ratio: 1;
-      border-radius: 9999px;
-      background:
-        repeating-radial-gradient(
-          circle at center,
-          rgba(255, 255, 255, 0.06) 0 1px,
-          transparent 1px 6px
-        ),
-        radial-gradient(circle at 30% 30%, #232a36 0%, #101318 65%);
-      border: 2px solid rgba(244, 239, 228, 0.25);
-      display: grid;
-      place-items: center;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
-    }
-
-    .vinyl-wrap[data-spinning='true'] {
-      @media (prefers-reduced-motion: no-preference) {
-        animation: lp-spin 9s linear infinite;
-      }
-    }
-
-    @keyframes lp-spin {
-      from {
-        transform: rotate(0deg);
-      }
-      to {
-        transform: rotate(360deg);
-      }
-    }
-
-    .vinyl-label {
-      width: 44%;
-      aspect-ratio: 1;
-      border-radius: 9999px;
-      background: conic-gradient(from 180deg, #1455b0 0 180deg, #f4efe4 180deg 360deg);
-      display: grid;
-      place-items: center;
-      position: relative;
-      border: 3px solid #f4efe4;
-      text-align: center;
-      padding: 0.5rem;
-    }
-
-    .vinyl-label-text {
-      font-family: var(--en-font-code-family, ui-monospace, monospace);
-      font-size: 0.625rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      color: #101318;
-      background: #f4efe4;
-      padding: 0.15rem 0.35rem;
-      border-radius: 2px;
-      transform: translateY(-1.2rem);
-    }
-
-    .vinyl-spindle {
-      position: absolute;
-      width: 0.75rem;
-      height: 0.75rem;
-      border-radius: 9999px;
-      background: #101318;
-      border: 2px solid #f4efe4;
-    }
-
-    .sleeve-caption {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-      font-family: var(--en-font-code-family, ui-monospace, monospace);
-      font-size: 0.75rem;
-      color: #c8d2e1;
-      border-top: 1px solid rgba(244, 239, 228, 0.2);
-      padding-top: 0.75rem;
-    }
-
-    /* Section Headings — Zero Eyebrows, Bold Blue Note Side Markers */
+    /* Section Headers — Zero Eyebrows, Bold Condensed Poster Rules */
     .section-head {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
+      align-items: flex-end;
       justify-content: space-between;
       gap: var(--en-space-3, 0.75rem);
       margin-bottom: var(--en-space-5, 1.25rem);
-      padding-bottom: 0.75rem;
+      padding-bottom: 0.65rem;
       border-bottom: 2px solid var(--en-color-text);
     }
 
     .heading-lockup {
       display: flex;
-      align-items: center;
-      gap: 0.875rem;
+      align-items: baseline;
+      gap: 0.75rem;
     }
 
-    .side-stamp {
-      display: inline-grid;
-      place-items: center;
-      padding: 0.25rem 0.6rem;
-      background: var(--en-color-action);
-      color: var(--en-color-on-action);
-      font-family: var(--en-font-code-family, ui-monospace, monospace);
-      font-weight: 700;
-      font-size: 0.8125rem;
-      letter-spacing: 0.04em;
-      border-radius: 2px;
+    .side-index {
+      font-family: var(--en-font-heading-medium-family);
+      font-weight: 800;
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      line-height: 1;
+      color: var(--en-color-action);
       font-variant-numeric: tabular-nums;
-      flex: none;
     }
 
     h2 {
       margin: 0;
       font-family: var(--en-font-heading-medium-family);
-      font-size: clamp(1.625rem, 3.2vw, 2.35rem);
-      line-height: 1.1;
-      letter-spacing: -0.03em;
+      font-weight: 800;
+      font-size: clamp(2rem, 4.5vw, 3.25rem);
+      line-height: 0.92;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
       color: var(--en-color-text);
     }
 
+    /* Cafe Bohemia Contact-Sheet Grid */
     .works-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(18.5rem, 1fr));
@@ -2476,8 +2563,7 @@
     .live-strip {
       margin-top: var(--en-space-6, 1.5rem);
       background: var(--en-color-surface);
-      border: 2px solid var(--en-color-line);
-      border-radius: var(--en-radius-container, 0.375rem);
+      border: 1px solid var(--en-color-line);
       padding: var(--en-space-5, 1.25rem);
       display: grid;
       gap: var(--en-space-3, 0.75rem);
@@ -2489,46 +2575,56 @@
       align-items: center;
       justify-content: space-between;
       gap: var(--en-space-2, 0.5rem);
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--en-color-line);
     }
 
     .live-strip h3 {
       margin: 0;
       font-family: var(--en-font-heading-small-family);
-      font-size: 1.125rem;
-      letter-spacing: -0.01em;
+      font-size: 1.375rem;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
     }
 
-    /* Hardware Spec Grid */
+    /* Hardware Modernist 3-Column Print Sheet */
     .hardware-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
-      gap: var(--en-space-4, 1rem);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border: 1px solid var(--en-color-line);
+      background: var(--en-color-line);
+      gap: 1px;
+    }
+
+    @media (max-width: 820px) {
+      .hardware-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .hardware-card {
       background: var(--en-color-surface);
-      border: 2px solid var(--en-color-line);
-      border-radius: var(--en-radius-container, 0.375rem);
       padding: var(--en-space-5, 1.25rem);
       display: grid;
       align-content: start;
-      gap: var(--en-space-3, 0.75rem);
+      gap: var(--en-space-4, 1rem);
     }
 
     .hardware-head {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: baseline;
       gap: 0.75rem;
       padding-bottom: 0.625rem;
-      border-bottom: 1px solid var(--en-color-line);
+      border-bottom: 2px solid var(--en-color-text);
     }
 
     .hardware-head h3 {
       margin: 0;
       font-family: var(--en-font-heading-small-family);
-      font-size: 1.1875rem;
-      letter-spacing: -0.02em;
+      font-size: 1.5rem;
+      text-transform: uppercase;
+      line-height: 1;
     }
 
     .hardware-code {
@@ -2543,24 +2639,24 @@
       padding: 0;
       list-style: none;
       display: grid;
-      gap: 0.875rem;
+      gap: 1rem;
     }
 
     .hardware-item-name {
       margin: 0;
       font-weight: 700;
-      font-size: 1rem;
+      font-size: 1.0625rem;
       color: var(--en-color-text);
     }
 
     .hardware-item-note {
       margin: 0.2rem 0 0;
       font-size: 0.875rem;
-      line-height: 1.48;
+      line-height: 1.5;
       color: var(--en-color-text-muted);
     }
 
-    /* Bio & Practice */
+    /* Asymmetric Editorial Bio & Practice Spread */
     .bio-prose {
       margin: 0;
       max-width: 66ch;
@@ -2578,15 +2674,14 @@
     .signal-block {
       background: var(--en-color-surface);
       border: 1px solid var(--en-color-line);
-      border-radius: var(--en-radius-container, 0.375rem);
       padding: var(--en-space-4, 1rem);
     }
 
     .signal-block-label {
       margin: 0 0 0.375rem;
       font-family: var(--en-font-heading-small-family);
-      font-size: 0.9375rem;
-      font-weight: 700;
+      font-size: 1.125rem;
+      text-transform: uppercase;
       color: var(--en-color-action-text);
     }
 
@@ -2613,8 +2708,7 @@
 
     .notation-card {
       background: var(--en-color-surface);
-      border: 2px solid var(--en-color-line);
-      border-radius: var(--en-radius-container, 0.375rem);
+      border: 1px solid var(--en-color-line);
       padding: var(--en-space-5, 1.25rem);
       display: grid;
       gap: var(--en-space-3, 0.75rem);
@@ -2623,7 +2717,9 @@
     .notation-card h3 {
       margin: 0;
       font-family: var(--en-font-heading-small-family);
-      font-size: 1.25rem;
+      font-size: 1.625rem;
+      text-transform: uppercase;
+      line-height: 1;
     }
 
     .notation-card p {
@@ -2637,7 +2733,6 @@
       grid-template-columns: repeat(3, 1fr);
       gap: 0.5rem;
       padding: var(--en-space-3, 0.75rem);
-      border-radius: var(--en-radius-control, 0.25rem);
       background: var(--en-color-surface-subtle);
       border: 1px dashed var(--en-color-boundary);
       font-family: var(--en-font-code-family, ui-monospace, monospace);
@@ -2693,7 +2788,8 @@
     .drawer-heading {
       margin: 0 0 0.35rem;
       font-family: var(--en-font-heading-small-family);
-      font-size: 0.9375rem;
+      font-size: 1.0625rem;
+      text-transform: uppercase;
       color: var(--en-color-action-text);
     }
 
@@ -2725,7 +2821,7 @@
         <a class="skip-link" href="#main-content">Skip to content</a>
         <div class="shell header-inner">
           <a class="brand" href="#top">
-            <span class="brand-mark" aria-hidden="true">WJ</span>
+            <span class="brand-oval" aria-hidden="true">2006</span>
             <span class="brand-name">Westbrook Johnson</span>
           </a>
 
@@ -2751,42 +2847,70 @@
       </header>
 
       <main id="main-content" class="shell">
-        <section id="top" class="sleeve-hero" aria-labelledby="hero-heading">
-          <div class="sleeve-cobalt">
-            <div class="sleeve-top-strip">
-              <span>WJ · BLP 2006</span>
-              <span>BROOKLYN, NY</span>
+        <section id="top" class="poster-hero" aria-labelledby="hero-heading">
+          <div class="poster-upper">
+            <div class="monumental-lockup">
+              <h1 id="hero-heading">
+                <span class="word-row">
+                  <span>WESTBROOK</span>
+                  <span
+                    class="unity-dots"
+                    data-playing=${i.isPlaying?`true`:`false`}
+                    aria-hidden="true"
+                  >
+                    <span class="unity-dot"></span>
+                    <span class="unity-dot"></span>
+                    <span class="unity-dot"></span>
+                    <span class="unity-dot"></span>
+                  </span>
+                </span>
+                <span class="poster-surname">JOHNSON</span>
+              </h1>
             </div>
 
-            <div>
-              <h1 id="hero-heading">Westbrook<br />Johnson</h1>
-            </div>
+            <div class="poster-stamps" aria-hidden="true">
+              <div class="bn-emblem">
+                <span class="bn-stereo-box">STEREO · BROOKLYN</span>
+                <div class="bn-oval-row">
+                  <span class="bn-oval">2006</span>
+                  <span>TROMBONE</span>
+                </div>
+              </div>
 
-            <p class="hero-lead">
-              Trombone deconstructed tone by tone — King 2B brass, traditional &amp; improvised
-              mutes, guitar pedals, and unrepeatable ensemble improvisation.
-            </p>
-
-            <div class="sleeve-actions">
-              <en-button variant="secondary" @click=${()=>this.scrollToSection(`listen`)}>
-                Spin Recordings
-              </en-button>
-              <en-button variant="secondary" @click=${()=>this.scrollToSection(`bench`)}>
-                Try the Mute Bench
-              </en-button>
+              <div class="tilted-stamp">
+                <strong>OUT!</strong>
+                <span>KING 2B · LIVE</span>
+              </div>
             </div>
           </div>
 
-          <div class="sleeve-art" aria-hidden="true">
-            <div class="vinyl-wrap" data-spinning=${i.isPlaying?`true`:`false`}>
-              <div class="vinyl-label">
-                <span class="vinyl-label-text">KING 2B</span>
-                <span class="vinyl-spindle"></span>
+          <div class="credit-strip" aria-label="Instrument and rig credits">
+            <span>KING 2B TROMBONE</span>
+            <span class="credit-sep" aria-hidden="true">|</span>
+            <span>GIDDINGS CHUBASCO</span>
+            <span class="credit-sep" aria-hidden="true">|</span>
+            <span>HARMON · PLUNGER · CD-R · CHICAGO STINGER</span>
+            <span class="credit-sep" aria-hidden="true">|</span>
+            <span>BOSS ME-50</span>
+            <span class="credit-sep" aria-hidden="true">|</span>
+            <span>RED PANDA PARTICLE 1</span>
+          </div>
+
+          <div class="hero-bottom-band">
+            <p class="wide-motto">‘TONE BY TONE!’</p>
+            <div class="hero-cta-col">
+              <p class="hero-lead">
+                Deconstructing the trombone with traditional &amp; improvised mutes, guitar
+                effects pedals, written scores, and unrepeatable Brooklyn ensemble improvisation.
+              </p>
+              <div class="hero-actions">
+                <en-button variant="primary" @click=${()=>this.scrollToSection(`listen`)}>
+                  Spin Recordings
+                </en-button>
+                <en-button variant="secondary" @click=${()=>this.scrollToSection(`bench`)}>
+                  Try the Mute Bench
+                </en-button>
               </div>
-            </div>
-            <div class="sleeve-caption">
-              <span>33⅓ RPM · STEREO</span>
-              <span>MUTES + PEDALS</span>
             </div>
           </div>
         </section>
@@ -2794,10 +2918,10 @@
         <section id="bench" aria-labelledby="bench-heading">
           <div class="section-head">
             <div class="heading-lockup">
-              <span class="side-stamp">A1</span>
+              <span class="side-index">A1</span>
               <h2 id="bench-heading">Soundcheck Bench</h2>
             </div>
-            <en-badge variant="accent">Interactive Rig</en-badge>
+            <en-badge variant="accent">King 2B · Live DSP</en-badge>
           </div>
 
           <wj-signal-chain
@@ -2816,7 +2940,7 @@
         <section id="listen" aria-labelledby="listen-heading">
           <div class="section-head">
             <div class="heading-lockup">
-              <span class="side-stamp">A2</span>
+              <span class="side-index">A2</span>
               <h2 id="listen-heading">Recorded &amp; Live Works</h2>
             </div>
 
@@ -2865,7 +2989,7 @@
         <section id="rig" aria-labelledby="rig-heading">
           <div class="section-head">
             <div class="heading-lockup">
-              <span class="side-stamp">B1</span>
+              <span class="side-index">B1</span>
               <h2 id="rig-heading">The Hardware</h2>
             </div>
             <en-button size="small" variant="secondary" @click=${()=>this.scrollToSection(`bench`)}>
@@ -2896,7 +3020,7 @@
         <section id="about" aria-labelledby="about-heading">
           <div class="section-head">
             <div class="heading-lockup">
-              <span class="side-stamp">B2</span>
+              <span class="side-index">B2</span>
               <h2 id="about-heading">Tone by Tone</h2>
             </div>
 
