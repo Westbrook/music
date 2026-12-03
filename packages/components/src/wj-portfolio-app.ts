@@ -1081,6 +1081,21 @@ export class WjPortfolioApp extends LitElement {
     this.requestUpdate();
   }
 
+  private closeContactDrawer(): void {
+    this.store.contactOpen.set(false);
+    this.requestUpdate();
+  }
+
+  private triggerContactSubmit(): void {
+    const form = this.renderRoot.querySelector<HTMLFormElement>('#booking-form');
+    if (!form) return;
+    if (typeof form.requestSubmit === 'function') {
+      form.requestSubmit();
+    } else {
+      form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    }
+  }
+
   private handleContactDrawerChange(event: Event): void {
     const custom = event as CustomEvent<{ proposed?: boolean; open?: boolean }>;
     const nextOpen = custom.detail?.proposed ?? custom.detail?.open;
@@ -1093,11 +1108,30 @@ export class WjPortfolioApp extends LitElement {
   private handleContactSubmit(event: SubmitEvent): void {
     event.preventDefault();
     const form = event.currentTarget as HTMLFormElement;
-    const data = new FormData(form);
-    const body = new URLSearchParams();
-    for (const [key, value] of data.entries()) {
-      body.append(key, String(value));
+    const fields = Array.from(
+      form.querySelectorAll<HTMLElement & { name?: string; value?: string }>(
+        'en-text-field, en-textarea',
+      ),
+    );
+
+    for (const field of fields) {
+      const nativeControl = field.shadowRoot?.querySelector<HTMLInputElement | HTMLTextAreaElement>(
+        'input, textarea',
+      );
+      if (nativeControl && !nativeControl.reportValidity()) {
+        return;
+      }
     }
+
+    const body = new URLSearchParams();
+    body.set('form-name', 'booking');
+    for (const field of fields) {
+      const name = field.getAttribute('name') ?? field.name;
+      if (name) {
+        body.set(name, String(field.value ?? ''));
+      }
+    }
+
     if (typeof fetch !== 'undefined') {
       void fetch('/', {
         method: 'POST',
@@ -1109,6 +1143,7 @@ export class WjPortfolioApp extends LitElement {
     }
     this.contactSubmitted = true;
     form.reset();
+    this.requestUpdate();
   }
 
   private scrollToSection(id: string): void {
@@ -1572,19 +1607,14 @@ export class WjPortfolioApp extends LitElement {
                 <p class="drawer-prose">
                   Thanks for reaching out — Westbrook will get back to you soon.
                 </p>
-                <en-button
-                  variant="secondary"
-                  @click=${() => {
-                    this.store.contactOpen.set(false);
-                    this.requestUpdate();
-                  }}
-                >
-                  Close
-                </en-button>
               </div>
+              <en-button slot="footer" variant="secondary" @click=${this.closeContactDrawer}>
+                Close
+              </en-button>
             `
           : html`
               <form
+                id="booking-form"
                 class="contact-form"
                 name="booking"
                 method="POST"
@@ -1612,8 +1642,13 @@ export class WjPortfolioApp extends LitElement {
                   required
                   placeholder="Tell me about the gig, recording session, or project..."
                 ></en-textarea>
-                <en-button variant="primary" type="submit">Send Inquiry</en-button>
               </form>
+              <en-button slot="footer" variant="secondary" @click=${this.closeContactDrawer}>
+                Cancel
+              </en-button>
+              <en-button slot="footer" variant="primary" @click=${this.triggerContactSubmit}>
+                Send Inquiry
+              </en-button>
             `}
       </en-drawer>
     `;

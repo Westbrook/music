@@ -102,6 +102,16 @@ test.describe('Westbrook Johnson Blue Note artist portfolio', () => {
     await linerSheet.getByRole('button', { name: /Live at Super Happy Fun Land/i }).click();
     await expect(linerSheet.locator('.typo-plate')).toBeVisible();
     await expect(linerSheet.locator('wj-audio-clip')).toHaveCount(11);
+
+    // Booking & Inquiries drawer: footer Send Inquiry validates and submits form
+    await page.getByRole('button', { name: 'Send an Inquiry' }).click();
+    const drawer = page.locator('en-drawer');
+    await drawer.getByLabel('Your name').fill('Alex Rivera');
+    await drawer.getByLabel('Email').fill('alex@example.com');
+    await drawer.getByLabel('Message').fill('Interested in booking a Brooklyn trio set.');
+    await drawer.getByRole('button', { name: 'Send Inquiry' }).click();
+    await expect(drawer.getByText('Message Sent')).toBeVisible();
+    await drawer.locator('en-button[slot="footer"]', { hasText: 'Close' }).click();
   });
 
   test('toggles appearance & mood picker behind native popover with light-dismiss, full-width mobile nav-links, 70px mobile player, and passes axe audit', async ({
