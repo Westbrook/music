@@ -1,10 +1,13 @@
 import { Signal } from 'signal-polyfill';
 import {
+  MUTE_SPECS,
   MUSICAL_WORKS,
-  SIGNAL_MODES,
+  PEDAL_SPECS,
+  type MuteId,
+  type MuteSpec,
   type MusicalWork,
-  type SignalMode,
-  type SignalModeId,
+  type PedalId,
+  type PedalSpec,
   type WorkCategory,
 } from '../data/catalog.js';
 
@@ -12,15 +15,17 @@ export type AppearanceMode = 'auto' | 'light' | 'dark';
 export type BioViewMode = 'full' | 'deconstructed';
 
 export interface PortfolioStore {
-  readonly signalMode: Signal.State<SignalModeId>;
+  readonly muteId: Signal.State<MuteId>;
+  readonly pedalId: Signal.State<PedalId>;
   readonly slidePosition: Signal.State<number>;
   readonly activeCategory: Signal.State<WorkCategory>;
   readonly bioView: Signal.State<BioViewMode>;
   readonly appearance: Signal.State<AppearanceMode>;
   readonly selectedWorkId: Signal.State<string | null>;
   readonly contactOpen: Signal.State<boolean>;
-  readonly currentSignal: Signal.Computed<SignalMode>;
-  readonly themeName: Signal.Computed<'brass-stompbox' | 'stompbox-overdrive'>;
+  readonly currentMute: Signal.Computed<MuteSpec>;
+  readonly currentPedal: Signal.Computed<PedalSpec>;
+  readonly themeName: Signal.Computed<'blue-note-sleeve' | 'blue-note-overdrive'>;
   readonly filteredWorks: Signal.Computed<readonly MusicalWork[]>;
   readonly selectedWork: Signal.Computed<MusicalWork | null>;
   readonly slideNoteLabel: Signal.Computed<string>;
@@ -37,7 +42,8 @@ const SLIDE_POSITIONS = [
 ] as const;
 
 export function createPortfolioStore(): PortfolioStore {
-  const signalMode = new Signal.State<SignalModeId>('open-bell');
+  const muteId = new Signal.State<MuteId>('open-bell');
+  const pedalId = new Signal.State<PedalId>('bypass');
   const slidePosition = new Signal.State<number>(1);
   const activeCategory = new Signal.State<WorkCategory>('all');
   const bioView = new Signal.State<BioViewMode>('full');
@@ -45,13 +51,18 @@ export function createPortfolioStore(): PortfolioStore {
   const selectedWorkId = new Signal.State<string | null>(null);
   const contactOpen = new Signal.State<boolean>(false);
 
-  const currentSignal = new Signal.Computed<SignalMode>(() => {
-    const id = signalMode.get();
-    return SIGNAL_MODES.find((mode) => mode.id === id) ?? SIGNAL_MODES[0];
+  const currentMute = new Signal.Computed<MuteSpec>(() => {
+    const id = muteId.get();
+    return MUTE_SPECS.find((m) => m.id === id) ?? MUTE_SPECS[0];
   });
 
-  const themeName = new Signal.Computed<'brass-stompbox' | 'stompbox-overdrive'>(() =>
-    currentSignal.get().overdrive ? 'stompbox-overdrive' : 'brass-stompbox',
+  const currentPedal = new Signal.Computed<PedalSpec>(() => {
+    const id = pedalId.get();
+    return PEDAL_SPECS.find((p) => p.id === id) ?? PEDAL_SPECS[0];
+  });
+
+  const themeName = new Signal.Computed<'blue-note-sleeve' | 'blue-note-overdrive'>(() =>
+    currentPedal.get().overdrive ? 'blue-note-overdrive' : 'blue-note-sleeve',
   );
 
   const filteredWorks = new Signal.Computed<readonly MusicalWork[]>(() => {
@@ -74,14 +85,16 @@ export function createPortfolioStore(): PortfolioStore {
   });
 
   return {
-    signalMode,
+    muteId,
+    pedalId,
     slidePosition,
     activeCategory,
     bioView,
     appearance,
     selectedWorkId,
     contactOpen,
-    currentSignal,
+    currentMute,
+    currentPedal,
     themeName,
     filteredWorks,
     selectedWork,

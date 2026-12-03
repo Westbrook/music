@@ -1,18 +1,39 @@
 import { describe, expect, it } from 'vitest';
-import { MUSICAL_WORKS } from '../../packages/components/src/data/catalog.js';
+import { createAudioManager } from '../../packages/components/src/audio/audio-manager.js';
+import {
+  ALL_LIVE_CLIPS,
+  HARDWARE_RIG,
+  MUSICAL_WORKS,
+} from '../../packages/components/src/data/catalog.js';
 import { createPortfolioStore } from '../../packages/components/src/state/portfolio-state.js';
 
-describe('Portfolio signal state', () => {
-  it('derives overdrive theme name when fuzz-delay is active', () => {
+describe('Portfolio signal state & central audio manager', () => {
+  it('derives overdrive theme name when a guitar pedal is engaged', () => {
     const store = createPortfolioStore();
-    expect(store.themeName.get()).toBe('brass-stompbox');
+    expect(store.themeName.get()).toBe('blue-note-sleeve');
 
-    store.signalMode.set('fuzz-delay');
-    expect(store.currentSignal.get().overdrive).toBe(true);
-    expect(store.themeName.get()).toBe('stompbox-overdrive');
+    store.muteId.set('cd-r');
+    expect(store.currentMute.get().label).toBe('CD-R');
+    expect(store.themeName.get()).toBe('blue-note-sleeve');
 
-    store.signalMode.set('harmon');
-    expect(store.themeName.get()).toBe('brass-stompbox');
+    store.pedalId.set('particle-1');
+    expect(store.currentPedal.get().label).toBe('Red Panda Particle 1');
+    expect(store.themeName.get()).toBe('blue-note-overdrive');
+
+    store.pedalId.set('bypass');
+    expect(store.themeName.get()).toBe('blue-note-sleeve');
+  });
+
+  it('includes all documented hardware items in the rig catalog', () => {
+    const allNames = HARDWARE_RIG.flatMap((g) => g.items.map((i) => i.name));
+    expect(allNames).toContain('King 2B');
+    expect(allNames).toContain('Giddings Chubasco Small Bore with Dragon’s Breath');
+    expect(allNames).toContain('Harmon');
+    expect(allNames).toContain('Plunger');
+    expect(allNames).toContain('CD-R');
+    expect(allNames).toContain('Chicago Stinger');
+    expect(allNames).toContain('Boss ME-50');
+    expect(allNames).toContain('Red Panda Particle 1');
   });
 
   it('filters musical works by category', () => {
@@ -25,21 +46,27 @@ describe('Portfolio signal state', () => {
     expect(albums.every((w) => w.categories.includes('albums'))).toBe(true);
   });
 
-  it('resolves selected work and slide position note labels', () => {
-    const store = createPortfolioStore();
-    expect(store.selectedWork.get()).toBeNull();
+  it('tracks a single active audio track in CentralAudioManager', async () => {
+    const manager = createAudioManager();
+    expect(manager.snapshot.get().activeTrack).toBeNull();
 
-    store.selectedWorkId.set('kwj-can-we-go-back');
-    expect(store.selectedWork.get()?.title).toBe('Can We Go Back Where We Began?');
+    await manager.playClip(ALL_LIVE_CLIPS[0]);
+    expect(manager.snapshot.get().activeTrack?.id).toBe(ALL_LIVE_CLIPS[0].id);
 
-    store.slidePosition.set(7);
-    expect(store.slideNoteLabel.get()).toContain('7th');
+    await manager.playClip(ALL_LIVE_CLIPS[1]);
+    expect(manager.snapshot.get().activeTrack?.id).toBe(ALL_LIVE_CLIPS[1].id);
+
+    manager.playSynth('chicago-stinger', 'boss-me-50', 3, 'Chicago Stinger → Boss ME-50');
+    expect(manager.snapshot.get().activeTrack?.kind).toBe('synth');
+
+    manager.stop();
+    expect(manager.snapshot.get().isPlaying).toBe(false);
   });
 
   it('isolates state across store instances for SSR safety', () => {
     const a = createPortfolioStore();
     const b = createPortfolioStore();
-    a.signalMode.set('plunger');
-    expect(b.signalMode.get()).toBe('open-bell');
+    a.muteId.set('plunger');
+    expect(b.muteId.get()).toBe('open-bell');
   });
 });

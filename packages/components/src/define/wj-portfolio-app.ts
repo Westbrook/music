@@ -11,6 +11,7 @@ import '@en-reve/elements/define/slider.js';
 import '@en-reve/elements/define/text-field.js';
 import '@en-reve/elements/define/textarea.js';
 import './wj-audio-clip.js';
+import './wj-now-playing.js';
 import './wj-signal-chain.js';
 import './wj-work-card.js';
 import { WjPortfolioApp } from '../wj-portfolio-app.js';

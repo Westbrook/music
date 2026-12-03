@@ -1,12 +1,19 @@
 import { LitElement, css, html } from 'lit';
 import {
+  ALL_LIVE_CLIPS,
   ARTIST_BIO_FULL,
   BIO_SIGNAL_BLOCKS,
+  HARDWARE_RIG,
   MUSIC_EXTERNAL_LINKS,
-  MUSICAL_WORKS,
-  type SignalModeId,
+  type AudioClipRef,
+  type MuteId,
+  type PedalId,
   type WorkCategory,
 } from './data/catalog.js';
+import {
+  createAudioManager,
+  type CentralAudioManager,
+} from './audio/audio-manager.js';
 import {
   createPortfolioStore,
   type AppearanceMode,
@@ -26,6 +33,8 @@ const CATEGORY_OPTIONS: readonly { value: WorkCategory; label: string }[] = [
 
 export class WjPortfolioApp extends LitElement {
   private readonly store: PortfolioStore = createPortfolioStore();
+  private readonly audio: CentralAudioManager = createAudioManager();
+  private unsubscribeAudio: (() => void) | null = null;
   private storageListener: ((e: StorageEvent) => void) | null = null;
   private contactSubmitted = false;
 
@@ -49,9 +58,9 @@ export class WjPortfolioApp extends LitElement {
       padding: 0.5rem 0.875rem;
       background: var(--en-color-action);
       color: var(--en-color-on-action);
-      border-radius: var(--en-radius-control, 0.375rem);
+      border-radius: var(--en-radius-control, 0.25rem);
       text-decoration: none;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .skip-link:focus {
@@ -59,7 +68,7 @@ export class WjPortfolioApp extends LitElement {
     }
 
     .shell {
-      max-width: 70rem;
+      max-width: 72rem;
       margin-inline: auto;
       padding-inline: clamp(1rem, 3vw, 2rem);
     }
@@ -68,9 +77,9 @@ export class WjPortfolioApp extends LitElement {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: color-mix(in srgb, var(--en-color-canvas) 90%, transparent);
+      background: color-mix(in srgb, var(--en-color-canvas) 92%, transparent);
       backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--en-color-line);
+      border-bottom: 2px solid var(--en-color-text);
     }
 
     .header-inner {
@@ -79,30 +88,36 @@ export class WjPortfolioApp extends LitElement {
       align-items: center;
       justify-content: space-between;
       gap: var(--en-space-3, 0.75rem);
-      padding-block: var(--en-space-3, 0.75rem);
+      padding-block: 0.75rem;
     }
 
     .brand {
       display: inline-flex;
-      align-items: baseline;
+      align-items: center;
       gap: 0.625rem;
       text-decoration: none;
       color: var(--en-color-text);
+    }
+
+    .brand-mark {
+      display: inline-grid;
+      place-items: center;
+      width: 2rem;
+      height: 2rem;
+      background: var(--en-color-action);
+      color: var(--en-color-on-action);
+      font-family: var(--en-font-heading-small-family);
+      font-weight: 700;
+      font-size: 0.875rem;
+      letter-spacing: -0.02em;
+      border-radius: 2px;
     }
 
     .brand-name {
       font-family: var(--en-font-heading-small-family);
       font-weight: 700;
       font-size: 1.0625rem;
-      letter-spacing: -0.01em;
-    }
-
-    .brand-tag {
-      font-family: var(--en-font-code-family, ui-monospace, monospace);
-      font-size: 0.75rem;
-      color: var(--en-color-action-text);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
+      letter-spacing: -0.02em;
     }
 
     .nav-links {
@@ -114,119 +129,213 @@ export class WjPortfolioApp extends LitElement {
 
     main {
       display: grid;
-      gap: clamp(3rem, 6vw, 5rem);
-      padding-block: clamp(2rem, 5vw, 4rem) clamp(3.5rem, 7vw, 5.5rem);
+      gap: clamp(3rem, 6vw, 4.75rem);
+      padding-block: clamp(1.5rem, 3.5vw, 2.75rem) clamp(3.5rem, 6vw, 5rem);
     }
 
     main > section {
       scroll-margin-top: 5rem;
     }
 
-    .hero {
+    /* Reid Miles / Blue Note LP Jacket Hero */
+    .sleeve-hero {
       display: grid;
-      gap: var(--en-space-6, 1.5rem);
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
+      border: 2px solid var(--en-color-text);
+      border-radius: var(--en-radius-container, 0.375rem);
+      overflow: hidden;
+      background: var(--en-color-surface);
     }
 
-    .hero-copy {
-      display: grid;
-      gap: var(--en-space-3, 0.75rem);
-      max-width: 48rem;
+    @media (max-width: 820px) {
+      .sleeve-hero {
+        grid-template-columns: 1fr;
+      }
     }
 
-    .eyebrow {
-      margin: 0;
+    .sleeve-cobalt {
+      background: #1455b0;
+      color: #ffffff;
+      padding: clamp(1.75rem, 4.5vw, 3.25rem);
+      display: grid;
+      align-content: space-between;
+      gap: 1.5rem;
+      position: relative;
+    }
+
+    .sleeve-top-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
       font-family: var(--en-font-code-family, ui-monospace, monospace);
       font-size: 0.8125rem;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      color: var(--en-color-action-text);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+      padding-bottom: 0.75rem;
     }
 
-    h1 {
+    .sleeve-cobalt h1 {
       margin: 0;
       font-family: var(--en-font-heading-large-family);
-      font-size: clamp(2.5rem, 6vw, 4.25rem);
-      line-height: 1.04;
-      letter-spacing: -0.03em;
-      color: var(--en-color-text);
+      font-size: clamp(2.75rem, 6.5vw, 4.75rem);
+      line-height: 0.94;
+      letter-spacing: -0.04em;
+      color: #ffffff;
+      text-transform: uppercase;
     }
 
-    .hero-lead {
+    .sleeve-cobalt .hero-lead {
       margin: 0;
-      font-size: clamp(1.125rem, 2.2vw, 1.375rem);
+      font-size: clamp(1.0625rem, 2vw, 1.25rem);
       line-height: 1.5;
-      color: var(--en-color-text-muted);
-      max-width: 42rem;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 36ch;
     }
 
-    .hero-actions {
+    .sleeve-actions {
       display: flex;
       flex-wrap: wrap;
-      gap: var(--en-space-3, 0.75rem);
-      margin-top: var(--en-space-1, 0.25rem);
+      gap: 0.75rem;
     }
 
+    .sleeve-art {
+      background: #101318;
+      color: #f4efe4;
+      padding: clamp(1.5rem, 3.5vw, 2.5rem);
+      display: grid;
+      place-items: center;
+      gap: 1.25rem;
+      position: relative;
+      border-inline-start: 2px solid var(--en-color-text);
+    }
+
+    @media (max-width: 820px) {
+      .sleeve-art {
+        border-inline-start: none;
+        border-top: 2px solid var(--en-color-text);
+      }
+    }
+
+    .vinyl-wrap {
+      width: min(16.5rem, 62vw);
+      aspect-ratio: 1;
+      border-radius: 9999px;
+      background:
+        repeating-radial-gradient(
+          circle at center,
+          rgba(255, 255, 255, 0.06) 0 1px,
+          transparent 1px 6px
+        ),
+        radial-gradient(circle at 30% 30%, #232a36 0%, #101318 65%);
+      border: 2px solid rgba(244, 239, 228, 0.25);
+      display: grid;
+      place-items: center;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+    }
+
+    .vinyl-wrap[data-spinning='true'] {
+      @media (prefers-reduced-motion: no-preference) {
+        animation: lp-spin 9s linear infinite;
+      }
+    }
+
+    @keyframes lp-spin {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .vinyl-label {
+      width: 44%;
+      aspect-ratio: 1;
+      border-radius: 9999px;
+      background: conic-gradient(from 180deg, #1455b0 0 180deg, #f4efe4 180deg 360deg);
+      display: grid;
+      place-items: center;
+      position: relative;
+      border: 3px solid #f4efe4;
+      text-align: center;
+      padding: 0.5rem;
+    }
+
+    .vinyl-label-text {
+      font-family: var(--en-font-code-family, ui-monospace, monospace);
+      font-size: 0.625rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: #101318;
+      background: #f4efe4;
+      padding: 0.15rem 0.35rem;
+      border-radius: 2px;
+      transform: translateY(-1.2rem);
+    }
+
+    .vinyl-spindle {
+      position: absolute;
+      width: 0.75rem;
+      height: 0.75rem;
+      border-radius: 9999px;
+      background: #101318;
+      border: 2px solid #f4efe4;
+    }
+
+    .sleeve-caption {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: var(--en-font-code-family, ui-monospace, monospace);
+      font-size: 0.75rem;
+      color: #c8d2e1;
+      border-top: 1px solid rgba(244, 239, 228, 0.2);
+      padding-top: 0.75rem;
+    }
+
+    /* Section Headings — Zero Eyebrows, Bold Blue Note Side Markers */
     .section-head {
       display: flex;
       flex-wrap: wrap;
-      align-items: flex-end;
+      align-items: center;
       justify-content: space-between;
       gap: var(--en-space-3, 0.75rem);
       margin-bottom: var(--en-space-5, 1.25rem);
+      padding-bottom: 0.75rem;
+      border-bottom: 2px solid var(--en-color-text);
     }
 
-    .section-kicker {
-      margin: 0 0 0.25rem;
+    .heading-lockup {
+      display: flex;
+      align-items: center;
+      gap: 0.875rem;
+    }
+
+    .side-stamp {
+      display: inline-grid;
+      place-items: center;
+      padding: 0.25rem 0.6rem;
+      background: var(--en-color-action);
+      color: var(--en-color-on-action);
       font-family: var(--en-font-code-family, ui-monospace, monospace);
-      font-size: 0.75rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--en-color-action-text);
+      font-weight: 700;
+      font-size: 0.8125rem;
+      letter-spacing: 0.04em;
+      border-radius: 2px;
+      font-variant-numeric: tabular-nums;
+      flex: none;
     }
 
     h2 {
       margin: 0;
       font-family: var(--en-font-heading-medium-family);
-      font-size: clamp(1.625rem, 3.2vw, 2.25rem);
-      line-height: 1.18;
-      letter-spacing: -0.02em;
-      color: var(--en-color-text);
-    }
-
-    .bio-prose {
-      margin: 0;
-      max-width: 64ch;
-      font-size: 1.0625rem;
-      line-height: 1.72;
-      color: var(--en-color-text);
-    }
-
-    .signal-blocks {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
-      gap: var(--en-space-3, 0.75rem);
-    }
-
-    .signal-block {
-      background: var(--en-color-surface);
-      border: 1px solid var(--en-color-line);
-      border-radius: var(--en-radius-container, 0.75rem);
-      padding: var(--en-space-4, 1rem);
-    }
-
-    .signal-block-label {
-      margin: 0 0 0.375rem;
-      font-family: var(--en-font-code-family, ui-monospace, monospace);
-      font-size: 0.75rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--en-color-action-text);
-    }
-
-    .signal-block-value {
-      margin: 0;
-      font-size: 0.9375rem;
-      line-height: 1.5;
+      font-size: clamp(1.625rem, 3.2vw, 2.35rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
       color: var(--en-color-text);
     }
 
@@ -239,8 +348,8 @@ export class WjPortfolioApp extends LitElement {
     .live-strip {
       margin-top: var(--en-space-6, 1.5rem);
       background: var(--en-color-surface);
-      border: 1px solid var(--en-color-line);
-      border-radius: var(--en-radius-container, 0.75rem);
+      border: 2px solid var(--en-color-line);
+      border-radius: var(--en-radius-container, 0.375rem);
       padding: var(--en-space-5, 1.25rem);
       display: grid;
       gap: var(--en-space-3, 0.75rem);
@@ -258,9 +367,110 @@ export class WjPortfolioApp extends LitElement {
       margin: 0;
       font-family: var(--en-font-heading-small-family);
       font-size: 1.125rem;
+      letter-spacing: -0.01em;
+    }
+
+    /* Hardware Spec Grid */
+    .hardware-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+      gap: var(--en-space-4, 1rem);
+    }
+
+    .hardware-card {
+      background: var(--en-color-surface);
+      border: 2px solid var(--en-color-line);
+      border-radius: var(--en-radius-container, 0.375rem);
+      padding: var(--en-space-5, 1.25rem);
+      display: grid;
+      align-content: start;
+      gap: var(--en-space-3, 0.75rem);
+    }
+
+    .hardware-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      padding-bottom: 0.625rem;
+      border-bottom: 1px solid var(--en-color-line);
+    }
+
+    .hardware-head h3 {
+      margin: 0;
+      font-family: var(--en-font-heading-small-family);
+      font-size: 1.1875rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hardware-code {
+      font-family: var(--en-font-code-family, ui-monospace, monospace);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--en-color-action-text);
+    }
+
+    .hardware-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 0.875rem;
+    }
+
+    .hardware-item-name {
+      margin: 0;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--en-color-text);
+    }
+
+    .hardware-item-note {
+      margin: 0.2rem 0 0;
+      font-size: 0.875rem;
+      line-height: 1.48;
+      color: var(--en-color-text-muted);
+    }
+
+    /* Bio & Practice */
+    .bio-prose {
+      margin: 0;
+      max-width: 66ch;
+      font-size: 1.0625rem;
+      line-height: 1.72;
+      color: var(--en-color-text);
+    }
+
+    .signal-blocks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+      gap: var(--en-space-3, 0.75rem);
+    }
+
+    .signal-block {
+      background: var(--en-color-surface);
+      border: 1px solid var(--en-color-line);
+      border-radius: var(--en-radius-container, 0.375rem);
+      padding: var(--en-space-4, 1rem);
+    }
+
+    .signal-block-label {
+      margin: 0 0 0.375rem;
+      font-family: var(--en-font-heading-small-family);
+      font-size: 0.9375rem;
+      font-weight: 700;
+      color: var(--en-color-action-text);
+    }
+
+    .signal-block-value {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.5;
+      color: var(--en-color-text);
     }
 
     .practice-grid {
+      margin-top: var(--en-space-6, 1.5rem);
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
       gap: var(--en-space-5, 1.25rem);
@@ -275,8 +485,8 @@ export class WjPortfolioApp extends LitElement {
 
     .notation-card {
       background: var(--en-color-surface);
-      border: 1px solid var(--en-color-line);
-      border-radius: var(--en-radius-container, 0.75rem);
+      border: 2px solid var(--en-color-line);
+      border-radius: var(--en-radius-container, 0.375rem);
       padding: var(--en-space-5, 1.25rem);
       display: grid;
       gap: var(--en-space-3, 0.75rem);
@@ -299,7 +509,7 @@ export class WjPortfolioApp extends LitElement {
       grid-template-columns: repeat(3, 1fr);
       gap: 0.5rem;
       padding: var(--en-space-3, 0.75rem);
-      border-radius: var(--en-radius-control, 0.375rem);
+      border-radius: var(--en-radius-control, 0.25rem);
       background: var(--en-color-surface-subtle);
       border: 1px dashed var(--en-color-boundary);
       font-family: var(--en-font-code-family, ui-monospace, monospace);
@@ -309,7 +519,7 @@ export class WjPortfolioApp extends LitElement {
     }
 
     footer.site-footer {
-      border-top: 1px solid var(--en-color-line);
+      border-top: 2px solid var(--en-color-text);
       background: var(--en-color-surface);
       padding-block: clamp(2rem, 4vw, 3rem);
     }
@@ -352,6 +562,13 @@ export class WjPortfolioApp extends LitElement {
       color: var(--en-color-text-muted);
     }
 
+    .drawer-heading {
+      margin: 0 0 0.35rem;
+      font-family: var(--en-font-heading-small-family);
+      font-size: 0.9375rem;
+      color: var(--en-color-action-text);
+    }
+
     .drawer-prose {
       margin: 0;
       line-height: 1.6;
@@ -379,6 +596,9 @@ export class WjPortfolioApp extends LitElement {
 
   override connectedCallback(): void {
     super.connectedCallback();
+    this.unsubscribeAudio = this.audio.subscribe(() => {
+      this.requestUpdate();
+    });
     if (typeof window !== 'undefined') {
       this.syncInitialAppearance();
       this.storageListener = (event: StorageEvent) => {
@@ -392,6 +612,9 @@ export class WjPortfolioApp extends LitElement {
 
   override disconnectedCallback(): void {
     super.disconnectedCallback();
+    this.unsubscribeAudio?.();
+    this.unsubscribeAudio = null;
+    this.audio.dispose();
     if (typeof window !== 'undefined' && this.storageListener) {
       window.removeEventListener('storage', this.storageListener);
       this.storageListener = null;
@@ -422,10 +645,17 @@ export class WjPortfolioApp extends LitElement {
     }
   }
 
+  private readChangeValue(event: Event): string | undefined {
+    const custom = event as CustomEvent<{ proposed?: string; value?: string }>;
+    return (
+      custom.detail?.proposed ??
+      custom.detail?.value ??
+      (event.target as HTMLElement & { value?: string }).value
+    );
+  }
+
   private handleAppearanceChange(event: Event): void {
-    const custom = event as CustomEvent<{ value?: string }>;
-    const raw =
-      custom.detail?.value ?? (event.target as HTMLElement & { value?: string }).value;
+    const raw = this.readChangeValue(event);
     if (raw !== 'auto' && raw !== 'light' && raw !== 'dark') return;
     this.store.appearance.set(raw);
     this.applyDocumentAppearance(raw);
@@ -441,8 +671,13 @@ export class WjPortfolioApp extends LitElement {
     this.requestUpdate();
   }
 
-  private handleSignalChange(event: CustomEvent<{ mode: SignalModeId }>): void {
-    this.store.signalMode.set(event.detail.mode);
+  private handleMuteChange(event: CustomEvent<{ mute: MuteId }>): void {
+    this.store.muteId.set(event.detail.mute);
+    this.requestUpdate();
+  }
+
+  private handlePedalChange(event: CustomEvent<{ pedal: PedalId }>): void {
+    this.store.pedalId.set(event.detail.pedal);
     this.requestUpdate();
   }
 
@@ -451,19 +686,35 @@ export class WjPortfolioApp extends LitElement {
     this.requestUpdate();
   }
 
+  private handlePlaySynth(
+    event: CustomEvent<{ mute: MuteId; pedal: PedalId; slidePosition: number }>,
+  ): void {
+    const mute = this.store.currentMute.get();
+    const pedal = this.store.currentPedal.get();
+    const subtitle = `${mute.label} → ${pedal.label} · ${this.store.slideNoteLabel.get()}`;
+    this.audio.playSynth(event.detail.mute, event.detail.pedal, event.detail.slidePosition, subtitle);
+  }
+
+  private handlePlayClip(event: CustomEvent<{ clip: AudioClipRef }>): void {
+    void this.audio.playClip(event.detail.clip);
+  }
+
+  private handleSpinDefault(): void {
+    const first = ALL_LIVE_CLIPS[0];
+    if (first) {
+      void this.audio.playClip(first);
+    }
+  }
+
   private handleBioViewChange(event: Event): void {
-    const custom = event as CustomEvent<{ value?: string }>;
-    const raw =
-      custom.detail?.value ?? (event.target as HTMLElement & { value?: string }).value;
+    const raw = this.readChangeValue(event);
     if (raw !== 'full' && raw !== 'deconstructed') return;
     this.store.bioView.set(raw as BioViewMode);
     this.requestUpdate();
   }
 
   private handleCategoryChange(event: Event): void {
-    const custom = event as CustomEvent<{ value?: string }>;
-    const raw =
-      custom.detail?.value ?? (event.target as HTMLElement & { value?: string }).value;
+    const raw = this.readChangeValue(event);
     if (!raw) return;
     this.store.activeCategory.set(raw as WorkCategory);
     this.requestUpdate();
@@ -475,8 +726,9 @@ export class WjPortfolioApp extends LitElement {
   }
 
   private handleLinerDrawerChange(event: Event): void {
-    const custom = event as CustomEvent<{ open?: boolean }>;
-    if (custom.detail && custom.detail.open === false) {
+    const custom = event as CustomEvent<{ proposed?: boolean; open?: boolean }>;
+    const nextOpen = custom.detail?.proposed ?? custom.detail?.open;
+    if (nextOpen === false) {
       this.store.selectedWorkId.set(null);
       this.requestUpdate();
     }
@@ -489,8 +741,9 @@ export class WjPortfolioApp extends LitElement {
   }
 
   private handleContactDrawerChange(event: Event): void {
-    const custom = event as CustomEvent<{ open?: boolean }>;
-    if (custom.detail && custom.detail.open === false) {
+    const custom = event as CustomEvent<{ proposed?: boolean; open?: boolean }>;
+    const nextOpen = custom.detail?.proposed ?? custom.detail?.open;
+    if (nextOpen === false) {
       this.store.contactOpen.set(false);
       this.requestUpdate();
     }
@@ -523,26 +776,27 @@ export class WjPortfolioApp extends LitElement {
   }
 
   override render() {
-    const activeSignal = this.store.currentSignal.get();
     const filteredWorks = this.store.filteredWorks.get();
     const selectedWork = this.store.selectedWork.get();
     const bioView = this.store.bioView.get();
     const appearance = this.store.appearance.get();
-    const liveClips = MUSICAL_WORKS.find((w) => w.id === 'transparency-kestra')?.audioClips ?? [];
+    const audioSnap = this.audio.snapshot.get();
+    const synthPlaying = audioSnap.activeTrack?.kind === 'synth' && audioSnap.isPlaying;
 
     return html`
       <header class="site-header">
         <a class="skip-link" href="#main-content">Skip to content</a>
         <div class="shell header-inner">
           <a class="brand" href="#top">
+            <span class="brand-mark" aria-hidden="true">WJ</span>
             <span class="brand-name">Westbrook Johnson</span>
-            <span class="brand-tag">Trombone</span>
           </a>
 
           <nav class="nav-links" aria-label="Primary">
-            <en-link href="#about" size="small">About</en-link>
-            <en-link href="#listen" size="small">Listen</en-link>
-            <en-link href="#practice" size="small">Scores &amp; Rig</en-link>
+            <en-link href="#bench" size="small">Soundcheck</en-link>
+            <en-link href="#listen" size="small">Works</en-link>
+            <en-link href="#rig" size="small">Hardware</en-link>
+            <en-link href="#about" size="small">Bio &amp; Scores</en-link>
             <en-link href="#connect" size="small">Connect</en-link>
           </nav>
 
@@ -554,43 +808,170 @@ export class WjPortfolioApp extends LitElement {
           >
             <en-segmented-item value="auto" label="Auto">Auto</en-segmented-item>
             <en-segmented-item value="light" label="Daylight">Daylight</en-segmented-item>
-            <en-segmented-item value="dark" label="Club">Club</en-segmented-item>
+            <en-segmented-item value="dark" label="Midnight">Midnight</en-segmented-item>
           </en-segmented-control>
         </div>
       </header>
 
       <main id="main-content" class="shell">
-        <section id="top" class="hero" aria-labelledby="hero-heading">
-          <div class="hero-copy">
-            <p class="eyebrow">Trombone · Mutes · Pedals · Brooklyn, NY</p>
-            <h1 id="hero-heading">Westbrook Johnson</h1>
+        <section id="top" class="sleeve-hero" aria-labelledby="hero-heading">
+          <div class="sleeve-cobalt">
+            <div class="sleeve-top-strip">
+              <span>WJ · BLP 2006</span>
+              <span>BROOKLYN, NY</span>
+            </div>
+
+            <div>
+              <h1 id="hero-heading">Westbrook<br />Johnson</h1>
+            </div>
+
             <p class="hero-lead">
-              Deconstructing the trombone tone by tone — traditional and improvised mutes,
-              guitar effects pedals, written scores, and unrepeatable ensemble improvisation.
+              Trombone deconstructed tone by tone — King 2B brass, traditional &amp; improvised
+              mutes, guitar pedals, and unrepeatable ensemble improvisation.
             </p>
-            <div class="hero-actions">
-              <en-button variant="primary" @click=${() => this.scrollToSection('listen')}>
-                Listen to Recordings
+
+            <div class="sleeve-actions">
+              <en-button variant="secondary" @click=${() => this.scrollToSection('listen')}>
+                Spin Recordings
               </en-button>
-              <en-button variant="secondary" @click=${this.openContactDrawer}>
-                Booking &amp; Inquiries
+              <en-button variant="secondary" @click=${() => this.scrollToSection('bench')}>
+                Try the Mute Bench
               </en-button>
             </div>
           </div>
 
+          <div class="sleeve-art" aria-hidden="true">
+            <div class="vinyl-wrap" data-spinning=${audioSnap.isPlaying ? 'true' : 'false'}>
+              <div class="vinyl-label">
+                <span class="vinyl-label-text">KING 2B</span>
+                <span class="vinyl-spindle"></span>
+              </div>
+            </div>
+            <div class="sleeve-caption">
+              <span>33⅓ RPM · STEREO</span>
+              <span>MUTES + PEDALS</span>
+            </div>
+          </div>
+        </section>
+
+        <section id="bench" aria-labelledby="bench-heading">
+          <div class="section-head">
+            <div class="heading-lockup">
+              <span class="side-stamp">A1</span>
+              <h2 id="bench-heading">Soundcheck Bench</h2>
+            </div>
+            <en-badge variant="accent">Interactive Rig</en-badge>
+          </div>
+
           <wj-signal-chain
-            .mode=${activeSignal.id}
+            .mute=${this.store.muteId.get()}
+            .pedal=${this.store.pedalId.get()}
             .slidePosition=${this.store.slidePosition.get()}
             .slideNoteLabel=${this.store.slideNoteLabel.get()}
-            @wj-signal-change=${this.handleSignalChange}
+            .synthPlaying=${synthPlaying}
+            @wj-mute-change=${this.handleMuteChange}
+            @wj-pedal-change=${this.handlePedalChange}
             @wj-slide-change=${this.handleSlideChange}
+            @wj-play-synth=${this.handlePlaySynth}
           ></wj-signal-chain>
+        </section>
+
+        <section id="listen" aria-labelledby="listen-heading">
+          <div class="section-head">
+            <div class="heading-lockup">
+              <span class="side-stamp">A2</span>
+              <h2 id="listen-heading">Recorded &amp; Live Works</h2>
+            </div>
+
+            <en-segmented-control
+              size="small"
+              label="Filter musical works"
+              .value=${this.store.activeCategory.get()}
+              @en-change=${this.handleCategoryChange}
+            >
+              ${CATEGORY_OPTIONS.map(
+                (opt) => html`
+                  <en-segmented-item value=${opt.value} label=${opt.label}>
+                    ${opt.label}
+                  </en-segmented-item>
+                `,
+              )}
+            </en-segmented-control>
+          </div>
+
+          <div
+            class="works-grid"
+            @wj-open-liner-notes=${this.handleOpenLinerNotes}
+          >
+            ${filteredWorks.map(
+              (work) => html`<wj-work-card .work=${work}></wj-work-card>`,
+            )}
+          </div>
+
+          ${ALL_LIVE_CLIPS.length > 0
+            ? html`
+                <div
+                  class="live-strip"
+                  aria-label="Live audio excerpts"
+                  @wj-play-clip=${this.handlePlayClip}
+                >
+                  <div class="live-strip-head">
+                    <h3>Live NYC Excerpts · transparency kestra</h3>
+                    <en-badge variant="accent">Direct Audio</en-badge>
+                  </div>
+                  ${ALL_LIVE_CLIPS.map(
+                    (clip) => html`
+                      <wj-audio-clip
+                        .clip=${clip}
+                        ?active=${audioSnap.activeTrack?.id === clip.id}
+                        ?playing=${audioSnap.activeTrack?.id === clip.id && audioSnap.isPlaying}
+                      ></wj-audio-clip>
+                    `,
+                  )}
+                </div>
+              `
+            : ''}
+        </section>
+
+        <section id="rig" aria-labelledby="rig-heading">
+          <div class="section-head">
+            <div class="heading-lockup">
+              <span class="side-stamp">B1</span>
+              <h2 id="rig-heading">The Hardware</h2>
+            </div>
+            <en-button size="small" variant="secondary" @click=${() => this.scrollToSection('bench')}>
+              Audition on Bench ↑
+            </en-button>
+          </div>
+
+          <div class="hardware-grid">
+            ${HARDWARE_RIG.map(
+              (group) => html`
+                <article class="hardware-card">
+                  <div class="hardware-head">
+                    <h3>${group.category}</h3>
+                    <span class="hardware-code">${group.code}</span>
+                  </div>
+                  <ul class="hardware-list">
+                    ${group.items.map(
+                      (item) => html`
+                        <li>
+                          <p class="hardware-item-name">${item.name}</p>
+                          <p class="hardware-item-note">${item.note}</p>
+                        </li>
+                      `,
+                    )}
+                  </ul>
+                </article>
+              `,
+            )}
+          </div>
         </section>
 
         <section id="about" aria-labelledby="about-heading">
           <div class="section-head">
-            <div>
-              <p class="section-kicker">Biography</p>
+            <div class="heading-lockup">
+              <span class="side-stamp">B2</span>
               <h2 id="about-heading">Tone by Tone</h2>
             </div>
 
@@ -621,69 +1002,6 @@ export class WjPortfolioApp extends LitElement {
                   )}
                 </div>
               `}
-        </section>
-
-        <section id="listen" aria-labelledby="listen-heading">
-          <div class="section-head">
-            <div>
-              <p class="section-kicker">Discography &amp; Ensembles</p>
-              <h2 id="listen-heading">Recorded &amp; Live Works</h2>
-            </div>
-
-            <en-segmented-control
-              size="small"
-              label="Filter musical works"
-              .value=${this.store.activeCategory.get()}
-              @en-change=${this.handleCategoryChange}
-            >
-              ${CATEGORY_OPTIONS.map(
-                (opt) => html`
-                  <en-segmented-item value=${opt.value} label=${opt.label}>
-                    ${opt.label}
-                  </en-segmented-item>
-                `,
-              )}
-            </en-segmented-control>
-          </div>
-
-          <div
-            class="works-grid"
-            @wj-open-liner-notes=${this.handleOpenLinerNotes}
-          >
-            ${filteredWorks.map(
-              (work) => html`<wj-work-card .work=${work}></wj-work-card>`,
-            )}
-          </div>
-
-          ${liveClips.length > 0
-            ? html`
-                <div class="live-strip" aria-label="Live audio excerpts">
-                  <div class="live-strip-head">
-                    <h3>Quick Listen · Live NYC Excerpts (transparency kestra)</h3>
-                    <en-badge variant="accent">Direct Audio</en-badge>
-                  </div>
-                  ${liveClips.map(
-                    (clip) => html`
-                      <wj-audio-clip
-                        title=${clip.title}
-                        date=${clip.date}
-                        venue=${clip.venue}
-                        src=${clip.src}
-                      ></wj-audio-clip>
-                    `,
-                  )}
-                </div>
-              `
-            : ''}
-        </section>
-
-        <section id="practice" aria-labelledby="practice-heading">
-          <div class="section-head">
-            <div>
-              <p class="section-kicker">Written &amp; Improvised</p>
-              <h2 id="practice-heading">Scores &amp; Sonic Practice</h2>
-            </div>
-          </div>
 
           <div class="practice-grid">
             <article class="notation-card">
@@ -710,10 +1028,10 @@ export class WjPortfolioApp extends LitElement {
                 heading-level="3"
               >
                 <p>
-                  From traditional harmon, cup, and plunger mutes to improvised acoustic
-                  attachments and guitar effects pedals, Westbrook strips brass tone down to
-                  breath, overtones, and attack — then reassembles it into live, unrepeatable
-                  textures.
+                  From a King 2B and Giddings Chubasco mouthpiece through Harmon, Plunger,
+                  CD-R, and Chicago Stinger mutes into a Boss ME-50 and Red Panda Particle 1,
+                  Westbrook strips brass tone down to breath, overtones, and attack — then
+                  reassembles it into live, unrepeatable textures.
                 </p>
               </en-accordion-item>
               <en-accordion-item
@@ -749,10 +1067,7 @@ export class WjPortfolioApp extends LitElement {
       <footer id="connect" class="site-footer">
         <div class="shell footer-inner">
           <div class="footer-top">
-            <div>
-              <p class="section-kicker">Brooklyn, NY</p>
-              <h2>Booking, Ensembles &amp; Collaborations</h2>
-            </div>
+            <h2>Booking, Ensembles &amp; Collaborations</h2>
             <en-button variant="primary" @click=${this.openContactDrawer}>
               Send an Inquiry
             </en-button>
@@ -774,10 +1089,18 @@ export class WjPortfolioApp extends LitElement {
           </div>
 
           <p class="footer-meta">
-            Westbrook Johnson · Trombone, Mutes &amp; Pedals · Brooklyn, NY
+            Westbrook Johnson · King 2B Trombone, Mutes &amp; Pedals · Brooklyn, NY
           </p>
         </div>
       </footer>
+
+      <wj-now-playing
+        .snapshot=${audioSnap}
+        @wj-audio-toggle=${() => void this.audio.togglePlayPause()}
+        @wj-audio-stop=${() => this.audio.stop()}
+        @wj-audio-seek=${(e: CustomEvent<{ seconds: number }>) => this.audio.seek(e.detail.seconds)}
+        @wj-audio-spin-default=${this.handleSpinDefault}
+      ></wj-now-playing>
 
       <en-drawer
         placement="end"
@@ -790,14 +1113,14 @@ export class WjPortfolioApp extends LitElement {
       >
         ${selectedWork
           ? html`
-              <div class="drawer-stack">
+              <div class="drawer-stack" @wj-play-clip=${this.handlePlayClip}>
                 <p class="drawer-meta">${selectedWork.role}</p>
                 <p class="drawer-prose">${selectedWork.linerNotes}</p>
 
                 ${selectedWork.personnel
                   ? html`
                       <div>
-                        <p class="section-kicker">Personnel</p>
+                        <h3 class="drawer-heading">Personnel</h3>
                         <p class="drawer-prose">${selectedWork.personnel}</p>
                       </div>
                     `
@@ -805,7 +1128,7 @@ export class WjPortfolioApp extends LitElement {
                 ${selectedWork.tracks?.length
                   ? html`
                       <div>
-                        <p class="section-kicker">Tracklist</p>
+                        <h3 class="drawer-heading">Tracklist</h3>
                         <ol class="track-list">
                           ${selectedWork.tracks.map((track) => html`<li>${track}</li>`)}
                         </ol>
@@ -815,14 +1138,14 @@ export class WjPortfolioApp extends LitElement {
                 ${selectedWork.audioClips?.length
                   ? html`
                       <div class="drawer-stack">
-                        <p class="section-kicker">Live Audio Excerpts</p>
+                        <h3 class="drawer-heading">Live Audio Excerpts</h3>
                         ${selectedWork.audioClips.map(
                           (clip) => html`
                             <wj-audio-clip
-                              title=${clip.title}
-                              date=${clip.date}
-                              venue=${clip.venue}
-                              src=${clip.src}
+                              .clip=${clip}
+                              ?active=${audioSnap.activeTrack?.id === clip.id}
+                              ?playing=${audioSnap.activeTrack?.id === clip.id &&
+                              audioSnap.isPlaying}
                             ></wj-audio-clip>
                           `,
                         )}

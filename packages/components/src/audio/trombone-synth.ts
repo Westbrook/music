@@ -1,4 +1,4 @@
-import type { SignalModeId } from '../data/catalog.js';
+import type { MuteId, PedalId } from '../data/catalog.js';
 
 const POSITION_FREQUENCIES = [116.54, 110.0, 103.83, 98.0, 92.5, 87.31, 82.41] as const;
 
@@ -14,7 +14,7 @@ function makeDistortionCurve(amount: number): Float32Array<ArrayBuffer> {
 }
 
 /**
- * Browser-only opt-in Web Audio trombone & mute/pedal synthesizer.
+ * Browser-only opt-in Web Audio King 2B trombone + mute + pedal DSP synthesizer.
  * Safe to import during SSR: never touches window/AudioContext at module load.
  */
 export class TromboneSynth {
@@ -56,7 +56,8 @@ export class TromboneSynth {
   }
 
   public playTestTone(
-    mode: SignalModeId,
+    mute: MuteId,
+    pedal: PedalId,
     slidePosition: number,
     onDone?: () => void,
   ): boolean {
@@ -66,16 +67,14 @@ export class TromboneSynth {
     this.stop();
 
     const now = ctx.currentTime;
-    const duration = mode === 'fuzz-delay' ? 1.35 : 0.95;
+    const duration = pedal === 'bypass' ? 0.95 : 1.45;
     const idx = Math.min(7, Math.max(1, Math.round(slidePosition))) - 1;
     const baseFreq = POSITION_FREQUENCIES[idx];
 
-    // Brass source: rich sawtooth + upper brass harmonic triangle
     const osc1 = ctx.createOscillator();
     osc1.type = 'sawtooth';
     osc1.frequency.setValueAtTime(baseFreq * 0.96, now);
     osc1.frequency.exponentialRampToValueAtTime(baseFreq, now + 0.08);
-    // Playful trombone slide scoop at the tail
     osc1.frequency.setValueAtTime(baseFreq, now + 0.55);
     osc1.frequency.exponentialRampToValueAtTime(baseFreq * 1.122, now + 0.78);
 
@@ -88,11 +87,10 @@ export class TromboneSynth {
     const osc2Gain = ctx.createGain();
     osc2Gain.gain.setValueAtTime(0.35, now);
 
-    // Brass lip-envelope & warmth filter
     const brassFilter = ctx.createBiquadFilter();
     brassFilter.type = 'lowpass';
     brassFilter.frequency.setValueAtTime(340, now);
-    brassFilter.frequency.exponentialRampToValueAtTime(1450, now + 0.14);
+    brassFilter.frequency.exponentialRampToValueAtTime(1500, now + 0.14);
     brassFilter.frequency.exponentialRampToValueAtTime(980, now + duration);
     brassFilter.Q.setValueAtTime(2.2, now);
 
@@ -110,7 +108,8 @@ export class TromboneSynth {
     const nodes: AudioNode[] = [osc1, osc2, osc2Gain, brassFilter, env];
     let tail: AudioNode = env;
 
-    if (mode === 'harmon') {
+    // Stage 1: Mute acoustics
+    if (mute === 'harmon') {
       const nasal = ctx.createBiquadFilter();
       nasal.type = 'bandpass';
       nasal.frequency.setValueAtTime(1450, now);
@@ -125,7 +124,7 @@ export class TromboneSynth {
       nasal.connect(shimmer);
       tail = shimmer;
       nodes.push(nasal, shimmer);
-    } else if (mode === 'plunger') {
+    } else if (mute === 'plunger') {
       const wah = ctx.createBiquadFilter();
       wah.type = 'bandpass';
       wah.Q.setValueAtTime(3.2, now);
@@ -137,26 +136,60 @@ export class TromboneSynth {
       tail.connect(wah);
       tail = wah;
       nodes.push(wah);
-    } else if (mode === 'fuzz-delay') {
+    } else if (mute === 'cd-r') {
+      // Short glassy comb-filter reflection mimicking a CD-R held at the bell
+      const combDelay = ctx.createDelay(0.05);
+      combDelay.delayTime.setValueAtTime(0.0045, now);
+      const combGain = ctx.createGain();
+      combGain.gain.setValueAtTime(0.65, now);
+      const highShelf = ctx.createBiquadFilter();
+      highShelf.type = 'highpass';
+      highShelf.frequency.setValueAtTime(750, now);
+      const combMix = ctx.createGain();
+      combMix.gain.setValueAtTime(0.85, now);
+
+      tail.connect(highShelf);
+      highShelf.connect(combMix);
+      highShelf.connect(combDelay);
+      combDelay.connect(combGain);
+      combGain.connect(combMix);
+      tail = combMix;
+      nodes.push(combDelay, combGain, highShelf, combMix);
+    } else if (mute === 'chicago-stinger') {
+      const bite = ctx.createBiquadFilter();
+      bite.type = 'peaking';
+      bite.frequency.setValueAtTime(1950, now);
+      bite.Q.setValueAtTime(3.0, now);
+      bite.gain.setValueAtTime(10, now);
+
+      const tightLow = ctx.createBiquadFilter();
+      tightLow.type = 'highpass';
+      tightLow.frequency.setValueAtTime(240, now);
+
+      tail.connect(tightLow);
+      tightLow.connect(bite);
+      tail = bite;
+      nodes.push(tightLow, bite);
+    }
+
+    // Stage 2: Guitar pedals
+    if (pedal === 'boss-me-50') {
       const shaper = ctx.createWaveShaper();
-      shaper.curve = makeDistortionCurve(85);
+      shaper.curve = makeDistortionCurve(70);
       shaper.oversample = '2x';
 
       const postTone = ctx.createBiquadFilter();
       postTone.type = 'lowpass';
       postTone.frequency.setValueAtTime(2400, now);
 
-      const wetGain = ctx.createGain();
-      wetGain.gain.setValueAtTime(0.5, now);
-
       const delay = ctx.createDelay(0.6);
-      delay.delayTime.setValueAtTime(0.26, now);
-
+      delay.delayTime.setValueAtTime(0.24, now);
       const feedback = ctx.createGain();
-      feedback.gain.setValueAtTime(0.36, now);
-
+      feedback.gain.setValueAtTime(0.32, now);
+      const wet = ctx.createGain();
+      wet.gain.setValueAtTime(0.45, now);
       const mix = ctx.createGain();
-      mix.gain.setValueAtTime(0.7, now);
+      mix.gain.setValueAtTime(0.75, now);
 
       tail.connect(shaper);
       shaper.connect(postTone);
@@ -164,11 +197,44 @@ export class TromboneSynth {
       postTone.connect(delay);
       delay.connect(feedback);
       feedback.connect(delay);
-      delay.connect(wetGain);
-      wetGain.connect(mix);
+      delay.connect(wet);
+      wet.connect(mix);
 
       tail = mix;
-      nodes.push(shaper, postTone, wetGain, delay, feedback, mix);
+      nodes.push(shaper, postTone, delay, feedback, wet, mix);
+    } else if (pedal === 'particle-1') {
+      // Granular stutter + rhythmic chop feel
+      const chopGain = ctx.createGain();
+      const lfo = ctx.createOscillator();
+      lfo.type = 'square';
+      lfo.frequency.setValueAtTime(11.5, now);
+      const lfoDepth = ctx.createGain();
+      lfoDepth.gain.setValueAtTime(0.45, now);
+      chopGain.gain.setValueAtTime(0.55, now);
+      lfo.connect(lfoDepth);
+      lfoDepth.connect(chopGain.gain);
+
+      const delay = ctx.createDelay(0.8);
+      delay.delayTime.setValueAtTime(0.145, now);
+      const feedback = ctx.createGain();
+      feedback.gain.setValueAtTime(0.52, now);
+      const wet = ctx.createGain();
+      wet.gain.setValueAtTime(0.6, now);
+      const mix = ctx.createGain();
+      mix.gain.setValueAtTime(0.8, now);
+
+      tail.connect(chopGain);
+      chopGain.connect(mix);
+      chopGain.connect(delay);
+      delay.connect(feedback);
+      feedback.connect(delay);
+      delay.connect(wet);
+      wet.connect(mix);
+
+      lfo.start(now);
+      lfo.stop(now + duration + 0.05);
+      tail = mix;
+      nodes.push(chopGain, lfo, lfoDepth, delay, feedback, wet, mix);
     }
 
     const master = ctx.createGain();

@@ -1,0 +1,283 @@
+import { LitElement, css, html } from 'lit';
+import type { AudioSnapshot } from './audio/audio-manager.js';
+
+function formatTime(seconds: number): string {
+  if (!Number.isFinite(seconds) || seconds < 0) return '0:00';
+  const whole = Math.floor(seconds);
+  const mins = Math.floor(whole / 60);
+  const secs = whole % 60;
+  return `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+}
+
+export class WjNowPlaying extends LitElement {
+  static properties = {
+    snapshot: { attribute: false },
+  };
+
+  public snapshot: AudioSnapshot = {
+    activeTrack: null,
+    isPlaying: false,
+    currentTime: 0,
+    duration: 0,
+    error: '',
+  };
+
+  static styles = css`
+    :host {
+      display: block;
+      position: sticky;
+      bottom: 0;
+      z-index: 30;
+    }
+
+    .bar {
+      background: var(--en-color-surface);
+      border-top: 2px solid var(--en-color-action);
+      box-shadow: 0 -8px 24px color-mix(in srgb, #000000 12%, transparent);
+    }
+
+    .inner {
+      max-width: 72rem;
+      margin-inline: auto;
+      padding: 0.75rem clamp(1rem, 3vw, 2rem);
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 0.875rem;
+    }
+
+    @media (max-width: 720px) {
+      .inner {
+        grid-template-columns: auto minmax(0, 1fr);
+      }
+      .controls {
+        grid-column: 1 / -1;
+      }
+    }
+
+    .disc {
+      width: 2.5rem;
+      height: 2.5rem;
+      border-radius: 9999px;
+      background: radial-gradient(
+        circle at center,
+        var(--en-color-action) 0 26%,
+        var(--en-color-canvas) 26% 32%,
+        #111318 32% 100%
+      );
+      border: 2px solid var(--en-color-line);
+      flex: none;
+      position: relative;
+    }
+
+    .disc::after {
+      content: '';
+      position: absolute;
+      inset: 42%;
+      border-radius: 9999px;
+      background: var(--en-color-canvas);
+    }
+
+    .disc[data-spinning='true'] {
+      @media (prefers-reduced-motion: no-preference) {
+        animation: spin-wax 3.2s linear infinite;
+      }
+    }
+
+    @keyframes spin-wax {
+      from {
+        transform: rotate(0deg);
+      }
+      to {
+        transform: rotate(360deg);
+      }
+    }
+
+    .info {
+      min-width: 0;
+      display: grid;
+      gap: 0.125rem;
+    }
+
+    .title-row {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .title {
+      margin: 0;
+      font-family: var(--en-font-heading-small-family);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      color: var(--en-color-text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .sub {
+      margin: 0;
+      font-family: var(--en-font-code-family, ui-monospace, monospace);
+      font-size: 0.75rem;
+      color: var(--en-color-text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .error {
+      margin: 0;
+      font-size: 0.75rem;
+      color: var(--en-color-danger-text);
+    }
+
+    .controls {
+      display: flex;
+      align-items: center;
+      gap: 0.625rem;
+      flex-wrap: wrap;
+    }
+
+    .scrub {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      min-width: 11rem;
+    }
+
+    .scrub en-slider {
+      flex: 1;
+      min-width: 6.5rem;
+    }
+
+    .time {
+      font-family: var(--en-font-code-family, ui-monospace, monospace);
+      font-size: 0.75rem;
+      color: var(--en-color-text-muted);
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  `;
+
+  private emit(name: string, detail?: unknown): void {
+    this.dispatchEvent(new CustomEvent(name, { detail, bubbles: true, composed: true }));
+  }
+
+  private handleSeek(event: Event): void {
+    const custom = event as CustomEvent<{ proposed?: number; value?: number }>;
+    const target = event.target as HTMLElement & { value?: number };
+    const next = Number(custom.detail?.proposed ?? custom.detail?.value ?? target.value ?? 0);
+    if (!Number.isNaN(next)) {
+      this.emit('wj-audio-seek', { seconds: next });
+    }
+  }
+
+  override render() {
+    const { activeTrack, isPlaying, currentTime, duration, error } = this.snapshot;
+
+    if (!activeTrack) {
+      return html`
+        <aside class="bar" aria-label="Now playing audio deck">
+          <div class="inner">
+            <div class="disc" data-spinning="false" aria-hidden="true"></div>
+            <div class="info">
+              <p class="title">Turntable Ready · King 2B &amp; Live NYC Excerpts</p>
+              <p class="sub">
+                Pick any live recording or test a mute &amp; pedal — one stream plays at a time.
+              </p>
+            </div>
+            <div class="controls">
+              <en-button
+                size="small"
+                variant="primary"
+                @click=${() => this.emit('wj-audio-spin-default')}
+              >
+                Spin Latest Excerpt
+              </en-button>
+            </div>
+          </div>
+        </aside>
+      `;
+    }
+
+    return html`
+      <aside class="bar" aria-label="Now playing audio deck">
+        <div class="inner">
+          <div class="disc" data-spinning=${isPlaying ? 'true' : 'false'} aria-hidden="true"></div>
+          <div class="info">
+            <div class="title-row">
+              <en-badge variant=${isPlaying ? 'accent' : 'neutral'}>
+                ${isPlaying ? 'Now Playing' : 'Paused'}
+              </en-badge>
+              <p class="title">${activeTrack.title}</p>
+            </div>
+            <p class="sub">${activeTrack.subtitle}</p>
+            ${error ? html`<p class="error">${error}</p>` : ''}
+          </div>
+
+          <div class="controls">
+            ${activeTrack.kind === 'clip' && duration > 0
+              ? html`
+                  <div class="scrub">
+                    <en-slider
+                      size="small"
+                      label="Playback position"
+                      min="0"
+                      max=${Math.floor(duration)}
+                      step="1"
+                      .value=${Math.floor(currentTime)}
+                      value-text="${formatTime(currentTime)} of ${formatTime(duration)}"
+                      @en-change=${this.handleSeek}
+                    >
+                      <span slot="label" class="sr-only">Playback position</span>
+                    </en-slider>
+                    <span class="time">${formatTime(currentTime)} / ${formatTime(duration)}</span>
+                  </div>
+                `
+              : ''}
+
+            <en-button
+              size="small"
+              variant="primary"
+              @click=${() => this.emit('wj-audio-toggle')}
+            >
+              ${isPlaying ? 'Pause' : 'Play'}
+            </en-button>
+
+            <en-button
+              size="small"
+              variant="secondary"
+              @click=${() => this.emit('wj-audio-stop')}
+            >
+              Stop
+            </en-button>
+
+            ${activeTrack.src
+              ? html`
+                  <en-link
+                    href=${activeTrack.src}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    size="small"
+                  >
+                    MP3 ↗
+                  </en-link>
+                `
+              : ''}
+          </div>
+        </div>
+      </aside>
+    `;
+  }
+}

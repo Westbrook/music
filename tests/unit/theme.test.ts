@@ -1,28 +1,28 @@
 import { describe, expect, it } from 'vitest';
 import {
-  brassStompboxPair,
+  blueNoteOverdrivePair,
+  blueNoteSleevePair,
   emitPortfolioThemesCSS,
-  stompboxOverdrivePair,
-} from '../../packages/theme/src/brass-stompbox.js';
+} from '../../packages/theme/src/blue-note-sleeve.js';
 
-describe('Brass & Stompbox custom En Reve themes', () => {
+describe('Blue Note Sleeve custom En Reve themes', () => {
   it('resolves light and dark branches with zero contrast diagnostics', () => {
-    expect(brassStompboxPair.light.diagnostics).toEqual([]);
-    expect(brassStompboxPair.dark.diagnostics).toEqual([]);
-    expect(stompboxOverdrivePair.light.diagnostics).toEqual([]);
-    expect(stompboxOverdrivePair.dark.diagnostics).toEqual([]);
+    expect(blueNoteSleevePair.light.diagnostics).toEqual([]);
+    expect(blueNoteSleevePair.dark.diagnostics).toEqual([]);
+    expect(blueNoteOverdrivePair.light.diagnostics).toEqual([]);
+    expect(blueNoteOverdrivePair.dark.diagnostics).toEqual([]);
   });
 
   it('defines distinct light and dark canvas and action tokens', () => {
-    expect(brassStompboxPair.light.tokens['color.canvas'].cssValue).not.toBe(
-      brassStompboxPair.dark.tokens['color.canvas'].cssValue,
+    expect(blueNoteSleevePair.light.tokens['color.canvas'].cssValue).not.toBe(
+      blueNoteSleevePair.dark.tokens['color.canvas'].cssValue,
     );
-    expect(brassStompboxPair.light.tokens['color.action'].cssValue).not.toBe(
-      stompboxOverdrivePair.light.tokens['color.action'].cssValue,
+    expect(blueNoteSleevePair.light.tokens['color.action'].cssValue).not.toBe(
+      blueNoteOverdrivePair.light.tokens['color.action'].cssValue,
     );
   });
 
-  it('emits paired CSS for both themes', () => {
+  it('emits paired CSS for both Blue Note themes', () => {
     const css = emitPortfolioThemesCSS();
     expect(css.length).toBeGreaterThan(1000);
   });

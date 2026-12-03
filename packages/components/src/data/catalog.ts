@@ -1,20 +1,37 @@
 export type WorkCategory = 'all' | 'albums' | 'solo' | 'ensembles' | 'live';
 
-export type SignalModeId = 'open-bell' | 'harmon' | 'plunger' | 'fuzz-delay';
+export type MuteId = 'open-bell' | 'harmon' | 'plunger' | 'cd-r' | 'chicago-stinger';
+export type PedalId = 'bypass' | 'boss-me-50' | 'particle-1';
 
-export interface SignalMode {
-  readonly id: SignalModeId;
+export interface MuteSpec {
+  readonly id: MuteId;
   readonly label: string;
   readonly shortLabel: string;
   readonly badge: string;
   readonly tagline: string;
-  readonly lore: string;
   readonly eqHint: string;
+}
+
+export interface PedalSpec {
+  readonly id: PedalId;
+  readonly label: string;
+  readonly shortLabel: string;
+  readonly badge: string;
+  readonly tagline: string;
   readonly overdrive: boolean;
 }
 
+export interface HardwareGroup {
+  readonly id: string;
+  readonly category: string;
+  readonly code: string;
+  readonly items: readonly { readonly name: string; readonly note: string }[];
+}
+
 export interface AudioClipRef {
+  readonly id: string;
   readonly title: string;
+  readonly ensemble: string;
   readonly date: string;
   readonly venue: string;
   readonly src: string;
@@ -27,6 +44,7 @@ export interface ExternalLinkRef {
 
 export interface MusicalWork {
   readonly id: string;
+  readonly catalogNo: string;
   readonly title: string;
   readonly ensemble: string;
   readonly role: string;
@@ -50,8 +68,8 @@ export const BIO_SIGNAL_BLOCKS = [
     value: 'San Antonio, TX → Bennington College, VT (’06) → Brooklyn, NY (2006–present)',
   },
   {
-    label: 'Rig',
-    value: 'Trombone · Traditional & Improvised Mutes · Melodica · Guitar Effects Pedals',
+    label: 'Horn & Mouthpiece',
+    value: 'King 2B Trombone · Giddings Chubasco Small Bore with Dragon’s Breath',
   },
   {
     label: 'Lineage & Studies',
@@ -65,45 +83,122 @@ export const BIO_SIGNAL_BLOCKS = [
   },
 ] as const;
 
-export const SIGNAL_MODES: readonly SignalMode[] = [
+export const HARDWARE_RIG: readonly HardwareGroup[] = [
+  {
+    id: 'horn-mouthpiece',
+    category: 'Horn & Mouthpiece',
+    code: 'IN · 01',
+    items: [
+      {
+        name: 'King 2B',
+        note: 'Classic small-bore jazz tenor — agile, quick-speaking, built to slice or whisper.',
+      },
+      {
+        name: 'Giddings Chubasco Small Bore with Dragon’s Breath',
+        note: 'Stainless steel precision with extra bite and crisp articulation at the rim.',
+      },
+    ],
+  },
+  {
+    id: 'mutes',
+    category: 'Traditional & Improvised Mutes',
+    code: 'BELL · 02',
+    items: [
+      { name: 'Harmon', note: 'Metallic, close-mic’d buzz that exposes every upper partial.' },
+      { name: 'Plunger', note: 'Vocal wah inflection and “firmament separation.”' },
+      {
+        name: 'CD-R',
+        note: 'Improvised optical disc mute — glassy, fluttering reflections off the bell.',
+      },
+      {
+        name: 'Chicago Stinger',
+        note: 'Tight, punchy focus with a sharp, cutting edge.',
+      },
+    ],
+  },
+  {
+    id: 'pedals',
+    category: 'Guitar Effects Pedals',
+    code: 'FX · 03',
+    items: [
+      {
+        name: 'Boss ME-50',
+        note: 'Multi-effects workhorse for overdrive, modulation, and tactile on-the-fly shaping.',
+      },
+      {
+        name: 'Red Panda Particle 1',
+        note: 'Granular delay & pitch-shifting micro-chopper for unrepeatable sonic fractures.',
+      },
+    ],
+  },
+];
+
+export const MUTE_SPECS: readonly MuteSpec[] = [
   {
     id: 'open-bell',
     label: 'Open Bell',
     shortLabel: 'Open Bell',
-    badge: 'RAW BRASS',
-    tagline: 'Unfiltered brass overtones — warm, direct, straight from the slide.',
-    lore: 'No mute, no pedal: just air column, lip buzz, and seven slide positions.',
-    eqHint: 'Full-range harmonic spectrum · 82 Hz – 6 kHz',
-    overdrive: false,
+    badge: 'KING 2B · RAW',
+    tagline: 'Unfiltered King 2B brass — warm, direct, straight off the slide.',
+    eqHint: 'Full harmonic spectrum · 82 Hz – 6 kHz',
   },
   {
     id: 'harmon',
-    label: 'Harmon Mute',
+    label: 'Harmon',
     shortLabel: 'Harmon',
-    badge: 'METALLIC BANDPASS',
-    tagline: 'Narrowed to a metallic whisper — every breath and articulation exposed.',
-    lore: 'Stem out, mic close: taking the brass tone apart to inspect its upper partials.',
-    eqHint: 'Resonant nasal peak · 1.45 kHz + 2.8 kHz shimmer',
-    overdrive: false,
+    badge: 'HARMON MUTE',
+    tagline: 'Metallic, intimate whisper — every breath and overtone laid bare.',
+    eqHint: 'Nasal bandpass · 1.45 kHz + 2.8 kHz shimmer',
   },
   {
     id: 'plunger',
     label: 'Plunger',
     shortLabel: 'Plunger',
-    badge: 'VOCAL WAH',
-    tagline: 'Talking brass & firmament separation — speech-like inflection in motion.',
-    lore: 'As KWJ Trio liner notes put it: “trombone / firmament separation.”',
-    eqHint: 'Sweeping formant filter · 380 Hz ↔ 1.6 kHz',
+    badge: 'PLUNGER WAH',
+    tagline: 'Talking brass & firmament separation — speech-like sweep in motion.',
+    eqHint: 'Vocal formant sweep · 380 Hz ↔ 1.6 kHz',
+  },
+  {
+    id: 'cd-r',
+    label: 'CD-R',
+    shortLabel: 'CD-R',
+    badge: 'IMPROVISED DISC',
+    tagline: 'Optical disc at the bell — glassy comb-filter flutter and metallic halo.',
+    eqHint: 'Short reflection comb · 2.2 kHz – 4.4 kHz',
+  },
+  {
+    id: 'chicago-stinger',
+    label: 'Chicago Stinger',
+    shortLabel: 'Chicago Stinger',
+    badge: 'STINGER',
+    tagline: 'Focused, biting brass core — tight projection with crisp snap.',
+    eqHint: 'Punchy presence peak · 1.95 kHz',
+  },
+];
+
+export const PEDAL_SPECS: readonly PedalSpec[] = [
+  {
+    id: 'bypass',
+    label: 'Dry (No Pedal)',
+    shortLabel: 'Dry',
+    badge: 'ACOUSTIC',
+    tagline: 'Pure acoustic horn and mute — straight to the room.',
     overdrive: false,
   },
   {
-    id: 'fuzz-delay',
-    label: 'Fuzz + Delay',
-    shortLabel: 'Fuzz + Delay',
-    badge: 'STOMPBOX OVERDRIVE',
-    tagline: 'Guitar pedals meet brass — saturated harmonics folded back in time.',
-    lore: 'Unrepeatable signal chains: trombone routed through clipping diodes and 260ms slapback echoes.',
-    eqHint: 'Asymmetric overdrive · 260 ms feedback delay',
+    id: 'boss-me-50',
+    label: 'Boss ME-50',
+    shortLabel: 'Boss ME-50',
+    badge: 'ME-50 OVERDRIVE',
+    tagline: 'Saturated brass grit folded into warm slapback echo.',
+    overdrive: true,
+  },
+  {
+    id: 'particle-1',
+    label: 'Red Panda Particle 1',
+    shortLabel: 'Particle 1',
+    badge: 'GRANULAR DELAY',
+    tagline: 'Sliced into micro-grains, pitch-nudged, and scattered back in time.',
     overdrive: true,
   },
 ];
@@ -111,6 +206,7 @@ export const SIGNAL_MODES: readonly SignalMode[] = [
 export const MUSICAL_WORKS: readonly MusicalWork[] = [
   {
     id: 'kwj-can-we-go-back',
+    catalogNo: '01',
     title: 'Can We Go Back Where We Began?',
     ensemble: 'The Karl Walters Jr Trio',
     role: 'Leader · Composer · Trombone, Melodica, Electronics',
@@ -141,6 +237,7 @@ export const MUSICAL_WORKS: readonly MusicalWork[] = [
   },
   {
     id: 'big-fatt-belly-full-of-brains',
+    catalogNo: '02',
     title: 'Belly Full of Brains',
     ensemble: 'The Big Fatt',
     role: 'Trombone',
@@ -160,6 +257,7 @@ export const MUSICAL_WORKS: readonly MusicalWork[] = [
   },
   {
     id: 'solo-trombone-2009',
+    catalogNo: '03',
     title: 'Solo Trombone — July 21, 2009',
     ensemble: 'Westbrook Johnson (Solo)',
     role: 'Solo Trombone · Melodica · Composer',
@@ -184,6 +282,7 @@ export const MUSICAL_WORKS: readonly MusicalWork[] = [
   },
   {
     id: 'transparency-kestra',
+    catalogNo: '04',
     title: 'transparency kestra',
     ensemble: 'Patrick Brennan’s transparency kestra',
     role: 'Trombone',
@@ -208,19 +307,25 @@ export const MUSICAL_WORKS: readonly MusicalWork[] = [
     ],
     audioClips: [
       {
+        id: 'kestra-pyramid-2026',
         title: 'pyramid (live excerpt)',
+        ensemble: 'transparency kestra',
         date: 'Mar 2, 2026',
         venue: 'Downtown Music Gallery, NYC',
         src: 'https://www.transparencykestra.org/wp-content/uploads/2026/03/pyramidkestra3-2-26-excerpt.mp3',
       },
       {
+        id: 'kestra-permeations-2025',
         title: 'permeations gumvindaboloo (intro, w/ Bob Holman)',
+        ensemble: 'transparency kestra',
         date: 'Nov 18, 2025',
         venue: 'Transparency Series at Intercomm, NYC',
         src: 'https://www.transparencykestra.org/wp-content/uploads/2025/12/Kestra11-18-25-no1-short-clip.mp3',
       },
       {
+        id: 'kestra-refraccion-2023',
         title: 'refracción 1 (Porteño Refractions w/ Ariel Pirotti)',
+        ensemble: 'transparency kestra',
         date: 'Apr 28, 2023',
         venue: 'El Taller Latino Americano, NYC',
         src: 'https://www.transparencykestra.org/wp-content/uploads/2023/10/refraction%201.mp3',
@@ -229,6 +334,7 @@ export const MUSICAL_WORKS: readonly MusicalWork[] = [
   },
   {
     id: 'soundwrds-2026',
+    catalogNo: '05',
     title: 'SOUNDWRDS',
     ensemble: 'Patrick Brennan & Arteidolia Press',
     role: 'Trombone',
@@ -245,6 +351,7 @@ export const MUSICAL_WORKS: readonly MusicalWork[] = [
   },
   {
     id: 'cms-improvisers-orchestra',
+    catalogNo: '06',
     title: 'Improvisers Orchestra',
     ensemble: 'Karl Berger’s Creative Music Studio',
     role: 'Trombone',
@@ -264,6 +371,7 @@ export const MUSICAL_WORKS: readonly MusicalWork[] = [
   },
   {
     id: 'kwj-super-happy-fun-land',
+    catalogNo: '07',
     title: 'Live at Super Happy Fun Land (2-16-07)',
     ensemble: 'The Karl Walters Jr Trio',
     role: 'Leader · Composer · Trombone',
@@ -291,6 +399,7 @@ export const MUSICAL_WORKS: readonly MusicalWork[] = [
   },
   {
     id: 'dance-and-bennington',
+    catalogNo: '08',
     title: 'Dance Improvisation & Bennington Archives',
     ensemble: 'Ava Heller & Matthew Ferry · Bennington Ensembles',
     role: 'Trombone · Compositional Improvisation',
@@ -304,6 +413,10 @@ export const MUSICAL_WORKS: readonly MusicalWork[] = [
     links: [{ label: 'KWJ Trio Background', href: 'https://kwjtrio.com/' }],
   },
 ];
+
+export const ALL_LIVE_CLIPS: readonly AudioClipRef[] = MUSICAL_WORKS.flatMap(
+  (work) => work.audioClips ?? [],
+);
 
 export const MUSIC_EXTERNAL_LINKS: readonly ExternalLinkRef[] = [
   { label: 'music.kwjtrio.com', href: 'https://music.kwjtrio.com' },

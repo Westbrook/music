@@ -1,21 +1,16 @@
 import { LitElement, css, html } from 'lit';
+import type { AudioClipRef } from './data/catalog.js';
 
 export class WjAudioClip extends LitElement {
   static properties = {
-    title: { type: String },
-    date: { type: String },
-    venue: { type: String },
-    src: { type: String },
-    playing: { type: Boolean, state: true },
-    errorText: { type: String, state: true },
+    clip: { attribute: false },
+    active: { type: Boolean, reflect: true },
+    playing: { type: Boolean, reflect: true },
   };
 
-  public title = '';
-  public date = '';
-  public venue = '';
-  public src = '';
-  private playing = false;
-  private errorText = '';
+  public clip: AudioClipRef | null = null;
+  public active = false;
+  public playing = false;
 
   static styles = css`
     :host {
@@ -28,9 +23,15 @@ export class WjAudioClip extends LitElement {
       align-items: center;
       gap: var(--en-space-3, 0.75rem);
       padding: var(--en-space-3, 0.75rem) var(--en-space-4, 1rem);
-      border-radius: var(--en-radius-control, 0.375rem);
+      border-radius: var(--en-radius-control, 0.25rem);
       background: var(--en-color-surface-subtle);
       border: 1px solid var(--en-color-line);
+      transition: border-color 150ms ease, background-color 150ms ease;
+    }
+
+    :host([active]) .clip {
+      border-color: var(--en-color-action);
+      background: var(--en-color-selected);
     }
 
     @media (max-width: 560px) {
@@ -48,7 +49,7 @@ export class WjAudioClip extends LitElement {
 
     .title {
       margin: 0;
-      font-weight: 600;
+      font-weight: 700;
       font-size: 0.9375rem;
       color: var(--en-color-text);
     }
@@ -60,45 +61,23 @@ export class WjAudioClip extends LitElement {
       color: var(--en-color-text-muted);
       font-variant-numeric: tabular-nums;
     }
-
-    .error {
-      margin: 0.25rem 0 0;
-      font-size: 0.75rem;
-      color: var(--en-color-danger-text);
-    }
-
-    audio {
-      display: none;
-    }
   `;
 
-  private get audioEl(): HTMLAudioElement | null {
-    return this.renderRoot.querySelector('audio');
-  }
-
-  private async handleToggle(): Promise<void> {
-    const audio = this.audioEl;
-    if (!audio) return;
-    this.errorText = '';
-    if (this.playing) {
-      audio.pause();
-      this.playing = false;
-      return;
-    }
-    try {
-      await audio.play();
-      this.playing = true;
-    } catch {
-      this.playing = false;
-      this.errorText = 'Playback blocked or unavailable — use the direct link.';
-    }
-  }
-
-  private handleEnded(): void {
-    this.playing = false;
+  private handleToggle(): void {
+    if (!this.clip) return;
+    this.dispatchEvent(
+      new CustomEvent('wj-play-clip', {
+        detail: { clip: this.clip },
+        bubbles: true,
+        composed: true,
+      }),
+    );
   }
 
   override render() {
+    const clip = this.clip;
+    if (!clip) return html``;
+
     return html`
       <div class="clip">
         <en-button
@@ -109,16 +88,14 @@ export class WjAudioClip extends LitElement {
           ${this.playing ? 'Pause' : 'Play'}
         </en-button>
         <div class="meta">
-          <p class="title">${this.title}</p>
-          <p class="sub">${this.date} · ${this.venue}</p>
-          ${this.errorText ? html`<p class="error">${this.errorText}</p>` : ''}
+          <p class="title">${clip.title}</p>
+          <p class="sub">${clip.date} · ${clip.venue}</p>
         </div>
         <div class="ext">
-          <en-link href=${this.src} target="_blank" rel="noopener noreferrer" size="small">
+          <en-link href=${clip.src} target="_blank" rel="noopener noreferrer" size="small">
             MP3 ↗
           </en-link>
         </div>
-        <audio preload="none" src=${this.src} @ended=${this.handleEnded}></audio>
       </div>
     `;
   }

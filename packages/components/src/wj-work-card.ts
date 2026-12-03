@@ -22,9 +22,25 @@ export class WjWorkCard extends LitElement {
     .card-head {
       display: flex;
       justify-content: space-between;
-      align-items: flex-start;
+      align-items: center;
       gap: var(--en-space-2, 0.5rem);
       flex-wrap: wrap;
+    }
+
+    .cat-no {
+      font-family: var(--en-font-heading-small-family);
+      font-weight: 700;
+      font-size: 1.375rem;
+      line-height: 1;
+      color: var(--en-color-action-text);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.03em;
+    }
+
+    .meta-right {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
     }
 
     .year {
@@ -37,14 +53,15 @@ export class WjWorkCard extends LitElement {
     .title {
       margin: var(--en-space-2, 0.5rem) 0 0;
       font-family: var(--en-font-heading-small-family);
-      font-size: 1.1875rem;
-      line-height: 1.3;
+      font-size: 1.25rem;
+      line-height: 1.22;
+      letter-spacing: -0.02em;
       color: var(--en-color-text);
     }
 
     .ensemble {
       margin: 0.25rem 0 0;
-      font-size: 0.875rem;
+      font-size: 0.9375rem;
       font-weight: 600;
       color: var(--en-color-action-text);
     }
@@ -96,8 +113,11 @@ export class WjWorkCard extends LitElement {
       <en-card>
         <div slot="header">
           <div class="card-head">
-            <en-badge variant="neutral">${work.formatLabel}</en-badge>
-            <span class="year">${work.year}</span>
+            <span class="cat-no">${work.catalogNo}</span>
+            <div class="meta-right">
+              <en-badge variant="neutral">${work.formatLabel}</en-badge>
+              <span class="year">${work.year}</span>
+            </div>
           </div>
           <h3 class="title">${work.title}</h3>
           <p class="ensemble">${work.ensemble}</p>
