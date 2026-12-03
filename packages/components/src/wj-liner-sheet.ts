@@ -1,0 +1,502 @@
+import { LitElement, css, html } from 'lit';
+import type { AudioSnapshot } from './audio/audio-manager.js';
+import type { MusicalWork } from './data/catalog.js';
+
+export class WjLinerSheet extends LitElement {
+  static properties = {
+    works: { attribute: false },
+    selectedWork: { attribute: false },
+    audioSnap: { attribute: false },
+  };
+
+  public works: readonly MusicalWork[] = [];
+  public selectedWork: MusicalWork | null = null;
+  public audioSnap: AudioSnapshot = {
+    activeTrack: null,
+    isPlaying: false,
+    currentTime: 0,
+    duration: 0,
+    error: '',
+  };
+
+  static styles = css`
+    :host {
+      display: block;
+    }
+
+    .sheet {
+      display: grid;
+      grid-template-columns: minmax(16.5rem, 0.37fr) minmax(0, 0.63fr);
+      background: var(--en-color-surface);
+      border: 1px solid var(--en-color-line);
+    }
+
+    @media (max-width: 860px) {
+      .sheet {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Left Column: Ruled Catalog Index */
+    .index-col {
+      display: flex;
+      flex-direction: column;
+      border-inline-end: 1px solid var(--en-color-line);
+      padding: 1.25rem;
+      gap: 1rem;
+    }
+
+    @media (max-width: 860px) {
+      .index-col {
+        border-inline-end: none;
+        border-bottom: 2px solid var(--en-color-text);
+      }
+    }
+
+    .accent-bar {
+      height: 0.75rem;
+      background: var(--en-color-action);
+      width: 100%;
+    }
+
+    .index-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--en-color-line);
+    }
+
+    .index-item {
+      border-bottom: 1px solid var(--en-color-line);
+    }
+
+    .index-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--en-color-text);
+      width: 100%;
+      padding: 0;
+      text-align: start;
+      display: grid;
+      grid-template-columns: 2.75rem minmax(0, 1fr);
+      align-items: stretch;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    @media (hover: hover) {
+      .index-btn:hover {
+        background: var(--en-color-surface-subtle);
+      }
+    }
+
+    .index-btn:focus-visible {
+      outline: 2px solid var(--en-color-focus);
+      outline-offset: -2px;
+    }
+
+    .index-num {
+      display: grid;
+      place-items: center;
+      padding: 0.75rem 0.25rem;
+      border-inline-end: 1px solid var(--en-color-line);
+      font-family: var(--en-font-heading-small-family);
+      font-weight: 800;
+      font-size: 1.25rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--en-color-text);
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+
+    .index-btn[aria-pressed='true'] .index-num {
+      background: var(--en-color-action);
+      color: var(--en-color-on-action);
+    }
+
+    .index-text {
+      padding: 0.75rem 0.875rem;
+      display: grid;
+      gap: 0.15rem;
+      min-width: 0;
+    }
+
+    .index-title {
+      font-family: var(--en-font-heading-small-family);
+      font-weight: 700;
+      font-size: 1.125rem;
+      line-height: 1.08;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+      color: var(--en-color-text);
+    }
+
+    .index-sub {
+      font-family: var(--en-font-code-family, ui-monospace, monospace);
+      font-size: 0.75rem;
+      color: var(--en-color-text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Right Column: Live Blue Note Liner Notes Reading Sheet */
+    .reading-col {
+      padding: clamp(1.25rem, 3vw, 2rem);
+      display: grid;
+      align-content: start;
+      gap: 1.5rem;
+    }
+
+    .reading-top {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 1.25rem;
+      align-items: start;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--en-color-line);
+    }
+
+    @media (max-width: 600px) {
+      .reading-top {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .art-frame {
+      width: 11rem;
+      aspect-ratio: 1;
+      border: 1px solid var(--en-color-line);
+      background: var(--en-color-surface-subtle);
+      overflow: hidden;
+      position: relative;
+      flex: none;
+    }
+
+    @media (max-width: 600px) {
+      .art-frame {
+        width: min(14rem, 100%);
+      }
+    }
+
+    .art-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: filter 220ms ease;
+    }
+
+    .art-frame[data-tone='mono'] img {
+      filter: grayscale(100%) contrast(1.12);
+    }
+
+    .art-frame[data-tone='cyan'] {
+      background: #006b9f;
+    }
+
+    .art-frame[data-tone='cyan'] img {
+      filter: grayscale(100%) contrast(1.15);
+      mix-blend-mode: luminosity;
+      opacity: 0.9;
+    }
+
+    @media (hover: hover) {
+      .art-frame[data-tone='mono']:hover img,
+      .art-frame[data-tone='cyan']:hover img {
+        filter: none;
+        mix-blend-mode: normal;
+        opacity: 1;
+      }
+    }
+
+    /* Typographic fallback plate for entries without an origin photo */
+    .typo-plate {
+      width: 100%;
+      height: 100%;
+      background: var(--en-color-text);
+      color: var(--en-color-canvas);
+      padding: 0.875rem;
+      display: grid;
+      align-content: space-between;
+      position: relative;
+    }
+
+    .typo-plate-num {
+      font-family: var(--en-font-heading-large-family);
+      font-weight: 800;
+      font-size: 4.5rem;
+      line-height: 0.82;
+      color: var(--en-color-action);
+    }
+
+    .typo-plate-label {
+      font-family: var(--en-font-code-family, ui-monospace, monospace);
+      font-size: 0.6875rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1.35;
+    }
+
+    .reading-head {
+      display: grid;
+      gap: 0.35rem;
+      min-width: 0;
+    }
+
+    .reading-title {
+      margin: 0;
+      font-family: var(--en-font-heading-large-family);
+      font-weight: 800;
+      font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+      line-height: 0.94;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: var(--en-color-text);
+    }
+
+    .reading-ensemble {
+      margin: 0;
+      font-family: var(--en-font-heading-small-family);
+      font-weight: 700;
+      font-size: 1.375rem;
+      line-height: 1.05;
+      text-transform: uppercase;
+      color: var(--en-color-action-text);
+    }
+
+    .reading-role {
+      margin: 0.15rem 0 0;
+      font-family: var(--en-font-code-family, ui-monospace, monospace);
+      font-size: 0.75rem;
+      color: var(--en-color-text-muted);
+    }
+
+    .personnel-bar {
+      margin-top: 0.5rem;
+      padding-block: 0.45rem;
+      border-top: 1px solid var(--en-color-line);
+      border-bottom: 1px solid var(--en-color-line);
+      font-family: var(--en-font-heading-small-family);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--en-color-text);
+      line-height: 1.35;
+    }
+
+    /* Two-column newspaper-style LP back-cover liner notes */
+    .liner-columns {
+      columns: 2;
+      column-gap: 1.75rem;
+      column-rule: 1px solid color-mix(in srgb, var(--en-color-line) 45%, transparent);
+    }
+
+    @media (max-width: 680px) {
+      .liner-columns {
+        columns: 1;
+      }
+    }
+
+    .liner-columns p {
+      margin: 0 0 0.875rem;
+      font-size: 0.9375rem;
+      line-height: 1.62;
+      color: var(--en-color-text);
+      break-inside: avoid;
+    }
+
+    .liner-columns p:last-child {
+      margin-bottom: 0;
+    }
+
+    .tracklist-block {
+      border-top: 1px solid var(--en-color-line);
+      padding-top: 1rem;
+      display: grid;
+      gap: 0.625rem;
+    }
+
+    .sub-heading {
+      margin: 0;
+      font-family: var(--en-font-heading-small-family);
+      font-weight: 700;
+      font-size: 1.125rem;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: var(--en-color-text);
+    }
+
+    .track-grid {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+      gap: 0.35rem 1.25rem;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .track-row {
+      display: flex;
+      gap: 0.5rem;
+      align-items: baseline;
+    }
+
+    .track-no {
+      font-family: var(--en-font-code-family, ui-monospace, monospace);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--en-color-action-text);
+      min-width: 1.35rem;
+    }
+
+    .clips-block {
+      border-top: 1px solid var(--en-color-line);
+      padding-top: 1rem;
+      display: grid;
+      gap: 0.625rem;
+    }
+
+    .links-bar {
+      border-top: 1px solid var(--en-color-line);
+      padding-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1.25rem;
+    }
+  `;
+
+  private handleSelect(workId: string): void {
+    this.dispatchEvent(
+      new CustomEvent('wj-select-work', {
+        detail: { workId },
+        bubbles: true,
+        composed: true,
+      }),
+    );
+  }
+
+  override render() {
+    const work = this.selectedWork ?? this.works[0] ?? null;
+
+    return html`
+      <div class="sheet">
+        <div class="index-col">
+          <div class="accent-bar" aria-hidden="true"></div>
+          <ul class="index-list" aria-label="Catalog index">
+            ${this.works.map((item) => {
+              const isSelected = work?.id === item.id;
+              return html`
+                <li class="index-item">
+                  <button
+                    type="button"
+                    class="index-btn"
+                    aria-pressed=${isSelected ? 'true' : 'false'}
+                    @click=${() => this.handleSelect(item.id)}
+                  >
+                    <span class="index-num">${item.catalogNo}</span>
+                    <span class="index-text">
+                      <span class="index-title">${item.title}</span>
+                      <span class="index-sub">${item.ensemble} — ${item.year}</span>
+                    </span>
+                  </button>
+                </li>
+              `;
+            })}
+          </ul>
+        </div>
+
+        ${work
+          ? html`
+              <article class="reading-col" aria-live="polite" aria-label="Liner notes for ${work.title}">
+                <div class="reading-top">
+                  <div class="art-frame" data-tone=${work.artwork?.tone ?? 'plate'}>
+                    ${work.artwork
+                      ? html`
+                          <img
+                            src=${work.artwork.src}
+                            alt=${work.artwork.alt}
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        `
+                      : html`
+                          <div class="typo-plate" aria-hidden="true">
+                            <span class="typo-plate-num">${work.catalogNo}</span>
+                            <span class="typo-plate-label">
+                              ${work.formatLabel}<br />${work.year}
+                            </span>
+                          </div>
+                        `}
+                  </div>
+
+                  <div class="reading-head">
+                    <h3 class="reading-title">${work.title}</h3>
+                    <p class="reading-ensemble">${work.ensemble}</p>
+                    <p class="reading-role">
+                      ${work.formatLabel} · ${work.year} · ${work.role}
+                    </p>
+                    ${work.personnel
+                      ? html`<div class="personnel-bar">${work.personnel.replaceAll(' · ', ' | ')}</div>`
+                      : ''}
+                  </div>
+                </div>
+
+                <div class="liner-columns">
+                  <p>${work.summary}</p>
+                  <p>${work.linerNotes}</p>
+                </div>
+
+                ${work.tracks?.length
+                  ? html`
+                      <div class="tracklist-block">
+                        <h4 class="sub-heading">Tracklist</h4>
+                        <ol class="track-grid">
+                          ${work.tracks.map(
+                            (track, idx) => html`
+                              <li class="track-row">
+                                <span class="track-no">${String(idx + 1).padStart(2, '0')}</span>
+                                <span>${track}</span>
+                              </li>
+                            `,
+                          )}
+                        </ol>
+                      </div>
+                    `
+                  : ''}
+                ${work.audioClips?.length
+                  ? html`
+                      <div class="clips-block">
+                        <h4 class="sub-heading">Live Audio Excerpts</h4>
+                        ${work.audioClips.map(
+                          (clip) => html`
+                            <wj-audio-clip
+                              .clip=${clip}
+                              ?active=${this.audioSnap.activeTrack?.id === clip.id}
+                              ?playing=${this.audioSnap.activeTrack?.id === clip.id &&
+                              this.audioSnap.isPlaying}
+                            ></wj-audio-clip>
+                          `,
+                        )}
+                      </div>
+                    `
+                  : ''}
+
+                <div class="links-bar">
+                  ${work.links.map(
+                    (link) => html`
+                      <en-link href=${link.href} target="_blank" rel="noopener noreferrer">
+                        ${link.label} ↗
+                      </en-link>
+                    `,
+                  )}
+                </div>
+              </article>
+            `
+          : ''}
+      </div>
+    `;
+  }
+}

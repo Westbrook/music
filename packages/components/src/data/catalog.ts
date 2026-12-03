@@ -42,6 +42,12 @@ export interface ExternalLinkRef {
   readonly href: string;
 }
 
+export interface WorkArtwork {
+  readonly src: string;
+  readonly alt: string;
+  readonly tone?: 'color' | 'mono' | 'cyan';
+}
+
 export interface MusicalWork {
   readonly id: string;
   readonly catalogNo: string;
@@ -55,6 +61,7 @@ export interface MusicalWork {
   readonly linerNotes: string;
   readonly tracks?: readonly string[];
   readonly personnel?: string;
+  readonly artwork?: WorkArtwork;
   readonly links: readonly ExternalLinkRef[];
   readonly audioClips?: readonly AudioClipRef[];
 }
@@ -219,6 +226,11 @@ export const MUSICAL_WORKS: readonly MusicalWork[] = [
       'Recorded at The Buddy Project Studio with engineer Zach McNees and mastered by Ricardo Gutierrez. WGLT’s Jon Norton called the trio an artist “you need to know about” who have “crafted a sound all [their] own.”',
     personnel:
       'Westbrook Johnson (trombone, melodica, electronics) · Keegan Schelling (bass) · Matthew Ferry (drums, percussion, laptop)',
+    artwork: {
+      src: 'https://kwjtrio.com/canwegobackwherewebegan.jpg',
+      alt: 'Album cover for The Karl Walters Jr Trio — Can We Go Back Where We Began?',
+      tone: 'color',
+    },
     tracks: [
       'Fluxura',
       'Believe',
@@ -248,6 +260,11 @@ export const MUSICAL_WORKS: readonly MusicalWork[] = [
       'Horn-driven collaborative release with Jesse Alejandro and The Big Fatt — raw groove, brass grit, and Brooklyn ensemble interplay.',
     linerNotes:
       'Westbrook’s trombone work alongside Jesse Alejandro and The Big Fatt, bringing muted textures and bold brass voicings to the band’s eclectic Brooklyn sound.',
+    artwork: {
+      src: 'https://f4.bcbits.com/img/a3860718405_10.jpg',
+      alt: 'Album cover for The Big Fatt — Belly Full of Brains',
+      tone: 'color',
+    },
     links: [
       {
         label: 'Listen on Bandcamp',
@@ -268,6 +285,11 @@ export const MUSICAL_WORKS: readonly MusicalWork[] = [
       'Debut solo trombone performance at Freddy’s Backroom in Brooklyn, featuring free improvisation, Trio standards, and the premiere preview of “Three Roads Diverged.”',
     linerNotes:
       'Recorded live at Freddy’s Backroom, Brooklyn, NY. Highlights the premiere of “Three Roads Diverged,” conceptualized using Westbrook’s custom notation system that places equal weight on composition and improvisation in every note.',
+    artwork: {
+      src: 'https://kwjtrio.com/wj_400.jpg',
+      alt: 'Portrait of trombonist Westbrook Johnson',
+      tone: 'mono',
+    },
     tracks: [
       'They Were a Strange People',
       'Three Roads',
@@ -295,6 +317,11 @@ export const MUSICAL_WORKS: readonly MusicalWork[] = [
       'Performed regularly with Patrick Brennan’s transparency kestra at Downtown Music Gallery, Nublu, El Taller Latino Americano, Soup & Sound, Loove Annex, Intercomm, Continuum Culture & Arts, and Ibeam Brooklyn.',
     personnel:
       'Conducted & composed by Patrick Brennan with rotating NYC improvisers including Eli Asher, Claire de Brunner, On Ka’a Davis, Andrew Drury, Haruna Fukazawa, Hilliard Greene, Thomas Heberer, Jason Kao Hwang, Josh Sinton, Michael T.A. Thompson, and poet Bob Holman.',
+    artwork: {
+      src: 'https://www.transparencykestra.org/wp-content/uploads/2025/08/ketsrawebhome3on8-7-25.jpg',
+      alt: 'Patrick Brennan’s transparency kestra performing live in New York City',
+      tone: 'cyan',
+    },
     links: [
       {
         label: 'Performances & Audio Archive',
@@ -362,6 +389,11 @@ export const MUSICAL_WORKS: readonly MusicalWork[] = [
       'Member of the late Karl Berger’s Improvisers Orchestra, performing conducted orchestral improvisations rooted in CMS’s “Music Mind” deep-listening practice.',
     linerNotes:
       'Includes Music Without Borders series performances at El Taller Latino Americano (such as Patrick Brennan’s “rough hue” with the Karl Berger Improvisers Orchestra) and open public rehearsals.',
+    artwork: {
+      src: 'https://i0.wp.com/creativemusic.org/wp-content/uploads/2016/02/kbconduct.jpg?fit=500%2C333&ssl=1',
+      alt: 'Karl Berger conducting the Creative Music Studio Improvisers Orchestra',
+      tone: 'mono',
+    },
     links: [
       {
         label: 'Creative Music Studio Improvisers Orchestra',
@@ -382,6 +414,11 @@ export const MUSICAL_WORKS: readonly MusicalWork[] = [
       'Early 11-track live set capturing the Trio’s raw energy and evolving original repertoire shortly after Westbrook’s move to Brooklyn.',
     linerNotes:
       'An archival 2007 live recording featuring early versions of Can We Go Back Where We Began? pieces alongside unreleased originals.',
+    artwork: {
+      src: 'https://kwjtrio.com/canwe_inside.jpg',
+      alt: 'Inside sleeve artwork from The Karl Walters Jr Trio',
+      tone: 'mono',
+    },
     tracks: [
       'Fluxura',
       'Believe',

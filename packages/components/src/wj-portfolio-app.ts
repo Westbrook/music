@@ -815,18 +815,9 @@ export class WjPortfolioApp extends LitElement {
     this.requestUpdate();
   }
 
-  private handleOpenLinerNotes(event: CustomEvent<{ workId: string }>): void {
+  private handleSelectWork(event: CustomEvent<{ workId: string }>): void {
     this.store.selectedWorkId.set(event.detail.workId);
     this.requestUpdate();
-  }
-
-  private handleLinerDrawerChange(event: Event): void {
-    const custom = event as CustomEvent<{ proposed?: boolean; open?: boolean }>;
-    const nextOpen = custom.detail?.proposed ?? custom.detail?.open;
-    if (nextOpen === false) {
-      this.store.selectedWorkId.set(null);
-      this.requestUpdate();
-    }
   }
 
   private openContactDrawer(): void {
@@ -1022,14 +1013,13 @@ export class WjPortfolioApp extends LitElement {
             </en-segmented-control>
           </div>
 
-          <div
-            class="works-grid"
-            @wj-open-liner-notes=${this.handleOpenLinerNotes}
-          >
-            ${filteredWorks.map(
-              (work) => html`<wj-work-card .work=${work}></wj-work-card>`,
-            )}
-          </div>
+          <wj-liner-sheet
+            .works=${filteredWorks}
+            .selectedWork=${selectedWork}
+            .audioSnap=${audioSnap}
+            @wj-select-work=${this.handleSelectWork}
+            @wj-play-clip=${this.handlePlayClip}
+          ></wj-liner-sheet>
 
           ${ALL_LIVE_CLIPS.length > 0
             ? html`
@@ -1224,71 +1214,6 @@ export class WjPortfolioApp extends LitElement {
         @wj-audio-seek=${(e: CustomEvent<{ seconds: number }>) => this.audio.seek(e.detail.seconds)}
         @wj-audio-spin-default=${this.handleSpinDefault}
       ></wj-now-playing>
-
-      <en-drawer
-        placement="end"
-        dismissible
-        backdrop-dismiss
-        .open=${selectedWork !== null}
-        label=${selectedWork?.title ?? 'Liner Notes'}
-        description=${selectedWork ? `${selectedWork.ensemble} · ${selectedWork.year}` : ''}
-        @en-change=${this.handleLinerDrawerChange}
-      >
-        ${selectedWork
-          ? html`
-              <div class="drawer-stack" @wj-play-clip=${this.handlePlayClip}>
-                <p class="drawer-meta">${selectedWork.role}</p>
-                <p class="drawer-prose">${selectedWork.linerNotes}</p>
-
-                ${selectedWork.personnel
-                  ? html`
-                      <div>
-                        <h3 class="drawer-heading">Personnel</h3>
-                        <p class="drawer-prose">${selectedWork.personnel}</p>
-                      </div>
-                    `
-                  : ''}
-                ${selectedWork.tracks?.length
-                  ? html`
-                      <div>
-                        <h3 class="drawer-heading">Tracklist</h3>
-                        <ol class="track-list">
-                          ${selectedWork.tracks.map((track) => html`<li>${track}</li>`)}
-                        </ol>
-                      </div>
-                    `
-                  : ''}
-                ${selectedWork.audioClips?.length
-                  ? html`
-                      <div class="drawer-stack">
-                        <h3 class="drawer-heading">Live Audio Excerpts</h3>
-                        ${selectedWork.audioClips.map(
-                          (clip) => html`
-                            <wj-audio-clip
-                              .clip=${clip}
-                              ?active=${audioSnap.activeTrack?.id === clip.id}
-                              ?playing=${audioSnap.activeTrack?.id === clip.id &&
-                              audioSnap.isPlaying}
-                            ></wj-audio-clip>
-                          `,
-                        )}
-                      </div>
-                    `
-                  : ''}
-
-                <div class="drawer-links">
-                  ${selectedWork.links.map(
-                    (link) => html`
-                      <en-link href=${link.href} target="_blank" rel="noopener noreferrer">
-                        ${link.label} ↗
-                      </en-link>
-                    `,
-                  )}
-                </div>
-              </div>
-            `
-          : ''}
-      </en-drawer>
 
       <en-drawer
         placement="end"

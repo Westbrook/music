@@ -1,4 +1,5 @@
 export { WjAudioClip } from './wj-audio-clip.js';
+export { WjLinerSheet } from './wj-liner-sheet.js';
 export { WjNowPlaying } from './wj-now-playing.js';
 export { WjPortfolioApp } from './wj-portfolio-app.js';
 export { WjSignalChain } from './wj-signal-chain.js';

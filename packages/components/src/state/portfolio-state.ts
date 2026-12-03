@@ -48,7 +48,7 @@ export function createPortfolioStore(): PortfolioStore {
   const activeCategory = new Signal.State<WorkCategory>('all');
   const bioView = new Signal.State<BioViewMode>('full');
   const appearance = new Signal.State<AppearanceMode>('auto');
-  const selectedWorkId = new Signal.State<string | null>(null);
+  const selectedWorkId = new Signal.State<string | null>(MUSICAL_WORKS[0]?.id ?? null);
   const contactOpen = new Signal.State<boolean>(false);
 
   const currentMute = new Signal.Computed<MuteSpec>(() => {
@@ -74,9 +74,10 @@ export function createPortfolioStore(): PortfolioStore {
   });
 
   const selectedWork = new Signal.Computed<MusicalWork | null>(() => {
+    const works = filteredWorks.get();
+    if (works.length === 0) return null;
     const id = selectedWorkId.get();
-    if (!id) return null;
-    return MUSICAL_WORKS.find((work) => work.id === id) ?? null;
+    return works.find((work) => work.id === id) ?? works[0];
   });
 
   const slideNoteLabel = new Signal.Computed<string>(() => {
