@@ -1605,7 +1605,7 @@
           </en-link>
         </div>
       </div>
-    `:_``}};customElements.get(`wj-audio-clip`)||customElements.define(`wj-audio-clip`,ja);var Ma=class extends k{constructor(...e){super(...e),this.works=[],this.selectedWork=null,this.audioSnap={activeTrack:null,isPlaying:!1,currentTime:0,duration:0,error:``},this.activeBandcampAlbumId=``}static{this.properties={works:{attribute:!1},selectedWork:{attribute:!1},audioSnap:{attribute:!1},activeBandcampAlbumId:{type:String,state:!0}}}static{this.styles=D`
+    `:_``}};customElements.get(`wj-audio-clip`)||customElements.define(`wj-audio-clip`,ja);var Ma=class extends k{constructor(...e){super(...e),this.works=[],this.selectedWork=null,this.audioSnap={activeTrack:null,isPlaying:!1,currentTime:0,duration:0,error:``},this.colorScheme=`light`,this.activeBandcampAlbumId=``}static{this.properties={works:{attribute:!1},selectedWork:{attribute:!1},audioSnap:{attribute:!1},colorScheme:{type:String},activeBandcampAlbumId:{type:String,state:!0}}}static{this.styles=D`
     :host {
       display: block;
     }
@@ -2042,7 +2042,7 @@
                               <iframe
                                 class="bandcamp-frame"
                                 title=${e.bandcamp.title}
-                                src="https://bandcamp.com/EmbeddedPlayer/album=${e.bandcamp.albumId}/size=large/bgcol=f7f3ea/linkcol=bc2209/tracklist=false/artwork=small/transparent=true/"
+                                src="https://bandcamp.com/EmbeddedPlayer/album=${e.bandcamp.albumId}/size=large/bgcol=${this.colorScheme===`dark`?`15171c`:`fcf9f3`}/linkcol=${this.colorScheme===`dark`?`ff6347`:`bc2209`}/tracklist=false/artwork=small/transparent=true/"
                                 seamless
                                 loading="lazy"
                               >
@@ -2778,6 +2778,33 @@
       gap: var(--en-space-4, 1rem);
     }
 
+    @media (max-width: 720px) {
+      .header-inner {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        column-gap: 0.75rem;
+        row-gap: 0.45rem;
+        padding-block: 0.5rem 0.45rem;
+      }
+
+      .nav-links {
+        grid-column: 1 / -1;
+        order: 3;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        white-space: nowrap;
+        gap: 1rem;
+        padding-top: 0.45rem;
+        border-top: 1px solid var(--en-color-line);
+      }
+
+      .nav-links::-webkit-scrollbar {
+        display: none;
+      }
+    }
+
     .appearance-control {
       position: relative;
     }
@@ -3482,6 +3509,7 @@
             .works=${e}
             .selectedWork=${t}
             .audioSnap=${i}
+            .colorScheme=${r===`dark`||r===`auto`&&typeof window<`u`&&window.matchMedia(`(prefers-color-scheme: dark)`).matches?`dark`:`light`}
             @wj-select-work=${this.handleSelectWork}
             @wj-play-clip=${this.handlePlayClip}
             @wj-bandcamp-activate=${()=>this.audio.stop()}
