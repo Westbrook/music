@@ -671,50 +671,134 @@ export class WjPortfolioApp extends LitElement {
     .practice-grid {
       margin-top: var(--en-space-6, 1.5rem);
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
-      gap: var(--en-space-5, 1.25rem);
-      align-items: start;
+      grid-template-columns: minmax(16.5rem, 0.42fr) minmax(0, 0.58fr);
+      background: var(--en-color-surface);
+      border: 1px solid var(--en-color-line);
+      align-items: stretch;
     }
 
-    @media (max-width: 820px) {
+    @media (max-width: 860px) {
       .practice-grid {
         grid-template-columns: 1fr;
       }
     }
 
-    .notation-card {
-      background: var(--en-color-surface);
-      border: 1px solid var(--en-color-line);
-      padding: var(--en-space-5, 1.25rem);
-      display: grid;
-      gap: var(--en-space-3, 0.75rem);
+    .notation-col {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      padding: clamp(1.25rem, 3vw, 1.75rem);
+      border-inline-end: 1px solid var(--en-color-line);
     }
 
-    .notation-card h3 {
+    @media (max-width: 860px) {
+      .notation-col {
+        border-inline-end: none;
+        border-bottom: 2px solid var(--en-color-text);
+      }
+    }
+
+    .practice-accent-bar {
+      height: 0.75rem;
+      background: var(--en-color-action);
+      width: 100%;
+    }
+
+    .notation-head {
+      display: grid;
+      gap: 0.45rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--en-color-line);
+    }
+
+    .notation-kicker {
+      font-family: var(--en-font-code-family, ui-monospace, monospace);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--en-color-action-text);
+    }
+
+    .notation-col h3 {
       margin: 0;
       font-family: var(--en-font-heading-small-family);
-      font-size: 1.625rem;
+      font-weight: 800;
+      font-size: clamp(1.65rem, 2.8vw, 2.15rem);
       text-transform: uppercase;
-      line-height: 1;
+      line-height: 0.96;
+      letter-spacing: -0.01em;
+      color: var(--en-color-text);
     }
 
-    .notation-card p {
+    .notation-col p {
       margin: 0;
-      line-height: 1.6;
+      font-size: 0.9375rem;
+      line-height: 1.62;
       color: var(--en-color-text);
     }
 
     .notation-diagram {
+      margin-top: auto;
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 0.5rem;
-      padding: var(--en-space-3, 0.75rem);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       background: var(--en-color-surface-subtle);
-      border: 1px dashed var(--en-color-boundary);
+      border: 1px solid var(--en-color-line);
+      font-family: var(--en-font-code-family, ui-monospace, monospace);
+      font-size: 0.7rem;
+      font-weight: 600;
+      line-height: 1.35;
+      text-align: center;
+      color: var(--en-color-text);
+    }
+
+    .notation-diagram span {
+      padding: 0.6rem 0.4rem;
+      display: grid;
+      place-items: center;
+    }
+
+    .notation-diagram span + span {
+      border-inline-start: 1px solid var(--en-color-line);
+    }
+
+    .notation-diagram .diagram-pivot {
+      background: var(--en-color-action);
+      color: var(--en-color-on-action);
+      font-weight: 700;
+    }
+
+    .practice-notes-col {
+      padding: clamp(1.25rem, 3vw, 2rem);
+      display: grid;
+      align-content: start;
+      gap: 1.15rem;
+    }
+
+    .practice-notes-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--en-color-line);
+    }
+
+    .practice-notes-label {
       font-family: var(--en-font-code-family, ui-monospace, monospace);
       font-size: 0.75rem;
-      text-align: center;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       color: var(--en-color-text-muted);
+    }
+
+    .practice-notes-col en-accordion-item p {
+      margin: 0;
+      font-size: 0.9375rem;
+      line-height: 1.62;
+      color: var(--en-color-text);
     }
 
     footer.site-footer {
@@ -1364,9 +1448,12 @@ export class WjPortfolioApp extends LitElement {
               `}
 
           <div class="practice-grid">
-            <article class="notation-card">
-              <en-badge variant="accent">Custom Notation</en-badge>
-              <h3>“Three Roads Diverged”</h3>
+            <article class="notation-col">
+              <div class="practice-accent-bar" aria-hidden="true"></div>
+              <div class="notation-head">
+                <span class="notation-kicker">Custom Notation · 2009 · Brooklyn</span>
+                <h3>“Three Roads Diverged”</h3>
+              </div>
               <p>
                 Premiered during Westbrook’s 2009 solo trombone debut at Freddy’s Backroom in
                 Brooklyn, <em>Three Roads Diverged</em> was conceptualized using a custom
@@ -1375,51 +1462,58 @@ export class WjPortfolioApp extends LitElement {
               </p>
               <div class="notation-diagram" aria-hidden="true">
                 <span>WRITTEN PITCH<br />&amp; STRUCTURE</span>
-                <span>⇄<br />EQUAL WEIGHT</span>
+                <span class="diagram-pivot">⇄<br />EQUAL WEIGHT</span>
                 <span>LIVE TIMBRE<br />&amp; CHOICE</span>
               </div>
             </article>
 
-            <en-accordion multiple>
-              <en-accordion-item
-                open
-                value="deconstructed-trombone"
-                label="The Deconstructed Trombone"
-                heading-level="3"
-              >
-                <p>
-                  From a King 2B and Giddings Chubasco mouthpiece through Harmon, Plunger,
-                  CD-R, and Chicago Stinger mutes into a Boss ME-50 and Red Panda Particle 1,
-                  Westbrook strips brass tone down to breath, overtones, and attack — then
-                  reassembles it into live, unrepeatable textures.
-                </p>
-              </en-accordion-item>
-              <en-accordion-item
-                value="ensemble-lineage"
-                label="Improvising Ensembles &amp; Lineage"
-                heading-level="3"
-              >
-                <p>
-                  Active in Brooklyn’s creative music community since 2006, performing in
-                  ensembles led by Patrick Brennan (<em>transparency kestra</em>,
-                  <em>SOUNDWRDS</em>) and the late Karl Berger (<em>CMS Improvisers Orchestra</em>),
-                  and leading The Karl Walters Jr Trio. Studied with Brian Drye, Josh Roseman,
-                  Kitty Brazelton, Allen Shawn, Milford Graves, and Bruce Williamson.
-                </p>
-              </en-accordion-item>
-              <en-accordion-item
-                value="interdisciplinary"
-                label="Movement &amp; Collaborative Forms"
-                heading-level="3"
-              >
-                <p>
-                  Beyond jazz and experimental brass stages, Westbrook has developed
-                  compositional improvisation for dance and percussion with choreographer Ava
-                  Heller and percussionist Matthew Ferry, continuing Bennington’s tradition of
-                  cross-disciplinary experimentation.
-                </p>
-              </en-accordion-item>
-            </en-accordion>
+            <div class="practice-notes-col">
+              <div class="practice-notes-head">
+                <span class="practice-notes-label">Practice &amp; Lineage · Liner Notes</span>
+                <en-badge variant="accent">Scores &amp; Method</en-badge>
+              </div>
+
+              <en-accordion multiple>
+                <en-accordion-item
+                  open
+                  value="deconstructed-trombone"
+                  label="The Deconstructed Trombone"
+                  heading-level="3"
+                >
+                  <p>
+                    From a King 2B and Giddings Chubasco mouthpiece through Harmon, Plunger,
+                    CD-R, and Chicago Stinger mutes into a Boss ME-50 and Red Panda Particle 1,
+                    Westbrook strips brass tone down to breath, overtones, and attack — then
+                    reassembles it into live, unrepeatable textures.
+                  </p>
+                </en-accordion-item>
+                <en-accordion-item
+                  value="ensemble-lineage"
+                  label="Improvising Ensembles &amp; Lineage"
+                  heading-level="3"
+                >
+                  <p>
+                    Active in Brooklyn’s creative music community since 2006, performing in
+                    ensembles led by Patrick Brennan (<em>transparency kestra</em>,
+                    <em>SOUNDWRDS</em>) and the late Karl Berger (<em>CMS Improvisers Orchestra</em>),
+                    and leading The Karl Walters Jr Trio. Studied with Brian Drye, Josh Roseman,
+                    Kitty Brazelton, Allen Shawn, Milford Graves, and Bruce Williamson.
+                  </p>
+                </en-accordion-item>
+                <en-accordion-item
+                  value="interdisciplinary"
+                  label="Movement &amp; Collaborative Forms"
+                  heading-level="3"
+                >
+                  <p>
+                    Beyond jazz and experimental brass stages, Westbrook has developed
+                    compositional improvisation for dance and percussion with choreographer Ava
+                    Heller and percussionist Matthew Ferry, continuing Bennington’s tradition of
+                    cross-disciplinary experimentation.
+                  </p>
+                </en-accordion-item>
+              </en-accordion>
+            </div>
           </div>
         </section>
       </main>
