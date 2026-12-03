@@ -2,20 +2,20 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  brassStompboxPair,
+  blueNoteOverdrivePair,
+  blueNoteSleevePair,
   emitPortfolioThemesCSS,
-  stompboxOverdrivePair,
-} from '../packages/theme/src/brass-stompbox.ts';
+} from '../packages/theme/src/blue-note-sleeve.ts';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(__dirname, '..');
-const outFile = join(repoRoot, 'src', 'styles', 'generated', 'brass-stompbox.css');
+const outFile = join(repoRoot, 'src', 'styles', 'generated', 'blue-note-sleeve.css');
 
 const diagnostics = [
-  ...brassStompboxPair.light.diagnostics,
-  ...brassStompboxPair.dark.diagnostics,
-  ...stompboxOverdrivePair.light.diagnostics,
-  ...stompboxOverdrivePair.dark.diagnostics,
+  ...blueNoteSleevePair.light.diagnostics,
+  ...blueNoteSleevePair.dark.diagnostics,
+  ...blueNoteOverdrivePair.light.diagnostics,
+  ...blueNoteOverdrivePair.dark.diagnostics,
 ];
 
 if (diagnostics.length > 0) {
@@ -28,4 +28,4 @@ if (diagnostics.length > 0) {
 
 mkdirSync(dirname(outFile), { recursive: true });
 writeFileSync(outFile, emitPortfolioThemesCSS(), 'utf8');
-console.log(`Emitted custom En Reve themes -> src/styles/generated/brass-stompbox.css`);
+console.log('Emitted custom Blue Note En Reve themes -> src/styles/generated/blue-note-sleeve.css');
