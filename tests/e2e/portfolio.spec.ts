@@ -16,11 +16,11 @@ test.describe('Westbrook Johnson Blue Note artist portfolio', () => {
     await expect(rig.getByText('Chicago Stinger', { exact: true })).toBeVisible();
     await expect(rig.getByText('CD-R', { exact: true })).toBeVisible();
 
-    // Switch mute to CD-R and pedal to Particle 1 -> activates blue-note-overdrive
+    // Switch mute to CD-R and pedal to Particle 1 -> activates Out to Lunch! cyan theme
     await page.locator('label', { has: page.getByRole('radio', { name: 'CD-R' }) }).click();
     await page.locator('label', { has: page.getByRole('radio', { name: 'Particle 1' }) }).click();
     const bench = page.locator('wj-signal-chain section.chassis');
-    await expect(bench).toHaveAttribute('data-en-theme', 'blue-note-overdrive');
+    await expect(bench).toHaveAttribute('data-en-theme', 'blue-note-cyan');
     await expect(bench.getByText('GRANULAR DELAY')).toBeVisible();
 
     // Play Test Tone updates the persistent Now Playing turntable bar

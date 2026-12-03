@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  blueNoteOverdrivePair,
+  blueNoteCyanPair,
   blueNoteSleevePair,
   emitPortfolioThemesCSS,
 } from '../../packages/theme/src/blue-note-sleeve.js';
@@ -9,8 +9,8 @@ describe('Blue Note Sleeve custom En Reve themes', () => {
   it('resolves light and dark branches with zero contrast diagnostics', () => {
     expect(blueNoteSleevePair.light.diagnostics).toEqual([]);
     expect(blueNoteSleevePair.dark.diagnostics).toEqual([]);
-    expect(blueNoteOverdrivePair.light.diagnostics).toEqual([]);
-    expect(blueNoteOverdrivePair.dark.diagnostics).toEqual([]);
+    expect(blueNoteCyanPair.light.diagnostics).toEqual([]);
+    expect(blueNoteCyanPair.dark.diagnostics).toEqual([]);
   });
 
   it('defines distinct light and dark canvas and action tokens', () => {
@@ -18,7 +18,7 @@ describe('Blue Note Sleeve custom En Reve themes', () => {
       blueNoteSleevePair.dark.tokens['color.canvas'].cssValue,
     );
     expect(blueNoteSleevePair.light.tokens['color.action'].cssValue).not.toBe(
-      blueNoteOverdrivePair.light.tokens['color.action'].cssValue,
+      blueNoteCyanPair.light.tokens['color.action'].cssValue,
     );
   });
 

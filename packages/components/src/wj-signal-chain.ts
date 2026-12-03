@@ -286,7 +286,7 @@ export class WjSignalChain extends LitElement {
       <section
         class="chassis"
         aria-label="Interactive King 2B mute and pedal signal chain"
-        data-en-theme=${pedal.overdrive ? 'blue-note-overdrive' : 'blue-note-sleeve'}
+        data-en-theme=${pedal.overdrive ? 'blue-note-cyan' : 'blue-note-sleeve'}
         data-overdrive=${pedal.overdrive ? 'true' : 'false'}
       >
         <div class="top-bar">

@@ -25,7 +25,7 @@ export interface PortfolioStore {
   readonly contactOpen: Signal.State<boolean>;
   readonly currentMute: Signal.Computed<MuteSpec>;
   readonly currentPedal: Signal.Computed<PedalSpec>;
-  readonly themeName: Signal.Computed<'blue-note-sleeve' | 'blue-note-overdrive'>;
+  readonly themeName: Signal.Computed<'blue-note-sleeve' | 'blue-note-cyan'>;
   readonly filteredWorks: Signal.Computed<readonly MusicalWork[]>;
   readonly selectedWork: Signal.Computed<MusicalWork | null>;
   readonly slideNoteLabel: Signal.Computed<string>;
@@ -61,8 +61,8 @@ export function createPortfolioStore(): PortfolioStore {
     return PEDAL_SPECS.find((p) => p.id === id) ?? PEDAL_SPECS[0];
   });
 
-  const themeName = new Signal.Computed<'blue-note-sleeve' | 'blue-note-overdrive'>(() =>
-    currentPedal.get().overdrive ? 'blue-note-overdrive' : 'blue-note-sleeve',
+  const themeName = new Signal.Computed<'blue-note-sleeve' | 'blue-note-cyan'>(() =>
+    currentPedal.get().overdrive ? 'blue-note-cyan' : 'blue-note-sleeve',
   );
 
   const filteredWorks = new Signal.Computed<readonly MusicalWork[]>(() => {

@@ -28,13 +28,13 @@ export class WjWorkCard extends LitElement {
     }
 
     .cat-no {
-      font-family: var(--en-font-heading-small-family);
-      font-weight: 700;
-      font-size: 1.375rem;
-      line-height: 1;
+      font-family: var(--en-font-heading-medium-family);
+      font-weight: 800;
+      font-size: 2rem;
+      line-height: 0.9;
       color: var(--en-color-action-text);
       font-variant-numeric: tabular-nums;
-      letter-spacing: -0.03em;
+      letter-spacing: -0.02em;
     }
 
     .meta-right {
@@ -53,9 +53,10 @@ export class WjWorkCard extends LitElement {
     .title {
       margin: var(--en-space-2, 0.5rem) 0 0;
       font-family: var(--en-font-heading-small-family);
-      font-size: 1.25rem;
-      line-height: 1.22;
-      letter-spacing: -0.02em;
+      font-size: 1.5rem;
+      line-height: 1.05;
+      letter-spacing: -0.01em;
+      text-transform: uppercase;
       color: var(--en-color-text);
     }
 

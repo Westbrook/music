@@ -18,7 +18,7 @@ describe('Portfolio signal state & central audio manager', () => {
 
     store.pedalId.set('particle-1');
     expect(store.currentPedal.get().label).toBe('Red Panda Particle 1');
-    expect(store.themeName.get()).toBe('blue-note-overdrive');
+    expect(store.themeName.get()).toBe('blue-note-cyan');
 
     store.pedalId.set('bypass');
     expect(store.themeName.get()).toBe('blue-note-sleeve');

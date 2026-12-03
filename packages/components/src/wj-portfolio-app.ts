@@ -58,7 +58,6 @@ export class WjPortfolioApp extends LitElement {
       padding: 0.5rem 0.875rem;
       background: var(--en-color-action);
       color: var(--en-color-on-action);
-      border-radius: var(--en-radius-control, 0.25rem);
       text-decoration: none;
       font-weight: 700;
     }
@@ -68,18 +67,18 @@ export class WjPortfolioApp extends LitElement {
     }
 
     .shell {
-      max-width: 72rem;
+      max-width: 74rem;
       margin-inline: auto;
-      padding-inline: clamp(1rem, 3vw, 2rem);
+      padding-inline: clamp(1rem, 3vw, 2.25rem);
     }
 
     header.site-header {
       position: sticky;
       top: 0;
       z-index: 20;
-      background: color-mix(in srgb, var(--en-color-canvas) 92%, transparent);
-      backdrop-filter: blur(10px);
-      border-bottom: 2px solid var(--en-color-text);
+      background: color-mix(in srgb, var(--en-color-canvas) 94%, transparent);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--en-color-line);
     }
 
     .header-inner {
@@ -88,36 +87,35 @@ export class WjPortfolioApp extends LitElement {
       align-items: center;
       justify-content: space-between;
       gap: var(--en-space-3, 0.75rem);
-      padding-block: 0.75rem;
+      padding-block: 0.65rem;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 0.625rem;
+      gap: 0.5rem;
       text-decoration: none;
       color: var(--en-color-text);
     }
 
-    .brand-mark {
+    .brand-oval {
       display: inline-grid;
       place-items: center;
-      width: 2rem;
-      height: 2rem;
-      background: var(--en-color-action);
-      color: var(--en-color-on-action);
-      font-family: var(--en-font-heading-small-family);
-      font-weight: 700;
-      font-size: 0.875rem;
-      letter-spacing: -0.02em;
-      border-radius: 2px;
+      padding: 0.125rem 0.55rem;
+      border: 1.5px solid var(--en-color-text);
+      border-radius: 9999px;
+      font-family: var(--en-font-code-family, ui-monospace, monospace);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
     }
 
     .brand-name {
       font-family: var(--en-font-heading-small-family);
-      font-weight: 700;
-      font-size: 1.0625rem;
-      letter-spacing: -0.02em;
+      font-weight: 800;
+      font-size: 1.1875rem;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
     }
 
     .nav-links {
@@ -129,216 +127,304 @@ export class WjPortfolioApp extends LitElement {
 
     main {
       display: grid;
-      gap: clamp(3rem, 6vw, 4.75rem);
-      padding-block: clamp(1.5rem, 3.5vw, 2.75rem) clamp(3.5rem, 6vw, 5rem);
+      gap: clamp(3.5rem, 7vw, 5.5rem);
+      padding-block: clamp(1.5rem, 3vw, 2.75rem) clamp(4rem, 7vw, 6rem);
     }
 
     main > section {
       scroll-margin-top: 5rem;
     }
 
-    /* Reid Miles / Blue Note LP Jacket Hero */
-    .sleeve-hero {
+    /* Reid Miles / Blue Note Poster Hero
+     * Draws directly from Unity (split giant type + tumbling red circles),
+     * Destination... Out! (daring white space + tilted OUT! stamp + stacked red/black condensed type),
+     * Out to Lunch! (pipe-separated credit strip + oval catalog emblem + wide heavy quote + cyan panel),
+     * and Cafe Bohemia (edge-to-edge vermilion display energy).
+     */
+    .poster-hero {
+      position: relative;
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.9fr);
-      border: 2px solid var(--en-color-text);
-      border-radius: var(--en-radius-container, 0.375rem);
-      overflow: hidden;
-      background: var(--en-color-surface);
+      gap: 0;
+      border-bottom: 2px solid var(--en-color-text);
+      padding-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
     }
 
-    @media (max-width: 820px) {
-      .sleeve-hero {
+    .poster-upper {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: start;
+      gap: 1.5rem;
+      padding-top: clamp(0.5rem, 2vw, 1.5rem);
+    }
+
+    @media (max-width: 720px) {
+      .poster-upper {
         grid-template-columns: 1fr;
       }
     }
 
-    .sleeve-cobalt {
-      background: #1455b0;
-      color: #ffffff;
-      padding: clamp(1.75rem, 4.5vw, 3.25rem);
-      display: grid;
-      align-content: space-between;
-      gap: 1.5rem;
-      position: relative;
-    }
-
-    .sleeve-top-strip {
+    .poster-stamps {
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 1rem;
-      font-family: var(--en-font-code-family, ui-monospace, monospace);
-      font-size: 0.8125rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.35);
-      padding-bottom: 0.75rem;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 1.25rem;
+      padding-top: 0.25rem;
     }
 
-    .sleeve-cobalt h1 {
+    @media (max-width: 720px) {
+      .poster-stamps {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+      }
+    }
+
+    /* Delicate Out to Lunch! / Unity catalog badge */
+    .bn-emblem {
+      display: grid;
+      justify-items: end;
+      gap: 0.2rem;
+      font-family: var(--en-font-code-family, ui-monospace, monospace);
+      font-size: 0.6875rem;
+      letter-spacing: 0.08em;
+      color: var(--en-color-text-muted);
+    }
+
+    .bn-stereo-box {
+      border: 1px solid var(--en-color-text-muted);
+      padding: 0.1rem 0.4rem;
+      font-weight: 600;
+    }
+
+    .bn-oval-row {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .bn-oval {
+      border: 1px solid var(--en-color-text-muted);
+      border-radius: 9999px;
+      padding: 0.1rem 0.5rem;
+      font-weight: 600;
+    }
+
+    /* Destination... Out! playfully tilted stamp */
+    .tilted-stamp {
+      display: inline-grid;
+      justify-items: center;
+      gap: 0.25rem;
+      padding: 0.65rem 1rem;
+      background: var(--en-color-text);
+      color: var(--en-color-canvas);
+      transform: rotate(-11deg);
+      transform-origin: center;
+      box-shadow: 6px 6px 0 var(--en-color-action);
+    }
+
+    .tilted-stamp strong {
+      font-family: var(--en-font-heading-large-family);
+      font-size: clamp(1.75rem, 3vw, 2.5rem);
+      line-height: 0.88;
+      letter-spacing: -0.02em;
+    }
+
+    .tilted-stamp span {
+      font-family: var(--en-font-code-family, ui-monospace, monospace);
+      font-size: 0.6875rem;
+      letter-spacing: 0.12em;
+    }
+
+    /* Unity + Cafe Bohemia + Destination... Out! monumental stacked typography */
+    .monumental-lockup {
+      display: grid;
+      gap: 0.15rem;
+    }
+
+    .word-row {
+      display: flex;
+      align-items: center;
+      gap: clamp(0.75rem, 2vw, 1.75rem);
+      flex-wrap: wrap;
+    }
+
+    .poster-hero h1 {
       margin: 0;
       font-family: var(--en-font-heading-large-family);
-      font-size: clamp(2.75rem, 6.5vw, 4.75rem);
-      line-height: 0.94;
-      letter-spacing: -0.04em;
-      color: #ffffff;
+      font-weight: 800;
+      font-size: clamp(4.25rem, 12.5vw, 9.75rem);
+      line-height: 0.82;
+      letter-spacing: -0.03em;
       text-transform: uppercase;
+      color: var(--en-color-text);
     }
 
-    .sleeve-cobalt .hero-lead {
+    .poster-surname {
+      display: block;
+      color: var(--en-color-action);
+    }
+
+    /* Unity's 4 tumbling vermilion circles */
+    .unity-dots {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.35rem;
+      align-self: center;
+      padding-block: 0.25rem;
+    }
+
+    .unity-dot {
+      width: clamp(1.25rem, 2.8vw, 2.35rem);
+      height: clamp(1.25rem, 2.8vw, 2.35rem);
+      border-radius: 9999px;
+      background: var(--en-color-action);
+    }
+
+    .unity-dot:nth-child(2) {
+      transform: translateX(22%);
+    }
+
+    .unity-dot:nth-child(3) {
+      transform: translateX(-18%);
+    }
+
+    .unity-dots[data-playing='true'] .unity-dot {
+      @media (prefers-reduced-motion: no-preference) {
+        animation: unity-pulse 1.1s ease-in-out infinite alternate;
+      }
+    }
+
+    .unity-dots[data-playing='true'] .unity-dot:nth-child(2) {
+      animation-delay: 0.18s;
+    }
+
+    .unity-dots[data-playing='true'] .unity-dot:nth-child(3) {
+      animation-delay: 0.36s;
+    }
+
+    .unity-dots[data-playing='true'] .unity-dot:nth-child(4) {
+      animation-delay: 0.54s;
+    }
+
+    @keyframes unity-pulse {
+      from {
+        transform: scale(0.88);
+        opacity: 0.85;
+      }
+      to {
+        transform: scale(1.06);
+        opacity: 1;
+      }
+    }
+
+    /* Out to Lunch! pipe-separated condensed credit strip */
+    .credit-strip {
+      margin-top: clamp(1.25rem, 2.5vw, 2rem);
+      padding-block: 0.6rem;
+      border-top: 1px solid var(--en-color-text);
+      border-bottom: 1px solid var(--en-color-text);
+      font-family: var(--en-font-heading-small-family);
+      font-weight: 700;
+      font-size: clamp(0.9375rem, 1.8vw, 1.25rem);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--en-color-text);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem 1rem;
+    }
+
+    .credit-sep {
+      color: var(--en-color-action);
+      font-weight: 400;
+    }
+
+    /* Wide heavy 'OUT TO LUNCH!' contrast bar + cyan editorial strip */
+    .hero-bottom-band {
+      margin-top: 1.25rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr);
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    @media (max-width: 780px) {
+      .hero-bottom-band {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .wide-motto {
       margin: 0;
-      font-size: clamp(1.0625rem, 2vw, 1.25rem);
-      line-height: 1.5;
-      color: rgba(255, 255, 255, 0.92);
-      max-width: 36ch;
+      font-family: 'Syne', var(--en-font-heading-large-family);
+      font-weight: 800;
+      font-size: clamp(1.75rem, 4vw, 3rem);
+      line-height: 0.96;
+      letter-spacing: -0.03em;
+      text-transform: uppercase;
+      color: var(--en-color-text);
     }
 
-    .sleeve-actions {
+    .hero-cta-col {
+      display: grid;
+      gap: 0.875rem;
+      justify-items: start;
+    }
+
+    .hero-lead {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.55;
+      color: var(--en-color-text-muted);
+    }
+
+    .hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 0.75rem;
     }
 
-    .sleeve-art {
-      background: #101318;
-      color: #f4efe4;
-      padding: clamp(1.5rem, 3.5vw, 2.5rem);
-      display: grid;
-      place-items: center;
-      gap: 1.25rem;
-      position: relative;
-      border-inline-start: 2px solid var(--en-color-text);
-    }
-
-    @media (max-width: 820px) {
-      .sleeve-art {
-        border-inline-start: none;
-        border-top: 2px solid var(--en-color-text);
-      }
-    }
-
-    .vinyl-wrap {
-      width: min(16.5rem, 62vw);
-      aspect-ratio: 1;
-      border-radius: 9999px;
-      background:
-        repeating-radial-gradient(
-          circle at center,
-          rgba(255, 255, 255, 0.06) 0 1px,
-          transparent 1px 6px
-        ),
-        radial-gradient(circle at 30% 30%, #232a36 0%, #101318 65%);
-      border: 2px solid rgba(244, 239, 228, 0.25);
-      display: grid;
-      place-items: center;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
-    }
-
-    .vinyl-wrap[data-spinning='true'] {
-      @media (prefers-reduced-motion: no-preference) {
-        animation: lp-spin 9s linear infinite;
-      }
-    }
-
-    @keyframes lp-spin {
-      from {
-        transform: rotate(0deg);
-      }
-      to {
-        transform: rotate(360deg);
-      }
-    }
-
-    .vinyl-label {
-      width: 44%;
-      aspect-ratio: 1;
-      border-radius: 9999px;
-      background: conic-gradient(from 180deg, #1455b0 0 180deg, #f4efe4 180deg 360deg);
-      display: grid;
-      place-items: center;
-      position: relative;
-      border: 3px solid #f4efe4;
-      text-align: center;
-      padding: 0.5rem;
-    }
-
-    .vinyl-label-text {
-      font-family: var(--en-font-code-family, ui-monospace, monospace);
-      font-size: 0.625rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      color: #101318;
-      background: #f4efe4;
-      padding: 0.15rem 0.35rem;
-      border-radius: 2px;
-      transform: translateY(-1.2rem);
-    }
-
-    .vinyl-spindle {
-      position: absolute;
-      width: 0.75rem;
-      height: 0.75rem;
-      border-radius: 9999px;
-      background: #101318;
-      border: 2px solid #f4efe4;
-    }
-
-    .sleeve-caption {
-      width: 100%;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.75rem;
-      font-family: var(--en-font-code-family, ui-monospace, monospace);
-      font-size: 0.75rem;
-      color: #c8d2e1;
-      border-top: 1px solid rgba(244, 239, 228, 0.2);
-      padding-top: 0.75rem;
-    }
-
-    /* Section Headings — Zero Eyebrows, Bold Blue Note Side Markers */
+    /* Section Headers — Zero Eyebrows, Bold Condensed Poster Rules */
     .section-head {
       display: flex;
       flex-wrap: wrap;
-      align-items: center;
+      align-items: flex-end;
       justify-content: space-between;
       gap: var(--en-space-3, 0.75rem);
       margin-bottom: var(--en-space-5, 1.25rem);
-      padding-bottom: 0.75rem;
+      padding-bottom: 0.65rem;
       border-bottom: 2px solid var(--en-color-text);
     }
 
     .heading-lockup {
       display: flex;
-      align-items: center;
-      gap: 0.875rem;
+      align-items: baseline;
+      gap: 0.75rem;
     }
 
-    .side-stamp {
-      display: inline-grid;
-      place-items: center;
-      padding: 0.25rem 0.6rem;
-      background: var(--en-color-action);
-      color: var(--en-color-on-action);
-      font-family: var(--en-font-code-family, ui-monospace, monospace);
-      font-weight: 700;
-      font-size: 0.8125rem;
-      letter-spacing: 0.04em;
-      border-radius: 2px;
+    .side-index {
+      font-family: var(--en-font-heading-medium-family);
+      font-weight: 800;
+      font-size: clamp(1.5rem, 3vw, 2.25rem);
+      line-height: 1;
+      color: var(--en-color-action);
       font-variant-numeric: tabular-nums;
-      flex: none;
     }
 
     h2 {
       margin: 0;
       font-family: var(--en-font-heading-medium-family);
-      font-size: clamp(1.625rem, 3.2vw, 2.35rem);
-      line-height: 1.1;
-      letter-spacing: -0.03em;
+      font-weight: 800;
+      font-size: clamp(2rem, 4.5vw, 3.25rem);
+      line-height: 0.92;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
       color: var(--en-color-text);
     }
 
+    /* Cafe Bohemia Contact-Sheet Grid */
     .works-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(18.5rem, 1fr));
@@ -348,8 +434,7 @@ export class WjPortfolioApp extends LitElement {
     .live-strip {
       margin-top: var(--en-space-6, 1.5rem);
       background: var(--en-color-surface);
-      border: 2px solid var(--en-color-line);
-      border-radius: var(--en-radius-container, 0.375rem);
+      border: 1px solid var(--en-color-line);
       padding: var(--en-space-5, 1.25rem);
       display: grid;
       gap: var(--en-space-3, 0.75rem);
@@ -361,46 +446,56 @@ export class WjPortfolioApp extends LitElement {
       align-items: center;
       justify-content: space-between;
       gap: var(--en-space-2, 0.5rem);
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--en-color-line);
     }
 
     .live-strip h3 {
       margin: 0;
       font-family: var(--en-font-heading-small-family);
-      font-size: 1.125rem;
-      letter-spacing: -0.01em;
+      font-size: 1.375rem;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
     }
 
-    /* Hardware Spec Grid */
+    /* Hardware Modernist 3-Column Print Sheet */
     .hardware-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
-      gap: var(--en-space-4, 1rem);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border: 1px solid var(--en-color-line);
+      background: var(--en-color-line);
+      gap: 1px;
+    }
+
+    @media (max-width: 820px) {
+      .hardware-grid {
+        grid-template-columns: 1fr;
+      }
     }
 
     .hardware-card {
       background: var(--en-color-surface);
-      border: 2px solid var(--en-color-line);
-      border-radius: var(--en-radius-container, 0.375rem);
       padding: var(--en-space-5, 1.25rem);
       display: grid;
       align-content: start;
-      gap: var(--en-space-3, 0.75rem);
+      gap: var(--en-space-4, 1rem);
     }
 
     .hardware-head {
       display: flex;
       justify-content: space-between;
-      align-items: center;
+      align-items: baseline;
       gap: 0.75rem;
       padding-bottom: 0.625rem;
-      border-bottom: 1px solid var(--en-color-line);
+      border-bottom: 2px solid var(--en-color-text);
     }
 
     .hardware-head h3 {
       margin: 0;
       font-family: var(--en-font-heading-small-family);
-      font-size: 1.1875rem;
-      letter-spacing: -0.02em;
+      font-size: 1.5rem;
+      text-transform: uppercase;
+      line-height: 1;
     }
 
     .hardware-code {
@@ -415,24 +510,24 @@ export class WjPortfolioApp extends LitElement {
       padding: 0;
       list-style: none;
       display: grid;
-      gap: 0.875rem;
+      gap: 1rem;
     }
 
     .hardware-item-name {
       margin: 0;
       font-weight: 700;
-      font-size: 1rem;
+      font-size: 1.0625rem;
       color: var(--en-color-text);
     }
 
     .hardware-item-note {
       margin: 0.2rem 0 0;
       font-size: 0.875rem;
-      line-height: 1.48;
+      line-height: 1.5;
       color: var(--en-color-text-muted);
     }
 
-    /* Bio & Practice */
+    /* Asymmetric Editorial Bio & Practice Spread */
     .bio-prose {
       margin: 0;
       max-width: 66ch;
@@ -450,15 +545,14 @@ export class WjPortfolioApp extends LitElement {
     .signal-block {
       background: var(--en-color-surface);
       border: 1px solid var(--en-color-line);
-      border-radius: var(--en-radius-container, 0.375rem);
       padding: var(--en-space-4, 1rem);
     }
 
     .signal-block-label {
       margin: 0 0 0.375rem;
       font-family: var(--en-font-heading-small-family);
-      font-size: 0.9375rem;
-      font-weight: 700;
+      font-size: 1.125rem;
+      text-transform: uppercase;
       color: var(--en-color-action-text);
     }
 
@@ -485,8 +579,7 @@ export class WjPortfolioApp extends LitElement {
 
     .notation-card {
       background: var(--en-color-surface);
-      border: 2px solid var(--en-color-line);
-      border-radius: var(--en-radius-container, 0.375rem);
+      border: 1px solid var(--en-color-line);
       padding: var(--en-space-5, 1.25rem);
       display: grid;
       gap: var(--en-space-3, 0.75rem);
@@ -495,7 +588,9 @@ export class WjPortfolioApp extends LitElement {
     .notation-card h3 {
       margin: 0;
       font-family: var(--en-font-heading-small-family);
-      font-size: 1.25rem;
+      font-size: 1.625rem;
+      text-transform: uppercase;
+      line-height: 1;
     }
 
     .notation-card p {
@@ -509,7 +604,6 @@ export class WjPortfolioApp extends LitElement {
       grid-template-columns: repeat(3, 1fr);
       gap: 0.5rem;
       padding: var(--en-space-3, 0.75rem);
-      border-radius: var(--en-radius-control, 0.25rem);
       background: var(--en-color-surface-subtle);
       border: 1px dashed var(--en-color-boundary);
       font-family: var(--en-font-code-family, ui-monospace, monospace);
@@ -565,7 +659,8 @@ export class WjPortfolioApp extends LitElement {
     .drawer-heading {
       margin: 0 0 0.35rem;
       font-family: var(--en-font-heading-small-family);
-      font-size: 0.9375rem;
+      font-size: 1.0625rem;
+      text-transform: uppercase;
       color: var(--en-color-action-text);
     }
 
@@ -788,7 +883,7 @@ export class WjPortfolioApp extends LitElement {
         <a class="skip-link" href="#main-content">Skip to content</a>
         <div class="shell header-inner">
           <a class="brand" href="#top">
-            <span class="brand-mark" aria-hidden="true">WJ</span>
+            <span class="brand-oval" aria-hidden="true">2006</span>
             <span class="brand-name">Westbrook Johnson</span>
           </a>
 
@@ -814,42 +909,70 @@ export class WjPortfolioApp extends LitElement {
       </header>
 
       <main id="main-content" class="shell">
-        <section id="top" class="sleeve-hero" aria-labelledby="hero-heading">
-          <div class="sleeve-cobalt">
-            <div class="sleeve-top-strip">
-              <span>WJ · BLP 2006</span>
-              <span>BROOKLYN, NY</span>
+        <section id="top" class="poster-hero" aria-labelledby="hero-heading">
+          <div class="poster-upper">
+            <div class="monumental-lockup">
+              <h1 id="hero-heading">
+                <span class="word-row">
+                  <span>WESTBROOK</span>
+                  <span
+                    class="unity-dots"
+                    data-playing=${audioSnap.isPlaying ? 'true' : 'false'}
+                    aria-hidden="true"
+                  >
+                    <span class="unity-dot"></span>
+                    <span class="unity-dot"></span>
+                    <span class="unity-dot"></span>
+                    <span class="unity-dot"></span>
+                  </span>
+                </span>
+                <span class="poster-surname">JOHNSON</span>
+              </h1>
             </div>
 
-            <div>
-              <h1 id="hero-heading">Westbrook<br />Johnson</h1>
-            </div>
+            <div class="poster-stamps" aria-hidden="true">
+              <div class="bn-emblem">
+                <span class="bn-stereo-box">STEREO · BROOKLYN</span>
+                <div class="bn-oval-row">
+                  <span class="bn-oval">2006</span>
+                  <span>TROMBONE</span>
+                </div>
+              </div>
 
-            <p class="hero-lead">
-              Trombone deconstructed tone by tone — King 2B brass, traditional &amp; improvised
-              mutes, guitar pedals, and unrepeatable ensemble improvisation.
-            </p>
-
-            <div class="sleeve-actions">
-              <en-button variant="secondary" @click=${() => this.scrollToSection('listen')}>
-                Spin Recordings
-              </en-button>
-              <en-button variant="secondary" @click=${() => this.scrollToSection('bench')}>
-                Try the Mute Bench
-              </en-button>
+              <div class="tilted-stamp">
+                <strong>OUT!</strong>
+                <span>KING 2B · LIVE</span>
+              </div>
             </div>
           </div>
 
-          <div class="sleeve-art" aria-hidden="true">
-            <div class="vinyl-wrap" data-spinning=${audioSnap.isPlaying ? 'true' : 'false'}>
-              <div class="vinyl-label">
-                <span class="vinyl-label-text">KING 2B</span>
-                <span class="vinyl-spindle"></span>
+          <div class="credit-strip" aria-label="Instrument and rig credits">
+            <span>KING 2B TROMBONE</span>
+            <span class="credit-sep" aria-hidden="true">|</span>
+            <span>GIDDINGS CHUBASCO</span>
+            <span class="credit-sep" aria-hidden="true">|</span>
+            <span>HARMON · PLUNGER · CD-R · CHICAGO STINGER</span>
+            <span class="credit-sep" aria-hidden="true">|</span>
+            <span>BOSS ME-50</span>
+            <span class="credit-sep" aria-hidden="true">|</span>
+            <span>RED PANDA PARTICLE 1</span>
+          </div>
+
+          <div class="hero-bottom-band">
+            <p class="wide-motto">‘TONE BY TONE!’</p>
+            <div class="hero-cta-col">
+              <p class="hero-lead">
+                Deconstructing the trombone with traditional &amp; improvised mutes, guitar
+                effects pedals, written scores, and unrepeatable Brooklyn ensemble improvisation.
+              </p>
+              <div class="hero-actions">
+                <en-button variant="primary" @click=${() => this.scrollToSection('listen')}>
+                  Spin Recordings
+                </en-button>
+                <en-button variant="secondary" @click=${() => this.scrollToSection('bench')}>
+                  Try the Mute Bench
+                </en-button>
               </div>
-            </div>
-            <div class="sleeve-caption">
-              <span>33⅓ RPM · STEREO</span>
-              <span>MUTES + PEDALS</span>
             </div>
           </div>
         </section>
@@ -857,10 +980,10 @@ export class WjPortfolioApp extends LitElement {
         <section id="bench" aria-labelledby="bench-heading">
           <div class="section-head">
             <div class="heading-lockup">
-              <span class="side-stamp">A1</span>
+              <span class="side-index">A1</span>
               <h2 id="bench-heading">Soundcheck Bench</h2>
             </div>
-            <en-badge variant="accent">Interactive Rig</en-badge>
+            <en-badge variant="accent">King 2B · Live DSP</en-badge>
           </div>
 
           <wj-signal-chain
@@ -879,7 +1002,7 @@ export class WjPortfolioApp extends LitElement {
         <section id="listen" aria-labelledby="listen-heading">
           <div class="section-head">
             <div class="heading-lockup">
-              <span class="side-stamp">A2</span>
+              <span class="side-index">A2</span>
               <h2 id="listen-heading">Recorded &amp; Live Works</h2>
             </div>
 
@@ -936,7 +1059,7 @@ export class WjPortfolioApp extends LitElement {
         <section id="rig" aria-labelledby="rig-heading">
           <div class="section-head">
             <div class="heading-lockup">
-              <span class="side-stamp">B1</span>
+              <span class="side-index">B1</span>
               <h2 id="rig-heading">The Hardware</h2>
             </div>
             <en-button size="small" variant="secondary" @click=${() => this.scrollToSection('bench')}>
@@ -971,7 +1094,7 @@ export class WjPortfolioApp extends LitElement {
         <section id="about" aria-labelledby="about-heading">
           <div class="section-head">
             <div class="heading-lockup">
-              <span class="side-stamp">B2</span>
+              <span class="side-index">B2</span>
               <h2 id="about-heading">Tone by Tone</h2>
             </div>
 

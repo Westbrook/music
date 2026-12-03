@@ -2,7 +2,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  blueNoteOverdrivePair,
+  blueNoteCyanPair,
   blueNoteSleevePair,
   emitPortfolioThemesCSS,
 } from '../packages/theme/src/blue-note-sleeve.ts';
@@ -14,8 +14,8 @@ const outFile = join(repoRoot, 'src', 'styles', 'generated', 'blue-note-sleeve.c
 const diagnostics = [
   ...blueNoteSleevePair.light.diagnostics,
   ...blueNoteSleevePair.dark.diagnostics,
-  ...blueNoteOverdrivePair.light.diagnostics,
-  ...blueNoteOverdrivePair.dark.diagnostics,
+  ...blueNoteCyanPair.light.diagnostics,
+  ...blueNoteCyanPair.dark.diagnostics,
 ];
 
 if (diagnostics.length > 0) {
