@@ -2236,11 +2236,6 @@
       flex-wrap: nowrap;
     }
 
-    .stop-btn[data-hidden='true'] {
-      visibility: hidden;
-      pointer-events: none;
-    }
-
     .expand-toggle {
       display: none;
     }
@@ -2302,6 +2297,7 @@
       }
 
       .bar[data-expanded='true'] .secondary-controls {
+        order: 4;
         grid-column: 1 / -1;
         padding-top: 0.5rem;
         border-top: 1px solid var(--en-color-line);
@@ -2347,26 +2343,6 @@
             ${i?v`<p class="error">${i}</p>`:``}
           </div>
 
-          <div class="primary-actions">
-            <en-button
-              class="primary-play-btn"
-              size="small"
-              variant="primary"
-              @click=${()=>this.emit(`wj-audio-toggle`)}
-            >
-              ${t?`Pause`:`Play`}
-            </en-button>
-            <en-button
-              class="expand-toggle"
-              size="small"
-              variant="secondary"
-              aria-expanded=${this.expanded?`true`:`false`}
-              @click=${this.toggleExpanded}
-            >
-              ${this.expanded?`Less`:`More`}
-            </en-button>
-          </div>
-
           <div class="secondary-controls">
             ${e.kind===`clip`&&r>0?v`
                   <div class="scrub">
@@ -2397,15 +2373,34 @@
                   </en-link>
                 `:``}
 
+            ${a?v`
+                  <en-button
+                    size="small"
+                    variant="secondary"
+                    @click=${()=>this.emit(`wj-audio-stop`)}
+                  >
+                    Stop
+                  </en-button>
+                `:``}
+          </div>
+
+          <div class="primary-actions">
             <en-button
-              class="stop-btn"
+              class="primary-play-btn"
+              size="small"
+              variant="primary"
+              @click=${()=>this.emit(`wj-audio-toggle`)}
+            >
+              ${t?`Pause`:`Play`}
+            </en-button>
+            <en-button
+              class="expand-toggle"
               size="small"
               variant="secondary"
-              data-hidden=${a?`false`:`true`}
-              ?disabled=${!a}
-              @click=${()=>this.emit(`wj-audio-stop`)}
+              aria-expanded=${this.expanded?`true`:`false`}
+              @click=${this.toggleExpanded}
             >
-              Stop
+              ${this.expanded?`Less`:`More`}
             </en-button>
           </div>
         </div>
