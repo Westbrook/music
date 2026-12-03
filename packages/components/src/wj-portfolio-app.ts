@@ -24,6 +24,7 @@ import {
 
 const STORAGE_KEY = 'color-scheme';
 const MOOD_STORAGE_KEY = 'wj-mood';
+const CONTACT_EMAIL = 'kwjtrio@gmail.com';
 
 export class WjPortfolioApp extends LitElement {
   private readonly store: PortfolioStore = createPortfolioStore();
@@ -31,10 +32,12 @@ export class WjPortfolioApp extends LitElement {
   private unsubscribeAudio: (() => void) | null = null;
   private storageListener: ((e: StorageEvent) => void) | null = null;
   private contactSubmitted = false;
+  private contactMailtoHref = '';
   private appearanceMenuOpen = false;
 
   static properties = {
     contactSubmitted: { type: Boolean, state: true },
+    contactMailtoHref: { type: String, state: true },
     appearanceMenuOpen: { type: Boolean, state: true },
   };
 
@@ -1077,6 +1080,7 @@ export class WjPortfolioApp extends LitElement {
 
   private openContactDrawer(): void {
     this.contactSubmitted = false;
+    this.contactMailtoHref = '';
     this.store.contactOpen.set(true);
     this.requestUpdate();
   }
@@ -1123,25 +1127,32 @@ export class WjPortfolioApp extends LitElement {
       }
     }
 
-    const body = new URLSearchParams();
-    body.set('form-name', 'booking');
+    const values = new Map<string, string>();
     for (const field of fields) {
       const name = field.getAttribute('name') ?? field.name;
       if (name) {
-        body.set(name, String(field.value ?? ''));
+        values.set(name, String(field.value ?? '').trim());
       }
     }
 
-    if (typeof fetch !== 'undefined') {
-      void fetch('/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: body.toString(),
-      }).catch(() => {
-        // Static preview fallback: still acknowledge cleanly.
-      });
-    }
+    const senderName = values.get('name') ?? '';
+    const subject = values.get('subject') || 'Booking / Music Inquiry';
+    const message = values.get('message') ?? '';
+    const bodyText = senderName ? `${message}\n\n— ${senderName}` : message;
+
+    const mailtoHref = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(bodyText)}`;
+    this.contactMailtoHref = mailtoHref;
     this.contactSubmitted = true;
+
+    if (typeof document !== 'undefined') {
+      const anchor = document.createElement('a');
+      anchor.href = mailtoHref;
+      anchor.style.display = 'none';
+      document.body.appendChild(anchor);
+      anchor.click();
+      anchor.remove();
+    }
+
     form.reset();
     this.requestUpdate();
   }
@@ -1603,10 +1614,13 @@ export class WjPortfolioApp extends LitElement {
         ${this.contactSubmitted
           ? html`
               <div class="drawer-stack">
-                <en-badge variant="success">Message Sent</en-badge>
+                <en-badge variant="success">Email Ready</en-badge>
                 <p class="drawer-prose">
-                  Thanks for reaching out — Westbrook will get back to you soon.
+                  Your mail app should open a pre-filled draft to
+                  <strong>${CONTACT_EMAIL}</strong>. If it didn’t open automatically, use the
+                  link below.
                 </p>
+                <en-link href=${this.contactMailtoHref}>Open Draft in Mail App ↗</en-link>
               </div>
               <en-button slot="footer" variant="secondary" @click=${this.closeContactDrawer}>
                 Close
@@ -1616,12 +1630,8 @@ export class WjPortfolioApp extends LitElement {
               <form
                 id="booking-form"
                 class="contact-form"
-                name="booking"
-                method="POST"
-                data-netlify="true"
                 @submit=${this.handleContactSubmit}
               >
-                <input type="hidden" name="form-name" value="booking" />
                 <en-text-field
                   label="Your name"
                   name="name"
@@ -1629,11 +1639,9 @@ export class WjPortfolioApp extends LitElement {
                   placeholder="Alex Rivera"
                 ></en-text-field>
                 <en-text-field
-                  label="Email"
-                  name="email"
-                  type="email"
-                  required
-                  placeholder="alex@example.com"
+                  label="Subject"
+                  name="subject"
+                  placeholder="Booking / Music Inquiry"
                 ></en-text-field>
                 <en-textarea
                   label="Message"

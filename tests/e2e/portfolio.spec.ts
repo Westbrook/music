@@ -103,14 +103,18 @@ test.describe('Westbrook Johnson Blue Note artist portfolio', () => {
     await expect(linerSheet.locator('.typo-plate')).toBeVisible();
     await expect(linerSheet.locator('wj-audio-clip')).toHaveCount(11);
 
-    // Booking & Inquiries drawer: footer Send Inquiry validates and submits form
+    // Booking & Inquiries drawer: footer Send Inquiry builds a mailto:kwjtrio@gmail.com draft
     await page.getByRole('button', { name: 'Send an Inquiry' }).click();
     const drawer = page.locator('en-drawer');
     await drawer.getByLabel('Your name').fill('Alex Rivera');
-    await drawer.getByLabel('Email').fill('alex@example.com');
+    await drawer.getByLabel('Subject').fill('Brooklyn Trio Set');
     await drawer.getByLabel('Message').fill('Interested in booking a Brooklyn trio set.');
     await drawer.getByRole('button', { name: 'Send Inquiry' }).click();
-    await expect(drawer.getByText('Message Sent')).toBeVisible();
+    await expect(drawer.getByText('Email Ready')).toBeVisible();
+    await expect(drawer.getByRole('link', { name: /Open Draft in Mail App/i })).toHaveAttribute(
+      'href',
+      /mailto:kwjtrio@gmail\.com\?subject=Brooklyn%20Trio%20Set&body=Interested%20in%20booking%20a%20Brooklyn%20trio%20set/,
+    );
     await drawer.locator('en-button[slot="footer"]', { hasText: 'Close' }).click();
   });
 
