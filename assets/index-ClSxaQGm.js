@@ -3769,7 +3769,7 @@
     .practice-grid {
       margin-top: var(--en-space-6, 1.5rem);
       display: grid;
-      grid-template-columns: minmax(16.5rem, 0.42fr) minmax(0, 0.58fr);
+      grid-template-columns: minmax(0, 0.58fr) minmax(16.5rem, 0.42fr);
       background: var(--en-color-surface);
       border: 1px solid var(--en-color-line);
       align-items: stretch;
@@ -3785,15 +3785,7 @@
       display: flex;
       flex-direction: column;
       gap: 1rem;
-      padding: clamp(1.25rem, 3vw, 1.75rem);
-      border-inline-end: 1px solid var(--en-color-line);
-    }
-
-    @media (max-width: 860px) {
-      .notation-col {
-        border-inline-end: none;
-        border-bottom: 2px solid var(--en-color-text);
-      }
+      padding: clamp(1.25rem, 3vw, 2rem);
     }
 
     .practice-accent-bar {
@@ -3867,10 +3859,18 @@
     }
 
     .practice-notes-col {
-      padding: clamp(1.25rem, 3vw, 2rem);
+      padding: clamp(1.25rem, 3vw, 1.75rem);
       display: grid;
       align-content: start;
       gap: 1.15rem;
+      border-inline-end: 1px solid var(--en-color-line);
+    }
+
+    @media (max-width: 860px) {
+      .practice-notes-col {
+        border-inline-end: none;
+        border-bottom: 2px solid var(--en-color-text);
+      }
     }
 
     .practice-notes-head {
@@ -4248,26 +4248,8 @@
               `}
 
           <div class="practice-grid">
-            <article class="notation-col">
-              <div class="practice-accent-bar" aria-hidden="true"></div>
-              <div class="notation-head">
-                <span class="notation-kicker">Custom Notation · 2009 · Brooklyn</span>
-                <h3>“Three Roads Diverged”</h3>
-              </div>
-              <p>
-                Premiered during Westbrook’s 2009 solo trombone debut at Freddy’s Backroom in
-                Brooklyn, <em>Three Roads Diverged</em> was conceptualized using a custom
-                notation system that gives equal weight to written composition and in-the-moment
-                improvisation on every single note.
-              </p>
-              <div class="notation-diagram" aria-hidden="true">
-                <span>WRITTEN PITCH<br />&amp; STRUCTURE</span>
-                <span class="diagram-pivot">⇄<br />EQUAL WEIGHT</span>
-                <span>LIVE TIMBRE<br />&amp; CHOICE</span>
-              </div>
-            </article>
-
             <div class="practice-notes-col">
+              <div class="practice-accent-bar" aria-hidden="true"></div>
               <div class="practice-notes-head">
                 <span class="practice-notes-label">Practice &amp; Lineage · Liner Notes</span>
                 <en-badge variant="accent">Scores &amp; Method</en-badge>
@@ -4314,6 +4296,24 @@
                 </en-accordion-item>
               </en-accordion>
             </div>
+
+            <article class="notation-col">
+              <div class="notation-head">
+                <span class="notation-kicker">Custom Notation · 2009 · Brooklyn</span>
+                <h3>Three Roads Diverged</h3>
+              </div>
+              <p>
+                Premiered during Westbrook’s 2009 solo trombone debut at Freddy’s Backroom in
+                Brooklyn, <em>Three Roads Diverged</em> was conceptualized using a custom
+                notation system that gives equal weight to written composition and in-the-moment
+                improvisation on every single note.
+              </p>
+              <div class="notation-diagram" aria-hidden="true">
+                <span>WRITTEN PITCH<br />&amp; STRUCTURE</span>
+                <span class="diagram-pivot">⇄<br />EQUAL WEIGHT</span>
+                <span>LIVE TIMBRE<br />&amp; CHOICE</span>
+              </div>
+            </article>
           </div>
         </section>
       </main>
