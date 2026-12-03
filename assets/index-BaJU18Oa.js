@@ -1605,7 +1605,450 @@
           </en-link>
         </div>
       </div>
-    `:_``}};customElements.get(`wj-audio-clip`)||customElements.define(`wj-audio-clip`,ja);function Ma(e){if(!Number.isFinite(e)||e<0)return`0:00`;let t=Math.floor(e),n=Math.floor(t/60),r=t%60;return`${n}:${r<10?`0`:``}${r}`}var Na=class extends A{constructor(...e){super(...e),this.snapshot={activeTrack:null,isPlaying:!1,currentTime:0,duration:0,error:``}}static{this.properties={snapshot:{attribute:!1}}}static{this.styles=O`
+    `:_``}};customElements.get(`wj-audio-clip`)||customElements.define(`wj-audio-clip`,ja);var Ma=class extends A{constructor(...e){super(...e),this.works=[],this.selectedWork=null,this.audioSnap={activeTrack:null,isPlaying:!1,currentTime:0,duration:0,error:``}}static{this.properties={works:{attribute:!1},selectedWork:{attribute:!1},audioSnap:{attribute:!1}}}static{this.styles=O`
+    :host {
+      display: block;
+    }
+
+    .sheet {
+      display: grid;
+      grid-template-columns: minmax(16.5rem, 0.37fr) minmax(0, 0.63fr);
+      background: var(--en-color-surface);
+      border: 1px solid var(--en-color-line);
+    }
+
+    @media (max-width: 860px) {
+      .sheet {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Left Column: Ruled Catalog Index */
+    .index-col {
+      display: flex;
+      flex-direction: column;
+      border-inline-end: 1px solid var(--en-color-line);
+      padding: 1.25rem;
+      gap: 1rem;
+    }
+
+    @media (max-width: 860px) {
+      .index-col {
+        border-inline-end: none;
+        border-bottom: 2px solid var(--en-color-text);
+      }
+    }
+
+    .accent-bar {
+      height: 0.75rem;
+      background: var(--en-color-action);
+      width: 100%;
+    }
+
+    .index-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      border-top: 1px solid var(--en-color-line);
+    }
+
+    .index-item {
+      border-bottom: 1px solid var(--en-color-line);
+    }
+
+    .index-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--en-color-text);
+      width: 100%;
+      padding: 0;
+      text-align: start;
+      display: grid;
+      grid-template-columns: 2.75rem minmax(0, 1fr);
+      align-items: stretch;
+      cursor: pointer;
+      font: inherit;
+    }
+
+    @media (hover: hover) {
+      .index-btn:hover {
+        background: var(--en-color-surface-subtle);
+      }
+    }
+
+    .index-btn:focus-visible {
+      outline: 2px solid var(--en-color-focus);
+      outline-offset: -2px;
+    }
+
+    .index-num {
+      display: grid;
+      place-items: center;
+      padding: 0.75rem 0.25rem;
+      border-inline-end: 1px solid var(--en-color-line);
+      font-family: var(--en-font-heading-small-family);
+      font-weight: 800;
+      font-size: 1.25rem;
+      font-variant-numeric: tabular-nums;
+      color: var(--en-color-text);
+      transition: background-color 140ms ease, color 140ms ease;
+    }
+
+    .index-btn[aria-pressed='true'] .index-num {
+      background: var(--en-color-action);
+      color: var(--en-color-on-action);
+    }
+
+    .index-text {
+      padding: 0.75rem 0.875rem;
+      display: grid;
+      gap: 0.15rem;
+      min-width: 0;
+    }
+
+    .index-title {
+      font-family: var(--en-font-heading-small-family);
+      font-weight: 700;
+      font-size: 1.125rem;
+      line-height: 1.08;
+      text-transform: uppercase;
+      letter-spacing: 0.01em;
+      color: var(--en-color-text);
+    }
+
+    .index-sub {
+      font-family: var(--en-font-code-family, ui-monospace, monospace);
+      font-size: 0.75rem;
+      color: var(--en-color-text-muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Right Column: Live Blue Note Liner Notes Reading Sheet */
+    .reading-col {
+      padding: clamp(1.25rem, 3vw, 2rem);
+      display: grid;
+      align-content: start;
+      gap: 1.5rem;
+    }
+
+    .reading-top {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: 1.25rem;
+      align-items: start;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--en-color-line);
+    }
+
+    @media (max-width: 600px) {
+      .reading-top {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .art-frame {
+      width: 11rem;
+      aspect-ratio: 1;
+      border: 1px solid var(--en-color-line);
+      background: var(--en-color-surface-subtle);
+      overflow: hidden;
+      position: relative;
+      flex: none;
+    }
+
+    @media (max-width: 600px) {
+      .art-frame {
+        width: min(14rem, 100%);
+      }
+    }
+
+    .art-frame img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: filter 220ms ease;
+    }
+
+    .art-frame[data-tone='mono'] img {
+      filter: grayscale(100%) contrast(1.12);
+    }
+
+    .art-frame[data-tone='cyan'] {
+      background: #006b9f;
+    }
+
+    .art-frame[data-tone='cyan'] img {
+      filter: grayscale(100%) contrast(1.15);
+      mix-blend-mode: luminosity;
+      opacity: 0.9;
+    }
+
+    @media (hover: hover) {
+      .art-frame[data-tone='mono']:hover img,
+      .art-frame[data-tone='cyan']:hover img {
+        filter: none;
+        mix-blend-mode: normal;
+        opacity: 1;
+      }
+    }
+
+    /* Typographic fallback plate for entries without an origin photo */
+    .typo-plate {
+      width: 100%;
+      height: 100%;
+      background: var(--en-color-text);
+      color: var(--en-color-canvas);
+      padding: 0.875rem;
+      display: grid;
+      align-content: space-between;
+      position: relative;
+    }
+
+    .typo-plate-num {
+      font-family: var(--en-font-heading-large-family);
+      font-weight: 800;
+      font-size: 4.5rem;
+      line-height: 0.82;
+      color: var(--en-color-action);
+    }
+
+    .typo-plate-label {
+      font-family: var(--en-font-code-family, ui-monospace, monospace);
+      font-size: 0.6875rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      line-height: 1.35;
+    }
+
+    .reading-head {
+      display: grid;
+      gap: 0.35rem;
+      min-width: 0;
+    }
+
+    .reading-title {
+      margin: 0;
+      font-family: var(--en-font-heading-large-family);
+      font-weight: 800;
+      font-size: clamp(1.85rem, 3.6vw, 2.75rem);
+      line-height: 0.94;
+      letter-spacing: -0.02em;
+      text-transform: uppercase;
+      color: var(--en-color-text);
+    }
+
+    .reading-ensemble {
+      margin: 0;
+      font-family: var(--en-font-heading-small-family);
+      font-weight: 700;
+      font-size: 1.375rem;
+      line-height: 1.05;
+      text-transform: uppercase;
+      color: var(--en-color-action-text);
+    }
+
+    .reading-role {
+      margin: 0.15rem 0 0;
+      font-family: var(--en-font-code-family, ui-monospace, monospace);
+      font-size: 0.75rem;
+      color: var(--en-color-text-muted);
+    }
+
+    .personnel-bar {
+      margin-top: 0.5rem;
+      padding-block: 0.45rem;
+      border-top: 1px solid var(--en-color-line);
+      border-bottom: 1px solid var(--en-color-line);
+      font-family: var(--en-font-heading-small-family);
+      font-weight: 700;
+      font-size: 0.9375rem;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: var(--en-color-text);
+      line-height: 1.35;
+    }
+
+    /* Two-column newspaper-style LP back-cover liner notes */
+    .liner-columns {
+      columns: 2;
+      column-gap: 1.75rem;
+      column-rule: 1px solid color-mix(in srgb, var(--en-color-line) 45%, transparent);
+    }
+
+    @media (max-width: 680px) {
+      .liner-columns {
+        columns: 1;
+      }
+    }
+
+    .liner-columns p {
+      margin: 0 0 0.875rem;
+      font-size: 0.9375rem;
+      line-height: 1.62;
+      color: var(--en-color-text);
+      break-inside: avoid;
+    }
+
+    .liner-columns p:last-child {
+      margin-bottom: 0;
+    }
+
+    .tracklist-block {
+      border-top: 1px solid var(--en-color-line);
+      padding-top: 1rem;
+      display: grid;
+      gap: 0.625rem;
+    }
+
+    .sub-heading {
+      margin: 0;
+      font-family: var(--en-font-heading-small-family);
+      font-weight: 700;
+      font-size: 1.125rem;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
+      color: var(--en-color-text);
+    }
+
+    .track-grid {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr));
+      gap: 0.35rem 1.25rem;
+      font-size: 0.875rem;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .track-row {
+      display: flex;
+      gap: 0.5rem;
+      align-items: baseline;
+    }
+
+    .track-no {
+      font-family: var(--en-font-code-family, ui-monospace, monospace);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--en-color-action-text);
+      min-width: 1.35rem;
+    }
+
+    .clips-block {
+      border-top: 1px solid var(--en-color-line);
+      padding-top: 1rem;
+      display: grid;
+      gap: 0.625rem;
+    }
+
+    .links-bar {
+      border-top: 1px solid var(--en-color-line);
+      padding-top: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem 1.25rem;
+    }
+  `}handleSelect(e){this.dispatchEvent(new CustomEvent(`wj-select-work`,{detail:{workId:e},bubbles:!0,composed:!0}))}render(){let e=this.selectedWork??this.works[0]??null;return _`
+      <div class="sheet">
+        <div class="index-col">
+          <div class="accent-bar" aria-hidden="true"></div>
+          <ul class="index-list" aria-label="Catalog index">
+            ${this.works.map(t=>_`
+                <li class="index-item">
+                  <button
+                    type="button"
+                    class="index-btn"
+                    aria-pressed=${e?.id===t.id?`true`:`false`}
+                    @click=${()=>this.handleSelect(t.id)}
+                  >
+                    <span class="index-num">${t.catalogNo}</span>
+                    <span class="index-text">
+                      <span class="index-title">${t.title}</span>
+                      <span class="index-sub">${t.ensemble} — ${t.year}</span>
+                    </span>
+                  </button>
+                </li>
+              `)}
+          </ul>
+        </div>
+
+        ${e?_`
+              <article class="reading-col" aria-live="polite" aria-label="Liner notes for ${e.title}">
+                <div class="reading-top">
+                  <div class="art-frame" data-tone=${e.artwork?.tone??`plate`}>
+                    ${e.artwork?_`
+                          <img
+                            src=${e.artwork.src}
+                            alt=${e.artwork.alt}
+                            loading="lazy"
+                            decoding="async"
+                          />
+                        `:_`
+                          <div class="typo-plate" aria-hidden="true">
+                            <span class="typo-plate-num">${e.catalogNo}</span>
+                            <span class="typo-plate-label">
+                              ${e.formatLabel}<br />${e.year}
+                            </span>
+                          </div>
+                        `}
+                  </div>
+
+                  <div class="reading-head">
+                    <h3 class="reading-title">${e.title}</h3>
+                    <p class="reading-ensemble">${e.ensemble}</p>
+                    <p class="reading-role">
+                      ${e.formatLabel} · ${e.year} · ${e.role}
+                    </p>
+                    ${e.personnel?_`<div class="personnel-bar">${e.personnel.replaceAll(` · `,` | `)}</div>`:``}
+                  </div>
+                </div>
+
+                <div class="liner-columns">
+                  <p>${e.summary}</p>
+                  <p>${e.linerNotes}</p>
+                </div>
+
+                ${e.tracks?.length?_`
+                      <div class="tracklist-block">
+                        <h4 class="sub-heading">Tracklist</h4>
+                        <ol class="track-grid">
+                          ${e.tracks.map((e,t)=>_`
+                              <li class="track-row">
+                                <span class="track-no">${String(t+1).padStart(2,`0`)}</span>
+                                <span>${e}</span>
+                              </li>
+                            `)}
+                        </ol>
+                      </div>
+                    `:``}
+                ${e.audioClips?.length?_`
+                      <div class="clips-block">
+                        <h4 class="sub-heading">Live Audio Excerpts</h4>
+                        ${e.audioClips.map(e=>_`
+                            <wj-audio-clip
+                              .clip=${e}
+                              ?active=${this.audioSnap.activeTrack?.id===e.id}
+                              ?playing=${this.audioSnap.activeTrack?.id===e.id&&this.audioSnap.isPlaying}
+                            ></wj-audio-clip>
+                          `)}
+                      </div>
+                    `:``}
+
+                <div class="links-bar">
+                  ${e.links.map(e=>_`
+                      <en-link href=${e.href} target="_blank" rel="noopener noreferrer">
+                        ${e.label} ↗
+                      </en-link>
+                    `)}
+                </div>
+              </article>
+            `:``}
+      </div>
+    `}};customElements.get(`wj-liner-sheet`)||customElements.define(`wj-liner-sheet`,Ma);function Na(e){if(!Number.isFinite(e)||e<0)return`0:00`;let t=Math.floor(e),n=Math.floor(t/60),r=t%60;return`${n}:${r<10?`0`:``}${r}`}var Pa=class extends A{constructor(...e){super(...e),this.snapshot={activeTrack:null,isPlaying:!1,currentTime:0,duration:0,error:``}}static{this.properties={snapshot:{attribute:!1}}}static{this.styles=O`
     :host {
       display: block;
       position: sticky;
@@ -1776,12 +2219,12 @@
                       max=${Math.floor(r)}
                       step="1"
                       .value=${Math.floor(n)}
-                      value-text="${Ma(n)} of ${Ma(r)}"
+                      value-text="${Na(n)} of ${Na(r)}"
                       @en-change=${this.handleSeek}
                     >
                       <span slot="label" class="sr-only">Playback position</span>
                     </en-slider>
-                    <span class="time">${Ma(n)} / ${Ma(r)}</span>
+                    <span class="time">${Na(n)} / ${Na(r)}</span>
                   </div>
                 `:``}
 
@@ -1835,7 +2278,7 @@
             </div>
           </div>
         </aside>
-      `}};customElements.get(`wj-now-playing`)||customElements.define(`wj-now-playing`,Na);var Pa=`Westbrook Johnson deconstructs the sound of the trombone using an array of traditional and improvised mutes or guitar effects pedals. He takes the sound apart, tone by tone, revealing its rawest elements before piecing it back together, whether through his own compositions, which sit at the intersection of written and improvised music, or as a member of improvising ensembles led by artists such as Patrick Brennan and the late Karl Berger. Originally from Texas, Westbrook made his way to Brooklyn in 2006, by way of Vermont and Bennington College. Since then, he has continued to explore the boundaries of sonic creation through the trombone and the role of technology in shaping unique, unrepeatable musical experiences.`,Fa=[{label:`Route`,value:`San Antonio, TX → Bennington College, VT (’06) → Brooklyn, NY (2006–present)`},{label:`Horn & Mouthpiece`,value:`King 2B Trombone · Giddings Chubasco Small Bore with Dragon’s Breath`},{label:`Lineage & Studies`,value:`Trombone with Brian Drye & Josh Roseman · Composition with Kitty Brazelton & Allen Shawn · Performance theory with Milford Graves & Bruce Williamson`},{label:`Ensembles`,value:`The Karl Walters Jr Trio · Patrick Brennan’s transparency kestra & SOUNDWRDS · Karl Berger’s CMS Improvisers Orchestra · The Big Fatt`}],Ia=[{id:`horn-mouthpiece`,category:`Horn & Mouthpiece`,code:`IN · 01`,items:[{name:`King 2B`,note:`Classic small-bore jazz tenor — agile, quick-speaking, built to slice or whisper.`},{name:`Giddings Chubasco Small Bore with Dragon’s Breath`,note:`Stainless steel precision with extra bite and crisp articulation at the rim.`}]},{id:`mutes`,category:`Traditional & Improvised Mutes`,code:`BELL · 02`,items:[{name:`Harmon`,note:`Metallic, close-mic’d buzz that exposes every upper partial.`},{name:`Plunger`,note:`Vocal wah inflection and “firmament separation.”`},{name:`CD-R`,note:`Improvised optical disc mute — glassy, fluttering reflections off the bell.`},{name:`Chicago Stinger`,note:`Tight, punchy focus with a sharp, cutting edge.`}]},{id:`pedals`,category:`Guitar Effects Pedals`,code:`FX · 03`,items:[{name:`Boss ME-50`,note:`Multi-effects workhorse for overdrive, modulation, and tactile on-the-fly shaping.`},{name:`Red Panda Particle 1`,note:`Granular delay & pitch-shifting micro-chopper for unrepeatable sonic fractures.`}]}],La=[{id:`open-bell`,label:`Open Bell`,shortLabel:`Open Bell`,badge:`KING 2B · RAW`,tagline:`Unfiltered King 2B brass — warm, direct, straight off the slide.`,eqHint:`Full harmonic spectrum · 82 Hz – 6 kHz`},{id:`harmon`,label:`Harmon`,shortLabel:`Harmon`,badge:`HARMON MUTE`,tagline:`Metallic, intimate whisper — every breath and overtone laid bare.`,eqHint:`Nasal bandpass · 1.45 kHz + 2.8 kHz shimmer`},{id:`plunger`,label:`Plunger`,shortLabel:`Plunger`,badge:`PLUNGER WAH`,tagline:`Talking brass & firmament separation — speech-like sweep in motion.`,eqHint:`Vocal formant sweep · 380 Hz ↔ 1.6 kHz`},{id:`cd-r`,label:`CD-R`,shortLabel:`CD-R`,badge:`IMPROVISED DISC`,tagline:`Optical disc at the bell — glassy comb-filter flutter and metallic halo.`,eqHint:`Short reflection comb · 2.2 kHz – 4.4 kHz`},{id:`chicago-stinger`,label:`Chicago Stinger`,shortLabel:`Chicago Stinger`,badge:`STINGER`,tagline:`Focused, biting brass core — tight projection with crisp snap.`,eqHint:`Punchy presence peak · 1.95 kHz`}],$=[{id:`bypass`,label:`Dry (No Pedal)`,shortLabel:`Dry`,badge:`ACOUSTIC`,tagline:`Pure acoustic horn and mute — straight to the room.`,overdrive:!1},{id:`boss-me-50`,label:`Boss ME-50`,shortLabel:`Boss ME-50`,badge:`ME-50 OVERDRIVE`,tagline:`Saturated brass grit folded into warm slapback echo.`,overdrive:!0},{id:`particle-1`,label:`Red Panda Particle 1`,shortLabel:`Particle 1`,badge:`GRANULAR DELAY`,tagline:`Sliced into micro-grains, pitch-nudged, and scattered back in time.`,overdrive:!0}],Ra=[{id:`kwj-can-we-go-back`,catalogNo:`01`,title:`Can We Go Back Where We Began?`,ensemble:`The Karl Walters Jr Trio`,role:`Leader · Composer · Trombone, Melodica, Electronics`,year:`2009`,categories:[`albums`,`ensembles`],formatLabel:`Studio Album`,summary:`Debut studio album of original compositions balancing indie-jazz honesty with wide-open improvisation. Featured on NPR affiliate WGLT’s Jazz Next Podcast and The Independent Music Awards Spotlight.`,linerNotes:`Recorded at The Buddy Project Studio with engineer Zach McNees and mastered by Ricardo Gutierrez. WGLT’s Jon Norton called the trio an artist “you need to know about” who have “crafted a sound all [their] own.”`,personnel:`Westbrook Johnson (trombone, melodica, electronics) · Keegan Schelling (bass) · Matthew Ferry (drums, percussion, laptop)`,tracks:[`Fluxura`,`Believe`,`Cait’s Park - Urisaglo`,`Precipice of a Moment`,`Eternal Wait for What’s Next`,`Forget About`,`Wait Till You See`,`Thoughts On the End of Winter`,`Someday I’ll Travel`],links:[{label:`Stream / Download (music.kwjtrio.com)`,href:`https://music.kwjtrio.com`},{label:`KWJ Trio Archive (kwjtrio.com)`,href:`https://kwjtrio.com/`}]},{id:`big-fatt-belly-full-of-brains`,catalogNo:`02`,title:`Belly Full of Brains`,ensemble:`The Big Fatt`,role:`Trombone`,year:`Bandcamp`,categories:[`albums`,`ensembles`],formatLabel:`Album`,summary:`Horn-driven collaborative release with Jesse Alejandro and The Big Fatt — raw groove, brass grit, and Brooklyn ensemble interplay.`,linerNotes:`Westbrook’s trombone work alongside Jesse Alejandro and The Big Fatt, bringing muted textures and bold brass voicings to the band’s eclectic Brooklyn sound.`,links:[{label:`Listen on Bandcamp`,href:`https://thebigfatt.bandcamp.com/album/belly-full-of-brains`}]},{id:`solo-trombone-2009`,catalogNo:`03`,title:`Solo Trombone — July 21, 2009`,ensemble:`Westbrook Johnson (Solo)`,role:`Solo Trombone · Melodica · Composer`,year:`2009`,categories:[`solo`,`live`],formatLabel:`Solo Live Recording`,summary:`Debut solo trombone performance at Freddy’s Backroom in Brooklyn, featuring free improvisation, Trio standards, and the premiere preview of “Three Roads Diverged.”`,linerNotes:`Recorded live at Freddy’s Backroom, Brooklyn, NY. Highlights the premiere of “Three Roads Diverged,” conceptualized using Westbrook’s custom notation system that places equal weight on composition and improvisation in every note.`,tracks:[`They Were a Strange People`,`Three Roads`,`Melodica in Cm`,`No Tuplets into Free`,`Tantrumplets`,`Urisaglo`,`Them Notes`,`In Search of Something New`],links:[{label:`Archive & Notes (kwjtrio.com)`,href:`https://kwjtrio.com/`}]},{id:`transparency-kestra`,catalogNo:`04`,title:`transparency kestra`,ensemble:`Patrick Brennan’s transparency kestra`,role:`Trombone`,year:`2017–2026`,categories:[`ensembles`,`live`],formatLabel:`Live Excerpts & Ensemble`,summary:`Modular, decentralized community improvisers orchestra exploring “consensual self-organization” through overlaid rhythmelodic patterns, improvisation, and conducted signals across NYC.`,linerNotes:`Performed regularly with Patrick Brennan’s transparency kestra at Downtown Music Gallery, Nublu, El Taller Latino Americano, Soup & Sound, Loove Annex, Intercomm, Continuum Culture & Arts, and Ibeam Brooklyn.`,personnel:`Conducted & composed by Patrick Brennan with rotating NYC improvisers including Eli Asher, Claire de Brunner, On Ka’a Davis, Andrew Drury, Haruna Fukazawa, Hilliard Greene, Thomas Heberer, Jason Kao Hwang, Josh Sinton, Michael T.A. Thompson, and poet Bob Holman.`,links:[{label:`Performances & Audio Archive`,href:`https://www.transparencykestra.org/performances/`},{label:`transparency kestra Home`,href:`https://www.transparencykestra.org/`}],audioClips:[{id:`kestra-pyramid-2026`,title:`pyramid (live excerpt)`,ensemble:`transparency kestra`,date:`Mar 2, 2026`,venue:`Downtown Music Gallery, NYC`,src:`https://www.transparencykestra.org/wp-content/uploads/2026/03/pyramidkestra3-2-26-excerpt.mp3`},{id:`kestra-permeations-2025`,title:`permeations gumvindaboloo (intro, w/ Bob Holman)`,ensemble:`transparency kestra`,date:`Nov 18, 2025`,venue:`Transparency Series at Intercomm, NYC`,src:`https://www.transparencykestra.org/wp-content/uploads/2025/12/Kestra11-18-25-no1-short-clip.mp3`},{id:`kestra-refraccion-2023`,title:`refracción 1 (Porteño Refractions w/ Ariel Pirotti)`,ensemble:`transparency kestra`,date:`Apr 28, 2023`,venue:`El Taller Latino Americano, NYC`,src:`https://www.transparencykestra.org/wp-content/uploads/2023/10/refraction%201.mp3`}]},{id:`soundwrds-2026`,catalogNo:`05`,title:`SOUNDWRDS`,ensemble:`Patrick Brennan & Arteidolia Press`,role:`Trombone`,year:`2026`,categories:[`ensembles`,`live`],formatLabel:`Ensemble Performance`,summary:`Ensemble interfacing voice, musical sound, political essay, and poetry — performing “The Thing They Cannot Imagine is Us” and Randee Silv’s wordslab “Disarray.”`,linerNotes:`Presented by Arteidolia Press at DADA in Ridgewood, Queens (June 2 & November 10, 2026), weaving trombone with voice, electronics, bassoon, guitar, and percussion.`,personnel:`Westbrook Johnson (trombone) · Patrick Brennan (composition, conducting, sax, voice) · On Ka’a Davis (guitar) · Claire de Brunner (bassoon, voice) · Susan Hwang (voice) · Dafna Naphtali (voice, electronics) · Michael T.A. Thompson (percussion)`,links:[{label:`SOUNDWRDS at Arteidolia`,href:`https://www.arteidolia.com/soundwrds/`}]},{id:`cms-improvisers-orchestra`,catalogNo:`06`,title:`Improvisers Orchestra`,ensemble:`Karl Berger’s Creative Music Studio`,role:`Trombone`,year:`2013–2022`,categories:[`ensembles`,`live`],formatLabel:`Conducted Improvisation`,summary:`Member of the late Karl Berger’s Improvisers Orchestra, performing conducted orchestral improvisations rooted in CMS’s “Music Mind” deep-listening practice.`,linerNotes:`Includes Music Without Borders series performances at El Taller Latino Americano (such as Patrick Brennan’s “rough hue” with the Karl Berger Improvisers Orchestra) and open public rehearsals.`,links:[{label:`Creative Music Studio Improvisers Orchestra`,href:`https://creativemusic.org/programs/improvisers-orchestra/`}]},{id:`kwj-super-happy-fun-land`,catalogNo:`07`,title:`Live at Super Happy Fun Land (2-16-07)`,ensemble:`The Karl Walters Jr Trio`,role:`Leader · Composer · Trombone`,year:`2007`,categories:[`live`,`ensembles`],formatLabel:`Live Archive`,summary:`Early 11-track live set capturing the Trio’s raw energy and evolving original repertoire shortly after Westbrook’s move to Brooklyn.`,linerNotes:`An archival 2007 live recording featuring early versions of Can We Go Back Where We Began? pieces alongside unreleased originals.`,tracks:[`Fluxura`,`Believe`,`Thoughts on the End of Winter`,`Man in the Raindrop`,`Precipice of a Moment`,`Forget About`,`Cait’s Park`,`Physical Science/Off Balance`,`In Search of Something New`,`Someday I’ll Travel`,`Late at Night I Lay Awake`],links:[{label:`Live Archive (kwjtrio.com)`,href:`https://kwjtrio.com/`}]},{id:`dance-and-bennington`,catalogNo:`08`,title:`Dance Improvisation & Bennington Archives`,ensemble:`Ava Heller & Matthew Ferry · Bennington Ensembles`,role:`Trombone · Compositional Improvisation`,year:`2005–2016`,categories:[`solo`,`ensembles`],formatLabel:`Interdisciplinary & Archival`,summary:`Compositional improvisation for dance and percussion with choreographer Ava Heller and Matthew Ferry, alongside Bennington College archival ensemble recordings including “Cartoon Music.”`,linerNotes:`At Bennington College (class of 2006), Westbrook served as Music SEPC co-organizer and performed trombone on multi-section chamber/jazz works like the 11-section “Cartoon Music” suite before bringing his collaborative practice to Brooklyn’s improvised music and dance communities.`,links:[{label:`KWJ Trio Background`,href:`https://kwjtrio.com/`}]}],za=Ra.flatMap(e=>e.audioClips??[]),Ba=[{label:`music.kwjtrio.com`,href:`https://music.kwjtrio.com`},{label:`kwjtrio.com`,href:`https://kwjtrio.com/`},{label:`The Big Fatt — Belly Full of Brains`,href:`https://thebigfatt.bandcamp.com/album/belly-full-of-brains`},{label:`transparency kestra`,href:`https://www.transparencykestra.org/performances/`},{label:`SOUNDWRDS (Arteidolia)`,href:`https://www.arteidolia.com/soundwrds/`},{label:`Creative Music Studio`,href:`https://creativemusic.org/programs/improvisers-orchestra/`}],Va=class extends A{constructor(...e){super(...e),this.mute=`open-bell`,this.pedal=`bypass`,this.slidePosition=1,this.slideNoteLabel=`1st · B♭2 (116.5 Hz)`,this.synthPlaying=!1}static{this.properties={mute:{type:String,reflect:!0},pedal:{type:String,reflect:!0},slidePosition:{type:Number,attribute:`slide-position`},slideNoteLabel:{type:String,attribute:`slide-note-label`},synthPlaying:{type:Boolean,attribute:`synth-playing`}}}static{this.styles=O`
+      `}};customElements.get(`wj-now-playing`)||customElements.define(`wj-now-playing`,Pa);var Fa=`Westbrook Johnson deconstructs the sound of the trombone using an array of traditional and improvised mutes or guitar effects pedals. He takes the sound apart, tone by tone, revealing its rawest elements before piecing it back together, whether through his own compositions, which sit at the intersection of written and improvised music, or as a member of improvising ensembles led by artists such as Patrick Brennan and the late Karl Berger. Originally from Texas, Westbrook made his way to Brooklyn in 2006, by way of Vermont and Bennington College. Since then, he has continued to explore the boundaries of sonic creation through the trombone and the role of technology in shaping unique, unrepeatable musical experiences.`,Ia=[{label:`Route`,value:`San Antonio, TX → Bennington College, VT (’06) → Brooklyn, NY (2006–present)`},{label:`Horn & Mouthpiece`,value:`King 2B Trombone · Giddings Chubasco Small Bore with Dragon’s Breath`},{label:`Lineage & Studies`,value:`Trombone with Brian Drye & Josh Roseman · Composition with Kitty Brazelton & Allen Shawn · Performance theory with Milford Graves & Bruce Williamson`},{label:`Ensembles`,value:`The Karl Walters Jr Trio · Patrick Brennan’s transparency kestra & SOUNDWRDS · Karl Berger’s CMS Improvisers Orchestra · The Big Fatt`}],La=[{id:`horn-mouthpiece`,category:`Horn & Mouthpiece`,code:`IN · 01`,items:[{name:`King 2B`,note:`Classic small-bore jazz tenor — agile, quick-speaking, built to slice or whisper.`},{name:`Giddings Chubasco Small Bore with Dragon’s Breath`,note:`Stainless steel precision with extra bite and crisp articulation at the rim.`}]},{id:`mutes`,category:`Traditional & Improvised Mutes`,code:`BELL · 02`,items:[{name:`Harmon`,note:`Metallic, close-mic’d buzz that exposes every upper partial.`},{name:`Plunger`,note:`Vocal wah inflection and “firmament separation.”`},{name:`CD-R`,note:`Improvised optical disc mute — glassy, fluttering reflections off the bell.`},{name:`Chicago Stinger`,note:`Tight, punchy focus with a sharp, cutting edge.`}]},{id:`pedals`,category:`Guitar Effects Pedals`,code:`FX · 03`,items:[{name:`Boss ME-50`,note:`Multi-effects workhorse for overdrive, modulation, and tactile on-the-fly shaping.`},{name:`Red Panda Particle 1`,note:`Granular delay & pitch-shifting micro-chopper for unrepeatable sonic fractures.`}]}],Ra=[{id:`open-bell`,label:`Open Bell`,shortLabel:`Open Bell`,badge:`KING 2B · RAW`,tagline:`Unfiltered King 2B brass — warm, direct, straight off the slide.`,eqHint:`Full harmonic spectrum · 82 Hz – 6 kHz`},{id:`harmon`,label:`Harmon`,shortLabel:`Harmon`,badge:`HARMON MUTE`,tagline:`Metallic, intimate whisper — every breath and overtone laid bare.`,eqHint:`Nasal bandpass · 1.45 kHz + 2.8 kHz shimmer`},{id:`plunger`,label:`Plunger`,shortLabel:`Plunger`,badge:`PLUNGER WAH`,tagline:`Talking brass & firmament separation — speech-like sweep in motion.`,eqHint:`Vocal formant sweep · 380 Hz ↔ 1.6 kHz`},{id:`cd-r`,label:`CD-R`,shortLabel:`CD-R`,badge:`IMPROVISED DISC`,tagline:`Optical disc at the bell — glassy comb-filter flutter and metallic halo.`,eqHint:`Short reflection comb · 2.2 kHz – 4.4 kHz`},{id:`chicago-stinger`,label:`Chicago Stinger`,shortLabel:`Chicago Stinger`,badge:`STINGER`,tagline:`Focused, biting brass core — tight projection with crisp snap.`,eqHint:`Punchy presence peak · 1.95 kHz`}],$=[{id:`bypass`,label:`Dry (No Pedal)`,shortLabel:`Dry`,badge:`ACOUSTIC`,tagline:`Pure acoustic horn and mute — straight to the room.`,overdrive:!1},{id:`boss-me-50`,label:`Boss ME-50`,shortLabel:`Boss ME-50`,badge:`ME-50 OVERDRIVE`,tagline:`Saturated brass grit folded into warm slapback echo.`,overdrive:!0},{id:`particle-1`,label:`Red Panda Particle 1`,shortLabel:`Particle 1`,badge:`GRANULAR DELAY`,tagline:`Sliced into micro-grains, pitch-nudged, and scattered back in time.`,overdrive:!0}],za=[{id:`kwj-can-we-go-back`,catalogNo:`01`,title:`Can We Go Back Where We Began?`,ensemble:`The Karl Walters Jr Trio`,role:`Leader · Composer · Trombone, Melodica, Electronics`,year:`2009`,categories:[`albums`,`ensembles`],formatLabel:`Studio Album`,summary:`Debut studio album of original compositions balancing indie-jazz honesty with wide-open improvisation. Featured on NPR affiliate WGLT’s Jazz Next Podcast and The Independent Music Awards Spotlight.`,linerNotes:`Recorded at The Buddy Project Studio with engineer Zach McNees and mastered by Ricardo Gutierrez. WGLT’s Jon Norton called the trio an artist “you need to know about” who have “crafted a sound all [their] own.”`,personnel:`Westbrook Johnson (trombone, melodica, electronics) · Keegan Schelling (bass) · Matthew Ferry (drums, percussion, laptop)`,artwork:{src:`https://kwjtrio.com/canwegobackwherewebegan.jpg`,alt:`Album cover for The Karl Walters Jr Trio — Can We Go Back Where We Began?`,tone:`color`},tracks:[`Fluxura`,`Believe`,`Cait’s Park - Urisaglo`,`Precipice of a Moment`,`Eternal Wait for What’s Next`,`Forget About`,`Wait Till You See`,`Thoughts On the End of Winter`,`Someday I’ll Travel`],links:[{label:`Stream / Download (music.kwjtrio.com)`,href:`https://music.kwjtrio.com`},{label:`KWJ Trio Archive (kwjtrio.com)`,href:`https://kwjtrio.com/`}]},{id:`big-fatt-belly-full-of-brains`,catalogNo:`02`,title:`Belly Full of Brains`,ensemble:`The Big Fatt`,role:`Trombone`,year:`Bandcamp`,categories:[`albums`,`ensembles`],formatLabel:`Album`,summary:`Horn-driven collaborative release with Jesse Alejandro and The Big Fatt — raw groove, brass grit, and Brooklyn ensemble interplay.`,linerNotes:`Westbrook’s trombone work alongside Jesse Alejandro and The Big Fatt, bringing muted textures and bold brass voicings to the band’s eclectic Brooklyn sound.`,artwork:{src:`https://f4.bcbits.com/img/a3860718405_10.jpg`,alt:`Album cover for The Big Fatt — Belly Full of Brains`,tone:`color`},links:[{label:`Listen on Bandcamp`,href:`https://thebigfatt.bandcamp.com/album/belly-full-of-brains`}]},{id:`solo-trombone-2009`,catalogNo:`03`,title:`Solo Trombone — July 21, 2009`,ensemble:`Westbrook Johnson (Solo)`,role:`Solo Trombone · Melodica · Composer`,year:`2009`,categories:[`solo`,`live`],formatLabel:`Solo Live Recording`,summary:`Debut solo trombone performance at Freddy’s Backroom in Brooklyn, featuring free improvisation, Trio standards, and the premiere preview of “Three Roads Diverged.”`,linerNotes:`Recorded live at Freddy’s Backroom, Brooklyn, NY. Highlights the premiere of “Three Roads Diverged,” conceptualized using Westbrook’s custom notation system that places equal weight on composition and improvisation in every note.`,artwork:{src:`https://kwjtrio.com/wj_400.jpg`,alt:`Portrait of trombonist Westbrook Johnson`,tone:`mono`},tracks:[`They Were a Strange People`,`Three Roads`,`Melodica in Cm`,`No Tuplets into Free`,`Tantrumplets`,`Urisaglo`,`Them Notes`,`In Search of Something New`],links:[{label:`Archive & Notes (kwjtrio.com)`,href:`https://kwjtrio.com/`}]},{id:`transparency-kestra`,catalogNo:`04`,title:`transparency kestra`,ensemble:`Patrick Brennan’s transparency kestra`,role:`Trombone`,year:`2017–2026`,categories:[`ensembles`,`live`],formatLabel:`Live Excerpts & Ensemble`,summary:`Modular, decentralized community improvisers orchestra exploring “consensual self-organization” through overlaid rhythmelodic patterns, improvisation, and conducted signals across NYC.`,linerNotes:`Performed regularly with Patrick Brennan’s transparency kestra at Downtown Music Gallery, Nublu, El Taller Latino Americano, Soup & Sound, Loove Annex, Intercomm, Continuum Culture & Arts, and Ibeam Brooklyn.`,personnel:`Conducted & composed by Patrick Brennan with rotating NYC improvisers including Eli Asher, Claire de Brunner, On Ka’a Davis, Andrew Drury, Haruna Fukazawa, Hilliard Greene, Thomas Heberer, Jason Kao Hwang, Josh Sinton, Michael T.A. Thompson, and poet Bob Holman.`,artwork:{src:`https://www.transparencykestra.org/wp-content/uploads/2025/08/ketsrawebhome3on8-7-25.jpg`,alt:`Patrick Brennan’s transparency kestra performing live in New York City`,tone:`cyan`},links:[{label:`Performances & Audio Archive`,href:`https://www.transparencykestra.org/performances/`},{label:`transparency kestra Home`,href:`https://www.transparencykestra.org/`}],audioClips:[{id:`kestra-pyramid-2026`,title:`pyramid (live excerpt)`,ensemble:`transparency kestra`,date:`Mar 2, 2026`,venue:`Downtown Music Gallery, NYC`,src:`https://www.transparencykestra.org/wp-content/uploads/2026/03/pyramidkestra3-2-26-excerpt.mp3`},{id:`kestra-permeations-2025`,title:`permeations gumvindaboloo (intro, w/ Bob Holman)`,ensemble:`transparency kestra`,date:`Nov 18, 2025`,venue:`Transparency Series at Intercomm, NYC`,src:`https://www.transparencykestra.org/wp-content/uploads/2025/12/Kestra11-18-25-no1-short-clip.mp3`},{id:`kestra-refraccion-2023`,title:`refracción 1 (Porteño Refractions w/ Ariel Pirotti)`,ensemble:`transparency kestra`,date:`Apr 28, 2023`,venue:`El Taller Latino Americano, NYC`,src:`https://www.transparencykestra.org/wp-content/uploads/2023/10/refraction%201.mp3`}]},{id:`soundwrds-2026`,catalogNo:`05`,title:`SOUNDWRDS`,ensemble:`Patrick Brennan & Arteidolia Press`,role:`Trombone`,year:`2026`,categories:[`ensembles`,`live`],formatLabel:`Ensemble Performance`,summary:`Ensemble interfacing voice, musical sound, political essay, and poetry — performing “The Thing They Cannot Imagine is Us” and Randee Silv’s wordslab “Disarray.”`,linerNotes:`Presented by Arteidolia Press at DADA in Ridgewood, Queens (June 2 & November 10, 2026), weaving trombone with voice, electronics, bassoon, guitar, and percussion.`,personnel:`Westbrook Johnson (trombone) · Patrick Brennan (composition, conducting, sax, voice) · On Ka’a Davis (guitar) · Claire de Brunner (bassoon, voice) · Susan Hwang (voice) · Dafna Naphtali (voice, electronics) · Michael T.A. Thompson (percussion)`,links:[{label:`SOUNDWRDS at Arteidolia`,href:`https://www.arteidolia.com/soundwrds/`}]},{id:`cms-improvisers-orchestra`,catalogNo:`06`,title:`Improvisers Orchestra`,ensemble:`Karl Berger’s Creative Music Studio`,role:`Trombone`,year:`2013–2022`,categories:[`ensembles`,`live`],formatLabel:`Conducted Improvisation`,summary:`Member of the late Karl Berger’s Improvisers Orchestra, performing conducted orchestral improvisations rooted in CMS’s “Music Mind” deep-listening practice.`,linerNotes:`Includes Music Without Borders series performances at El Taller Latino Americano (such as Patrick Brennan’s “rough hue” with the Karl Berger Improvisers Orchestra) and open public rehearsals.`,artwork:{src:`https://i0.wp.com/creativemusic.org/wp-content/uploads/2016/02/kbconduct.jpg?fit=500%2C333&ssl=1`,alt:`Karl Berger conducting the Creative Music Studio Improvisers Orchestra`,tone:`mono`},links:[{label:`Creative Music Studio Improvisers Orchestra`,href:`https://creativemusic.org/programs/improvisers-orchestra/`}]},{id:`kwj-super-happy-fun-land`,catalogNo:`07`,title:`Live at Super Happy Fun Land (2-16-07)`,ensemble:`The Karl Walters Jr Trio`,role:`Leader · Composer · Trombone`,year:`2007`,categories:[`live`,`ensembles`],formatLabel:`Live Archive`,summary:`Early 11-track live set capturing the Trio’s raw energy and evolving original repertoire shortly after Westbrook’s move to Brooklyn.`,linerNotes:`An archival 2007 live recording featuring early versions of Can We Go Back Where We Began? pieces alongside unreleased originals.`,artwork:{src:`https://kwjtrio.com/canwe_inside.jpg`,alt:`Inside sleeve artwork from The Karl Walters Jr Trio`,tone:`mono`},tracks:[`Fluxura`,`Believe`,`Thoughts on the End of Winter`,`Man in the Raindrop`,`Precipice of a Moment`,`Forget About`,`Cait’s Park`,`Physical Science/Off Balance`,`In Search of Something New`,`Someday I’ll Travel`,`Late at Night I Lay Awake`],links:[{label:`Live Archive (kwjtrio.com)`,href:`https://kwjtrio.com/`}]},{id:`dance-and-bennington`,catalogNo:`08`,title:`Dance Improvisation & Bennington Archives`,ensemble:`Ava Heller & Matthew Ferry · Bennington Ensembles`,role:`Trombone · Compositional Improvisation`,year:`2005–2016`,categories:[`solo`,`ensembles`],formatLabel:`Interdisciplinary & Archival`,summary:`Compositional improvisation for dance and percussion with choreographer Ava Heller and Matthew Ferry, alongside Bennington College archival ensemble recordings including “Cartoon Music.”`,linerNotes:`At Bennington College (class of 2006), Westbrook served as Music SEPC co-organizer and performed trombone on multi-section chamber/jazz works like the 11-section “Cartoon Music” suite before bringing his collaborative practice to Brooklyn’s improvised music and dance communities.`,links:[{label:`KWJ Trio Background`,href:`https://kwjtrio.com/`}]}],Ba=za.flatMap(e=>e.audioClips??[]),Va=[{label:`music.kwjtrio.com`,href:`https://music.kwjtrio.com`},{label:`kwjtrio.com`,href:`https://kwjtrio.com/`},{label:`The Big Fatt — Belly Full of Brains`,href:`https://thebigfatt.bandcamp.com/album/belly-full-of-brains`},{label:`transparency kestra`,href:`https://www.transparencykestra.org/performances/`},{label:`SOUNDWRDS (Arteidolia)`,href:`https://www.arteidolia.com/soundwrds/`},{label:`Creative Music Studio`,href:`https://creativemusic.org/programs/improvisers-orchestra/`}],Ha=class extends A{constructor(...e){super(...e),this.mute=`open-bell`,this.pedal=`bypass`,this.slidePosition=1,this.slideNoteLabel=`1st · B♭2 (116.5 Hz)`,this.synthPlaying=!1}static{this.properties={mute:{type:String,reflect:!0},pedal:{type:String,reflect:!0},slidePosition:{type:Number,attribute:`slide-position`},slideNoteLabel:{type:String,attribute:`slide-note-label`},synthPlaying:{type:Boolean,attribute:`synth-playing`}}}static{this.styles=O`
     :host {
       display: block;
     }
@@ -1976,7 +2419,7 @@
       color: var(--en-color-text-muted);
       font-variant-numeric: tabular-nums;
     }
-  `}get activeMute(){return La.find(e=>e.id===this.mute)??La[0]}get activePedal(){return $.find(e=>e.id===this.pedal)??$[0]}handleMuteChange(e){let t=e,n=t.detail?.proposed??t.detail?.value??e.target.value;n&&n!==this.mute&&(this.mute=n,this.dispatchEvent(new CustomEvent(`wj-mute-change`,{detail:{mute:n},bubbles:!0,composed:!0})))}handlePedalChange(e){let t=e,n=t.detail?.proposed??t.detail?.value??e.target.value;n&&n!==this.pedal&&(this.pedal=n,this.dispatchEvent(new CustomEvent(`wj-pedal-change`,{detail:{pedal:n},bubbles:!0,composed:!0})))}handleSlideInput(e){let t=e.target,n=e,r=Number(n.detail?.proposed??n.detail?.value??t.value??this.slidePosition);Number.isNaN(r)||(this.slidePosition=r,this.dispatchEvent(new CustomEvent(`wj-slide-change`,{detail:{position:r},bubbles:!0,composed:!0})))}handleTestTone(){this.dispatchEvent(new CustomEvent(`wj-play-synth`,{detail:{mute:this.mute,pedal:this.pedal,slidePosition:this.slidePosition},bubbles:!0,composed:!0}))}renderWavePath(e,t){if(t===`particle-1`)return{main:`M 4 28 L 22 10 L 30 46 L 44 28 L 66 12 L 74 44 L 96 28 L 122 10 L 130 46 L 154 28 L 180 12 L 194 44 L 222 28 L 248 10 L 260 46 L 288 28 L 316 12 L 332 44 L 364 28 L 396 28`,echo:`M 16 28 L 34 15 L 42 41 L 56 28 L 78 16 L 86 40 L 108 28 L 134 15 L 142 41 L 166 28 L 192 16 L 206 40 L 234 28 L 260 15 L 272 41 L 300 28 L 328 16 L 344 40 L 376 28 L 396 28`};if(t===`boss-me-50`)return{main:`M 4 28 L 20 10 L 54 10 L 62 46 L 96 46 L 104 10 L 142 10 L 150 46 L 188 46 L 196 10 L 234 10 L 242 46 L 280 46 L 288 10 L 326 10 L 334 46 L 372 46 L 382 28 L 396 28`,echo:`M 18 28 L 34 14 L 68 14 L 76 42 L 110 42 L 118 14 L 156 14 L 164 42 L 202 42 L 210 14 L 248 14 L 256 42 L 294 42 L 302 14 L 340 14 L 348 42 L 386 42 L 396 28`};switch(e){case`harmon`:return{main:`M 4 28 L 28 24 L 44 33 L 64 14 L 82 40 L 102 18 L 122 36 L 144 12 L 166 42 L 188 20 L 210 35 L 232 15 L 254 39 L 276 22 L 298 32 L 320 19 L 344 34 L 368 24 L 396 28`};case`plunger`:return{main:`M 4 28 C 28 6, 48 6, 72 28 C 96 50, 118 48, 144 28 C 170 8, 196 10, 224 28 C 252 46, 278 46, 308 28 C 336 12, 364 14, 396 28`,echo:`M 4 28 C 34 14, 54 14, 78 28 C 102 42, 124 42, 150 28 C 176 14, 202 16, 230 28 C 258 40, 284 40, 314 28 C 342 18, 368 20, 396 28`};case`cd-r`:return{main:`M 4 28 Q 20 12, 36 28 T 68 28 Q 84 44, 100 28 T 132 28 Q 148 10, 164 28 T 196 28 Q 212 46, 228 28 T 260 28 Q 276 12, 292 28 T 324 28 Q 340 44, 356 28 T 396 28`,echo:`M 10 28 Q 26 18, 42 28 T 74 28 Q 90 38, 106 28 T 138 28 Q 154 18, 170 28 T 202 28 Q 218 38, 234 28 T 266 28 Q 282 18, 298 28 T 330 28 Q 346 38, 362 28 T 396 28`};case`chicago-stinger`:return{main:`M 4 28 L 34 12 L 50 44 L 84 12 L 100 44 L 134 12 L 150 44 L 184 12 L 200 44 L 234 12 L 250 44 L 284 12 L 300 44 L 334 12 L 350 44 L 384 18 L 396 28`};default:return{main:`M 4 28 Q 36 8, 68 28 T 132 28 T 196 28 T 260 28 T 324 28 T 396 28`}}}render(){let e=this.activeMute,t=this.activePedal,n=this.renderWavePath(e.id,t.id);return _`
+  `}get activeMute(){return Ra.find(e=>e.id===this.mute)??Ra[0]}get activePedal(){return $.find(e=>e.id===this.pedal)??$[0]}handleMuteChange(e){let t=e,n=t.detail?.proposed??t.detail?.value??e.target.value;n&&n!==this.mute&&(this.mute=n,this.dispatchEvent(new CustomEvent(`wj-mute-change`,{detail:{mute:n},bubbles:!0,composed:!0})))}handlePedalChange(e){let t=e,n=t.detail?.proposed??t.detail?.value??e.target.value;n&&n!==this.pedal&&(this.pedal=n,this.dispatchEvent(new CustomEvent(`wj-pedal-change`,{detail:{pedal:n},bubbles:!0,composed:!0})))}handleSlideInput(e){let t=e.target,n=e,r=Number(n.detail?.proposed??n.detail?.value??t.value??this.slidePosition);Number.isNaN(r)||(this.slidePosition=r,this.dispatchEvent(new CustomEvent(`wj-slide-change`,{detail:{position:r},bubbles:!0,composed:!0})))}handleTestTone(){this.dispatchEvent(new CustomEvent(`wj-play-synth`,{detail:{mute:this.mute,pedal:this.pedal,slidePosition:this.slidePosition},bubbles:!0,composed:!0}))}renderWavePath(e,t){if(t===`particle-1`)return{main:`M 4 28 L 22 10 L 30 46 L 44 28 L 66 12 L 74 44 L 96 28 L 122 10 L 130 46 L 154 28 L 180 12 L 194 44 L 222 28 L 248 10 L 260 46 L 288 28 L 316 12 L 332 44 L 364 28 L 396 28`,echo:`M 16 28 L 34 15 L 42 41 L 56 28 L 78 16 L 86 40 L 108 28 L 134 15 L 142 41 L 166 28 L 192 16 L 206 40 L 234 28 L 260 15 L 272 41 L 300 28 L 328 16 L 344 40 L 376 28 L 396 28`};if(t===`boss-me-50`)return{main:`M 4 28 L 20 10 L 54 10 L 62 46 L 96 46 L 104 10 L 142 10 L 150 46 L 188 46 L 196 10 L 234 10 L 242 46 L 280 46 L 288 10 L 326 10 L 334 46 L 372 46 L 382 28 L 396 28`,echo:`M 18 28 L 34 14 L 68 14 L 76 42 L 110 42 L 118 14 L 156 14 L 164 42 L 202 42 L 210 14 L 248 14 L 256 42 L 294 42 L 302 14 L 340 14 L 348 42 L 386 42 L 396 28`};switch(e){case`harmon`:return{main:`M 4 28 L 28 24 L 44 33 L 64 14 L 82 40 L 102 18 L 122 36 L 144 12 L 166 42 L 188 20 L 210 35 L 232 15 L 254 39 L 276 22 L 298 32 L 320 19 L 344 34 L 368 24 L 396 28`};case`plunger`:return{main:`M 4 28 C 28 6, 48 6, 72 28 C 96 50, 118 48, 144 28 C 170 8, 196 10, 224 28 C 252 46, 278 46, 308 28 C 336 12, 364 14, 396 28`,echo:`M 4 28 C 34 14, 54 14, 78 28 C 102 42, 124 42, 150 28 C 176 14, 202 16, 230 28 C 258 40, 284 40, 314 28 C 342 18, 368 20, 396 28`};case`cd-r`:return{main:`M 4 28 Q 20 12, 36 28 T 68 28 Q 84 44, 100 28 T 132 28 Q 148 10, 164 28 T 196 28 Q 212 46, 228 28 T 260 28 Q 276 12, 292 28 T 324 28 Q 340 44, 356 28 T 396 28`,echo:`M 10 28 Q 26 18, 42 28 T 74 28 Q 90 38, 106 28 T 138 28 Q 154 18, 170 28 T 202 28 Q 218 38, 234 28 T 266 28 Q 282 18, 298 28 T 330 28 Q 346 38, 362 28 T 396 28`};case`chicago-stinger`:return{main:`M 4 28 L 34 12 L 50 44 L 84 12 L 100 44 L 134 12 L 150 44 L 184 12 L 200 44 L 234 12 L 250 44 L 284 12 L 300 44 L 334 12 L 350 44 L 384 18 L 396 28`};default:return{main:`M 4 28 Q 36 8, 68 28 T 132 28 T 196 28 T 260 28 T 324 28 T 396 28`}}}render(){let e=this.activeMute,t=this.activePedal,n=this.renderWavePath(e.id,t.id);return _`
       <section
         class="chassis"
         aria-label="Interactive King 2B mute and pedal signal chain"
@@ -2002,7 +2445,7 @@
             .value=${this.mute}
             @en-change=${this.handleMuteChange}
           >
-            ${La.map(e=>_`
+            ${Ra.map(e=>_`
                 <en-segmented-item value=${e.id} label=${e.shortLabel}>
                   ${e.shortLabel}
                 </en-segmented-item>
@@ -2057,7 +2500,7 @@
           </en-button>
         </div>
       </section>
-    `}};customElements.get(`wj-signal-chain`)||customElements.define(`wj-signal-chain`,Va);var Ha=class extends A{constructor(...e){super(...e),this.work=null}static{this.properties={work:{attribute:!1}}}static{this.styles=O`
+    `}};customElements.get(`wj-signal-chain`)||customElements.define(`wj-signal-chain`,Ha);var Ua=class extends A{constructor(...e){super(...e),this.work=null}static{this.properties={work:{attribute:!1}}}static{this.styles=O`
     :host {
       display: block;
       height: 100%;
@@ -2171,7 +2614,7 @@
               `:``}
         </div>
       </en-card>
-    `}};customElements.get(`wj-work-card`)||customElements.define(`wj-work-card`,Ha);var Ua=[116.54,110,103.83,98,92.5,87.31,82.41];function Wa(e){let t=new Float32Array(new ArrayBuffer(2048)),n=Math.PI/180;for(let r=0;r<512;r+=1){let i=r*2/512-1;t[r]=(3+e)*i*20*n/(Math.PI+e*Math.abs(i))}return t}var Ga=class{constructor(){this.ctx=null,this.activeStopTimer=null,this.activeNodes=[]}ensureContext(){if(typeof window>`u`)return null;let e=window.AudioContext||window.webkitAudioContext;return e?(this.ctx||=new e,this.ctx.state===`suspended`&&this.ctx.resume(),this.ctx):null}stop(){this.activeStopTimer!==null&&typeof window<`u`&&(window.clearTimeout(this.activeStopTimer),this.activeStopTimer=null);for(let e of this.activeNodes)try{`stop`in e&&typeof e.stop==`function`&&e.stop(),e.disconnect()}catch{}this.activeNodes=[]}playTestTone(e,t,n,r){let i=this.ensureContext();if(!i)return!1;this.stop();let a=i.currentTime,o=t===`bypass`?.95:1.45,s=Ua[Math.min(7,Math.max(1,Math.round(n)))-1],c=i.createOscillator();c.type=`sawtooth`,c.frequency.setValueAtTime(s*.96,a),c.frequency.exponentialRampToValueAtTime(s,a+.08),c.frequency.setValueAtTime(s,a+.55),c.frequency.exponentialRampToValueAtTime(s*1.122,a+.78);let l=i.createOscillator();l.type=`triangle`,l.frequency.setValueAtTime(s*2,a),l.frequency.setValueAtTime(s*2,a+.55),l.frequency.exponentialRampToValueAtTime(s*2*1.122,a+.78);let u=i.createGain();u.gain.setValueAtTime(.35,a);let d=i.createBiquadFilter();d.type=`lowpass`,d.frequency.setValueAtTime(340,a),d.frequency.exponentialRampToValueAtTime(1500,a+.14),d.frequency.exponentialRampToValueAtTime(980,a+o),d.Q.setValueAtTime(2.2,a);let f=i.createGain();f.gain.setValueAtTime(1e-4,a),f.gain.linearRampToValueAtTime(.26,a+.06),f.gain.setValueAtTime(.22,a+.65),f.gain.exponentialRampToValueAtTime(1e-4,a+o),c.connect(d),l.connect(u),u.connect(d),d.connect(f);let p=[c,l,u,d,f],m=f;if(e===`harmon`){let e=i.createBiquadFilter();e.type=`bandpass`,e.frequency.setValueAtTime(1450,a),e.Q.setValueAtTime(4.2,a);let t=i.createBiquadFilter();t.type=`peaking`,t.frequency.setValueAtTime(2800,a),t.gain.setValueAtTime(9,a),m.connect(e),e.connect(t),m=t,p.push(e,t)}else if(e===`plunger`){let e=i.createBiquadFilter();e.type=`bandpass`,e.Q.setValueAtTime(3.2,a),e.frequency.setValueAtTime(380,a),e.frequency.exponentialRampToValueAtTime(1550,a+.24),e.frequency.exponentialRampToValueAtTime(420,a+.52),e.frequency.exponentialRampToValueAtTime(1400,a+.78),m.connect(e),m=e,p.push(e)}else if(e===`cd-r`){let e=i.createDelay(.05);e.delayTime.setValueAtTime(.0045,a);let t=i.createGain();t.gain.setValueAtTime(.65,a);let n=i.createBiquadFilter();n.type=`highpass`,n.frequency.setValueAtTime(750,a);let r=i.createGain();r.gain.setValueAtTime(.85,a),m.connect(n),n.connect(r),n.connect(e),e.connect(t),t.connect(r),m=r,p.push(e,t,n,r)}else if(e===`chicago-stinger`){let e=i.createBiquadFilter();e.type=`peaking`,e.frequency.setValueAtTime(1950,a),e.Q.setValueAtTime(3,a),e.gain.setValueAtTime(10,a);let t=i.createBiquadFilter();t.type=`highpass`,t.frequency.setValueAtTime(240,a),m.connect(t),t.connect(e),m=e,p.push(t,e)}if(t===`boss-me-50`){let e=i.createWaveShaper();e.curve=Wa(70),e.oversample=`2x`;let t=i.createBiquadFilter();t.type=`lowpass`,t.frequency.setValueAtTime(2400,a);let n=i.createDelay(.6);n.delayTime.setValueAtTime(.24,a);let r=i.createGain();r.gain.setValueAtTime(.32,a);let o=i.createGain();o.gain.setValueAtTime(.45,a);let s=i.createGain();s.gain.setValueAtTime(.75,a),m.connect(e),e.connect(t),t.connect(s),t.connect(n),n.connect(r),r.connect(n),n.connect(o),o.connect(s),m=s,p.push(e,t,n,r,o,s)}else if(t===`particle-1`){let e=i.createGain(),t=i.createOscillator();t.type=`square`,t.frequency.setValueAtTime(11.5,a);let n=i.createGain();n.gain.setValueAtTime(.45,a),e.gain.setValueAtTime(.55,a),t.connect(n),n.connect(e.gain);let r=i.createDelay(.8);r.delayTime.setValueAtTime(.145,a);let s=i.createGain();s.gain.setValueAtTime(.52,a);let c=i.createGain();c.gain.setValueAtTime(.6,a);let l=i.createGain();l.gain.setValueAtTime(.8,a),m.connect(e),e.connect(l),e.connect(r),r.connect(s),s.connect(r),r.connect(c),c.connect(l),t.start(a),t.stop(a+o+.05),m=l,p.push(e,t,n,r,s,c,l)}let h=i.createGain();return h.gain.setValueAtTime(.85,a),m.connect(h),h.connect(i.destination),p.push(h),c.start(a),l.start(a),c.stop(a+o+.05),l.stop(a+o+.05),this.activeNodes=p,typeof window<`u`&&(this.activeStopTimer=window.setTimeout(()=>{this.stop(),r?.()},(o+.15)*1e3)),!0}dispose(){this.stop(),this.ctx&&=(this.ctx.close(),null)}},Ka=class{constructor(){this.activeTrack=new I.State(null),this.isPlaying=new I.State(!1),this.currentTime=new I.State(0),this.duration=new I.State(0),this.error=new I.State(``),this.snapshot=new I.Computed(()=>({activeTrack:this.activeTrack.get(),isPlaying:this.isPlaying.get(),currentTime:this.currentTime.get(),duration:this.duration.get(),error:this.error.get()})),this.audioEl=null,this.synth=null,this.listeners=new Set}subscribe(e){return this.listeners.add(e),()=>{this.listeners.delete(e)}}notify(){for(let e of this.listeners)e()}ensureAudioEl(){if(typeof window>`u`||typeof Audio>`u`)return null;if(!this.audioEl){let e=new Audio;e.preload=`metadata`,e.addEventListener(`timeupdate`,()=>{this.currentTime.set(e.currentTime||0),this.notify()}),e.addEventListener(`loadedmetadata`,()=>{this.duration.set(Number.isFinite(e.duration)?e.duration:0),this.notify()}),e.addEventListener(`ended`,()=>{this.isPlaying.set(!1),this.currentTime.set(0),this.notify()}),e.addEventListener(`pause`,()=>{this.activeTrack.get()?.kind===`clip`&&(this.isPlaying.set(!1),this.notify())}),e.addEventListener(`play`,()=>{this.activeTrack.get()?.kind===`clip`&&(this.isPlaying.set(!0),this.error.set(``),this.notify())}),e.addEventListener(`error`,()=>{this.activeTrack.get()?.kind===`clip`&&(this.isPlaying.set(!1),this.error.set(`Audio stream unavailable in this browser — use the MP3 link.`),this.notify())}),this.audioEl=e}return this.audioEl}pauseClipOnly(){this.audioEl&&!this.audioEl.paused&&this.audioEl.pause()}stopSynthOnly(){this.synth?.stop()}async playClip(e){this.error.set(``);let t=this.activeTrack.get();if(t?.id===e.id&&t.kind===`clip`){let e=this.ensureAudioEl();if(!e)return;if(this.isPlaying.get())e.pause(),this.isPlaying.set(!1),this.notify();else{this.stopSynthOnly();try{await e.play(),this.isPlaying.set(!0)}catch{this.isPlaying.set(!1),this.error.set(`Playback blocked — use the direct MP3 link.`)}this.notify()}return}this.stopSynthOnly(),this.pauseClipOnly(),this.activeTrack.set({id:e.id,title:e.title,subtitle:`${e.ensemble} · ${e.date} · ${e.venue}`,kind:`clip`,src:e.src}),this.currentTime.set(0),this.duration.set(0),this.notify();let n=this.ensureAudioEl();if(n){n.src=e.src,n.currentTime=0;try{await n.play(),this.isPlaying.set(!0)}catch{this.isPlaying.set(!1),this.error.set(`Playback blocked or unavailable — use the direct MP3 link.`)}this.notify()}}playSynth(e,t,n,r){if(this.activeTrack.get()?.kind===`synth`&&this.isPlaying.get())return this.stop(),!1;this.pauseClipOnly(),this.error.set(``),this.synth||=new Ga,this.activeTrack.set({id:`synth-${e}-${t}-${n}`,title:`King 2B Test Tone`,subtitle:r,kind:`synth`}),this.currentTime.set(0),this.duration.set(0);let i=this.synth.playTestTone(e,t,n,()=>{this.activeTrack.get()?.kind===`synth`&&(this.isPlaying.set(!1),this.notify())});return this.isPlaying.set(i),this.notify(),i}async togglePlayPause(){let e=this.activeTrack.get();if(!e)return;if(e.kind===`synth`){this.stop();return}let t=this.ensureAudioEl();if(t){if(this.isPlaying.get())t.pause(),this.isPlaying.set(!1);else{this.stopSynthOnly();try{await t.play(),this.isPlaying.set(!0)}catch{this.isPlaying.set(!1),this.error.set(`Playback blocked — use the direct MP3 link.`)}}this.notify()}}seek(e){let t=this.activeTrack.get();if(!t||t.kind!==`clip`||!this.audioEl)return;let n=this.duration.get(),r=Math.max(0,n>0?Math.min(n,e):e);this.audioEl.currentTime=r,this.currentTime.set(r),this.notify()}stop(){this.stopSynthOnly(),this.audioEl&&(this.audioEl.pause(),this.audioEl.currentTime=0),this.isPlaying.set(!1),this.currentTime.set(0),this.notify()}dispose(){this.stop(),this.synth?.dispose(),this.synth=null}};function qa(){return new Ka}var Ja=[`1st · B♭2 (116.5 Hz)`,`2nd · A2 (110.0 Hz)`,`3rd · A♭2 (103.8 Hz)`,`4th · G2 (98.0 Hz)`,`5th · G♭2 (92.5 Hz)`,`6th · F2 (87.3 Hz)`,`7th · E2 (82.4 Hz)`];function Ya(){let e=new I.State(`open-bell`),t=new I.State(`bypass`),n=new I.State(1),r=new I.State(`all`),i=new I.State(`full`),a=new I.State(`auto`),o=new I.State(null),s=new I.State(!1),c=new I.Computed(()=>{let t=e.get();return La.find(e=>e.id===t)??La[0]}),l=new I.Computed(()=>{let e=t.get();return $.find(t=>t.id===e)??$[0]});return{muteId:e,pedalId:t,slidePosition:n,activeCategory:r,bioView:i,appearance:a,selectedWorkId:o,contactOpen:s,currentMute:c,currentPedal:l,themeName:new I.Computed(()=>l.get().overdrive?`blue-note-cyan`:`blue-note-sleeve`),filteredWorks:new I.Computed(()=>{let e=r.get();return e===`all`?Ra:Ra.filter(t=>t.categories.includes(e))}),selectedWork:new I.Computed(()=>{let e=o.get();return e?Ra.find(t=>t.id===e)??null:null}),slideNoteLabel:new I.Computed(()=>Ja[Math.min(7,Math.max(1,Math.round(n.get())))-1])}}var Xa=`color-scheme`,Za=[{value:`all`,label:`All Works`},{value:`albums`,label:`Albums`},{value:`solo`,label:`Solo & Notation`},{value:`ensembles`,label:`Ensembles`},{value:`live`,label:`Live Audio`}],Qa=class extends A{constructor(...e){super(...e),this.store=Ya(),this.audio=qa(),this.unsubscribeAudio=null,this.storageListener=null,this.contactSubmitted=!1}static{this.properties={contactSubmitted:{type:Boolean,state:!0}}}static{this.styles=O`
+    `}};customElements.get(`wj-work-card`)||customElements.define(`wj-work-card`,Ua);var Wa=[116.54,110,103.83,98,92.5,87.31,82.41];function Ga(e){let t=new Float32Array(new ArrayBuffer(2048)),n=Math.PI/180;for(let r=0;r<512;r+=1){let i=r*2/512-1;t[r]=(3+e)*i*20*n/(Math.PI+e*Math.abs(i))}return t}var Ka=class{constructor(){this.ctx=null,this.activeStopTimer=null,this.activeNodes=[]}ensureContext(){if(typeof window>`u`)return null;let e=window.AudioContext||window.webkitAudioContext;return e?(this.ctx||=new e,this.ctx.state===`suspended`&&this.ctx.resume(),this.ctx):null}stop(){this.activeStopTimer!==null&&typeof window<`u`&&(window.clearTimeout(this.activeStopTimer),this.activeStopTimer=null);for(let e of this.activeNodes)try{`stop`in e&&typeof e.stop==`function`&&e.stop(),e.disconnect()}catch{}this.activeNodes=[]}playTestTone(e,t,n,r){let i=this.ensureContext();if(!i)return!1;this.stop();let a=i.currentTime,o=t===`bypass`?.95:1.45,s=Wa[Math.min(7,Math.max(1,Math.round(n)))-1],c=i.createOscillator();c.type=`sawtooth`,c.frequency.setValueAtTime(s*.96,a),c.frequency.exponentialRampToValueAtTime(s,a+.08),c.frequency.setValueAtTime(s,a+.55),c.frequency.exponentialRampToValueAtTime(s*1.122,a+.78);let l=i.createOscillator();l.type=`triangle`,l.frequency.setValueAtTime(s*2,a),l.frequency.setValueAtTime(s*2,a+.55),l.frequency.exponentialRampToValueAtTime(s*2*1.122,a+.78);let u=i.createGain();u.gain.setValueAtTime(.35,a);let d=i.createBiquadFilter();d.type=`lowpass`,d.frequency.setValueAtTime(340,a),d.frequency.exponentialRampToValueAtTime(1500,a+.14),d.frequency.exponentialRampToValueAtTime(980,a+o),d.Q.setValueAtTime(2.2,a);let f=i.createGain();f.gain.setValueAtTime(1e-4,a),f.gain.linearRampToValueAtTime(.26,a+.06),f.gain.setValueAtTime(.22,a+.65),f.gain.exponentialRampToValueAtTime(1e-4,a+o),c.connect(d),l.connect(u),u.connect(d),d.connect(f);let p=[c,l,u,d,f],m=f;if(e===`harmon`){let e=i.createBiquadFilter();e.type=`bandpass`,e.frequency.setValueAtTime(1450,a),e.Q.setValueAtTime(4.2,a);let t=i.createBiquadFilter();t.type=`peaking`,t.frequency.setValueAtTime(2800,a),t.gain.setValueAtTime(9,a),m.connect(e),e.connect(t),m=t,p.push(e,t)}else if(e===`plunger`){let e=i.createBiquadFilter();e.type=`bandpass`,e.Q.setValueAtTime(3.2,a),e.frequency.setValueAtTime(380,a),e.frequency.exponentialRampToValueAtTime(1550,a+.24),e.frequency.exponentialRampToValueAtTime(420,a+.52),e.frequency.exponentialRampToValueAtTime(1400,a+.78),m.connect(e),m=e,p.push(e)}else if(e===`cd-r`){let e=i.createDelay(.05);e.delayTime.setValueAtTime(.0045,a);let t=i.createGain();t.gain.setValueAtTime(.65,a);let n=i.createBiquadFilter();n.type=`highpass`,n.frequency.setValueAtTime(750,a);let r=i.createGain();r.gain.setValueAtTime(.85,a),m.connect(n),n.connect(r),n.connect(e),e.connect(t),t.connect(r),m=r,p.push(e,t,n,r)}else if(e===`chicago-stinger`){let e=i.createBiquadFilter();e.type=`peaking`,e.frequency.setValueAtTime(1950,a),e.Q.setValueAtTime(3,a),e.gain.setValueAtTime(10,a);let t=i.createBiquadFilter();t.type=`highpass`,t.frequency.setValueAtTime(240,a),m.connect(t),t.connect(e),m=e,p.push(t,e)}if(t===`boss-me-50`){let e=i.createWaveShaper();e.curve=Ga(70),e.oversample=`2x`;let t=i.createBiquadFilter();t.type=`lowpass`,t.frequency.setValueAtTime(2400,a);let n=i.createDelay(.6);n.delayTime.setValueAtTime(.24,a);let r=i.createGain();r.gain.setValueAtTime(.32,a);let o=i.createGain();o.gain.setValueAtTime(.45,a);let s=i.createGain();s.gain.setValueAtTime(.75,a),m.connect(e),e.connect(t),t.connect(s),t.connect(n),n.connect(r),r.connect(n),n.connect(o),o.connect(s),m=s,p.push(e,t,n,r,o,s)}else if(t===`particle-1`){let e=i.createGain(),t=i.createOscillator();t.type=`square`,t.frequency.setValueAtTime(11.5,a);let n=i.createGain();n.gain.setValueAtTime(.45,a),e.gain.setValueAtTime(.55,a),t.connect(n),n.connect(e.gain);let r=i.createDelay(.8);r.delayTime.setValueAtTime(.145,a);let s=i.createGain();s.gain.setValueAtTime(.52,a);let c=i.createGain();c.gain.setValueAtTime(.6,a);let l=i.createGain();l.gain.setValueAtTime(.8,a),m.connect(e),e.connect(l),e.connect(r),r.connect(s),s.connect(r),r.connect(c),c.connect(l),t.start(a),t.stop(a+o+.05),m=l,p.push(e,t,n,r,s,c,l)}let h=i.createGain();return h.gain.setValueAtTime(.85,a),m.connect(h),h.connect(i.destination),p.push(h),c.start(a),l.start(a),c.stop(a+o+.05),l.stop(a+o+.05),this.activeNodes=p,typeof window<`u`&&(this.activeStopTimer=window.setTimeout(()=>{this.stop(),r?.()},(o+.15)*1e3)),!0}dispose(){this.stop(),this.ctx&&=(this.ctx.close(),null)}},qa=class{constructor(){this.activeTrack=new I.State(null),this.isPlaying=new I.State(!1),this.currentTime=new I.State(0),this.duration=new I.State(0),this.error=new I.State(``),this.snapshot=new I.Computed(()=>({activeTrack:this.activeTrack.get(),isPlaying:this.isPlaying.get(),currentTime:this.currentTime.get(),duration:this.duration.get(),error:this.error.get()})),this.audioEl=null,this.synth=null,this.listeners=new Set}subscribe(e){return this.listeners.add(e),()=>{this.listeners.delete(e)}}notify(){for(let e of this.listeners)e()}ensureAudioEl(){if(typeof window>`u`||typeof Audio>`u`)return null;if(!this.audioEl){let e=new Audio;e.preload=`metadata`,e.addEventListener(`timeupdate`,()=>{this.currentTime.set(e.currentTime||0),this.notify()}),e.addEventListener(`loadedmetadata`,()=>{this.duration.set(Number.isFinite(e.duration)?e.duration:0),this.notify()}),e.addEventListener(`ended`,()=>{this.isPlaying.set(!1),this.currentTime.set(0),this.notify()}),e.addEventListener(`pause`,()=>{this.activeTrack.get()?.kind===`clip`&&(this.isPlaying.set(!1),this.notify())}),e.addEventListener(`play`,()=>{this.activeTrack.get()?.kind===`clip`&&(this.isPlaying.set(!0),this.error.set(``),this.notify())}),e.addEventListener(`error`,()=>{this.activeTrack.get()?.kind===`clip`&&(this.isPlaying.set(!1),this.error.set(`Audio stream unavailable in this browser — use the MP3 link.`),this.notify())}),this.audioEl=e}return this.audioEl}pauseClipOnly(){this.audioEl&&!this.audioEl.paused&&this.audioEl.pause()}stopSynthOnly(){this.synth?.stop()}async playClip(e){this.error.set(``);let t=this.activeTrack.get();if(t?.id===e.id&&t.kind===`clip`){let e=this.ensureAudioEl();if(!e)return;if(this.isPlaying.get())e.pause(),this.isPlaying.set(!1),this.notify();else{this.stopSynthOnly();try{await e.play(),this.isPlaying.set(!0)}catch{this.isPlaying.set(!1),this.error.set(`Playback blocked — use the direct MP3 link.`)}this.notify()}return}this.stopSynthOnly(),this.pauseClipOnly(),this.activeTrack.set({id:e.id,title:e.title,subtitle:`${e.ensemble} · ${e.date} · ${e.venue}`,kind:`clip`,src:e.src}),this.currentTime.set(0),this.duration.set(0),this.notify();let n=this.ensureAudioEl();if(n){n.src=e.src,n.currentTime=0;try{await n.play(),this.isPlaying.set(!0)}catch{this.isPlaying.set(!1),this.error.set(`Playback blocked or unavailable — use the direct MP3 link.`)}this.notify()}}playSynth(e,t,n,r){if(this.activeTrack.get()?.kind===`synth`&&this.isPlaying.get())return this.stop(),!1;this.pauseClipOnly(),this.error.set(``),this.synth||=new Ka,this.activeTrack.set({id:`synth-${e}-${t}-${n}`,title:`King 2B Test Tone`,subtitle:r,kind:`synth`}),this.currentTime.set(0),this.duration.set(0);let i=this.synth.playTestTone(e,t,n,()=>{this.activeTrack.get()?.kind===`synth`&&(this.isPlaying.set(!1),this.notify())});return this.isPlaying.set(i),this.notify(),i}async togglePlayPause(){let e=this.activeTrack.get();if(!e)return;if(e.kind===`synth`){this.stop();return}let t=this.ensureAudioEl();if(t){if(this.isPlaying.get())t.pause(),this.isPlaying.set(!1);else{this.stopSynthOnly();try{await t.play(),this.isPlaying.set(!0)}catch{this.isPlaying.set(!1),this.error.set(`Playback blocked — use the direct MP3 link.`)}}this.notify()}}seek(e){let t=this.activeTrack.get();if(!t||t.kind!==`clip`||!this.audioEl)return;let n=this.duration.get(),r=Math.max(0,n>0?Math.min(n,e):e);this.audioEl.currentTime=r,this.currentTime.set(r),this.notify()}stop(){this.stopSynthOnly(),this.audioEl&&(this.audioEl.pause(),this.audioEl.currentTime=0),this.isPlaying.set(!1),this.currentTime.set(0),this.notify()}dispose(){this.stop(),this.synth?.dispose(),this.synth=null}};function Ja(){return new qa}var Ya=[`1st · B♭2 (116.5 Hz)`,`2nd · A2 (110.0 Hz)`,`3rd · A♭2 (103.8 Hz)`,`4th · G2 (98.0 Hz)`,`5th · G♭2 (92.5 Hz)`,`6th · F2 (87.3 Hz)`,`7th · E2 (82.4 Hz)`];function Xa(){let e=new I.State(`open-bell`),t=new I.State(`bypass`),n=new I.State(1),r=new I.State(`all`),i=new I.State(`full`),a=new I.State(`auto`),o=new I.State(za[0]?.id??null),s=new I.State(!1),c=new I.Computed(()=>{let t=e.get();return Ra.find(e=>e.id===t)??Ra[0]}),l=new I.Computed(()=>{let e=t.get();return $.find(t=>t.id===e)??$[0]}),u=new I.Computed(()=>l.get().overdrive?`blue-note-cyan`:`blue-note-sleeve`),d=new I.Computed(()=>{let e=r.get();return e===`all`?za:za.filter(t=>t.categories.includes(e))});return{muteId:e,pedalId:t,slidePosition:n,activeCategory:r,bioView:i,appearance:a,selectedWorkId:o,contactOpen:s,currentMute:c,currentPedal:l,themeName:u,filteredWorks:d,selectedWork:new I.Computed(()=>{let e=d.get();if(e.length===0)return null;let t=o.get();return e.find(e=>e.id===t)??e[0]}),slideNoteLabel:new I.Computed(()=>Ya[Math.min(7,Math.max(1,Math.round(n.get())))-1])}}var Za=`color-scheme`,Qa=[{value:`all`,label:`All Works`},{value:`albums`,label:`Albums`},{value:`solo`,label:`Solo & Notation`},{value:`ensembles`,label:`Ensembles`},{value:`live`,label:`Live Audio`}],$a=class extends A{constructor(...e){super(...e),this.store=Xa(),this.audio=Ja(),this.unsubscribeAudio=null,this.storageListener=null,this.contactSubmitted=!1}static{this.properties={contactSubmitted:{type:Boolean,state:!0}}}static{this.styles=O`
     :host {
       display: block;
       color: var(--en-color-text);
@@ -2816,7 +3259,7 @@
       display: grid;
       gap: var(--en-space-4, 1rem);
     }
-  `}connectedCallback(){super.connectedCallback(),this.unsubscribeAudio=this.audio.subscribe(()=>{this.requestUpdate()}),typeof window<`u`&&(this.syncInitialAppearance(),this.storageListener=e=>{e.key===Xa&&this.syncInitialAppearance()},window.addEventListener(`storage`,this.storageListener))}disconnectedCallback(){super.disconnectedCallback(),this.unsubscribeAudio?.(),this.unsubscribeAudio=null,this.audio.dispose(),typeof window<`u`&&this.storageListener&&(window.removeEventListener(`storage`,this.storageListener),this.storageListener=null)}syncInitialAppearance(){let e=null;try{e=window.localStorage.getItem(Xa)}catch{e=null}let t=e===`light`||e===`dark`?e:`auto`;this.store.appearance.set(t),this.applyDocumentAppearance(t),this.requestUpdate()}applyDocumentAppearance(e){if(typeof document>`u`)return;document.documentElement.setAttribute(`data-en-appearance`,e);let t=document.querySelector(`meta[name="color-scheme"]`);t&&(t.content=e===`auto`?`light dark`:e)}readChangeValue(e){let t=e;return t.detail?.proposed??t.detail?.value??e.target.value}handleAppearanceChange(e){let t=this.readChangeValue(e);if(t===`auto`||t===`light`||t===`dark`){this.store.appearance.set(t),this.applyDocumentAppearance(t);try{t===`auto`?window.localStorage.removeItem(Xa):window.localStorage.setItem(Xa,t)}catch{}this.requestUpdate()}}handleMuteChange(e){this.store.muteId.set(e.detail.mute),this.requestUpdate()}handlePedalChange(e){this.store.pedalId.set(e.detail.pedal),this.requestUpdate()}handleSlideChange(e){this.store.slidePosition.set(e.detail.position),this.requestUpdate()}handlePlaySynth(e){let t=this.store.currentMute.get(),n=this.store.currentPedal.get(),r=`${t.label} → ${n.label} · ${this.store.slideNoteLabel.get()}`;this.audio.playSynth(e.detail.mute,e.detail.pedal,e.detail.slidePosition,r)}handlePlayClip(e){this.audio.playClip(e.detail.clip)}handleSpinDefault(){let e=za[0];e&&this.audio.playClip(e)}handleBioViewChange(e){let t=this.readChangeValue(e);(t===`full`||t===`deconstructed`)&&(this.store.bioView.set(t),this.requestUpdate())}handleCategoryChange(e){let t=this.readChangeValue(e);t&&(this.store.activeCategory.set(t),this.requestUpdate())}handleOpenLinerNotes(e){this.store.selectedWorkId.set(e.detail.workId),this.requestUpdate()}handleLinerDrawerChange(e){let t=e;(t.detail?.proposed??t.detail?.open)===!1&&(this.store.selectedWorkId.set(null),this.requestUpdate())}openContactDrawer(){this.contactSubmitted=!1,this.store.contactOpen.set(!0),this.requestUpdate()}handleContactDrawerChange(e){let t=e;(t.detail?.proposed??t.detail?.open)===!1&&(this.store.contactOpen.set(!1),this.requestUpdate())}handleContactSubmit(e){e.preventDefault();let t=e.currentTarget,n=new FormData(t),r=new URLSearchParams;for(let[e,t]of n.entries())r.append(e,String(t));typeof fetch<`u`&&fetch(`/`,{method:`POST`,headers:{"Content-Type":`application/x-www-form-urlencoded`},body:r.toString()}).catch(()=>{}),this.contactSubmitted=!0,t.reset()}scrollToSection(e){this.renderRoot.querySelector(`#${e}`)?.scrollIntoView({behavior:`smooth`,block:`start`})}render(){let e=this.store.filteredWorks.get(),t=this.store.selectedWork.get(),n=this.store.bioView.get(),r=this.store.appearance.get(),i=this.audio.snapshot.get(),a=i.activeTrack?.kind===`synth`&&i.isPlaying;return _`
+  `}connectedCallback(){super.connectedCallback(),this.unsubscribeAudio=this.audio.subscribe(()=>{this.requestUpdate()}),typeof window<`u`&&(this.syncInitialAppearance(),this.storageListener=e=>{e.key===Za&&this.syncInitialAppearance()},window.addEventListener(`storage`,this.storageListener))}disconnectedCallback(){super.disconnectedCallback(),this.unsubscribeAudio?.(),this.unsubscribeAudio=null,this.audio.dispose(),typeof window<`u`&&this.storageListener&&(window.removeEventListener(`storage`,this.storageListener),this.storageListener=null)}syncInitialAppearance(){let e=null;try{e=window.localStorage.getItem(Za)}catch{e=null}let t=e===`light`||e===`dark`?e:`auto`;this.store.appearance.set(t),this.applyDocumentAppearance(t),this.requestUpdate()}applyDocumentAppearance(e){if(typeof document>`u`)return;document.documentElement.setAttribute(`data-en-appearance`,e);let t=document.querySelector(`meta[name="color-scheme"]`);t&&(t.content=e===`auto`?`light dark`:e)}readChangeValue(e){let t=e;return t.detail?.proposed??t.detail?.value??e.target.value}handleAppearanceChange(e){let t=this.readChangeValue(e);if(t===`auto`||t===`light`||t===`dark`){this.store.appearance.set(t),this.applyDocumentAppearance(t);try{t===`auto`?window.localStorage.removeItem(Za):window.localStorage.setItem(Za,t)}catch{}this.requestUpdate()}}handleMuteChange(e){this.store.muteId.set(e.detail.mute),this.requestUpdate()}handlePedalChange(e){this.store.pedalId.set(e.detail.pedal),this.requestUpdate()}handleSlideChange(e){this.store.slidePosition.set(e.detail.position),this.requestUpdate()}handlePlaySynth(e){let t=this.store.currentMute.get(),n=this.store.currentPedal.get(),r=`${t.label} → ${n.label} · ${this.store.slideNoteLabel.get()}`;this.audio.playSynth(e.detail.mute,e.detail.pedal,e.detail.slidePosition,r)}handlePlayClip(e){this.audio.playClip(e.detail.clip)}handleSpinDefault(){let e=Ba[0];e&&this.audio.playClip(e)}handleBioViewChange(e){let t=this.readChangeValue(e);(t===`full`||t===`deconstructed`)&&(this.store.bioView.set(t),this.requestUpdate())}handleCategoryChange(e){let t=this.readChangeValue(e);t&&(this.store.activeCategory.set(t),this.requestUpdate())}handleSelectWork(e){this.store.selectedWorkId.set(e.detail.workId),this.requestUpdate()}openContactDrawer(){this.contactSubmitted=!1,this.store.contactOpen.set(!0),this.requestUpdate()}handleContactDrawerChange(e){let t=e;(t.detail?.proposed??t.detail?.open)===!1&&(this.store.contactOpen.set(!1),this.requestUpdate())}handleContactSubmit(e){e.preventDefault();let t=e.currentTarget,n=new FormData(t),r=new URLSearchParams;for(let[e,t]of n.entries())r.append(e,String(t));typeof fetch<`u`&&fetch(`/`,{method:`POST`,headers:{"Content-Type":`application/x-www-form-urlencoded`},body:r.toString()}).catch(()=>{}),this.contactSubmitted=!0,t.reset()}scrollToSection(e){this.renderRoot.querySelector(`#${e}`)?.scrollIntoView({behavior:`smooth`,block:`start`})}render(){let e=this.store.filteredWorks.get(),t=this.store.selectedWork.get(),n=this.store.bioView.get(),r=this.store.appearance.get(),i=this.audio.snapshot.get(),a=i.activeTrack?.kind===`synth`&&i.isPlaying;return _`
       <header class="site-header">
         <a class="skip-link" href="#main-content">Skip to content</a>
         <div class="shell header-inner">
@@ -2950,7 +3393,7 @@
               .value=${this.store.activeCategory.get()}
               @en-change=${this.handleCategoryChange}
             >
-              ${Za.map(e=>_`
+              ${Qa.map(e=>_`
                   <en-segmented-item value=${e.value} label=${e.label}>
                     ${e.label}
                   </en-segmented-item>
@@ -2958,14 +3401,15 @@
             </en-segmented-control>
           </div>
 
-          <div
-            class="works-grid"
-            @wj-open-liner-notes=${this.handleOpenLinerNotes}
-          >
-            ${e.map(e=>_`<wj-work-card .work=${e}></wj-work-card>`)}
-          </div>
+          <wj-liner-sheet
+            .works=${e}
+            .selectedWork=${t}
+            .audioSnap=${i}
+            @wj-select-work=${this.handleSelectWork}
+            @wj-play-clip=${this.handlePlayClip}
+          ></wj-liner-sheet>
 
-          ${za.length>0?_`
+          ${Ba.length>0?_`
                 <div
                   class="live-strip"
                   aria-label="Live audio excerpts"
@@ -2975,7 +3419,7 @@
                     <h3>Live NYC Excerpts · transparency kestra</h3>
                     <en-badge variant="accent">Direct Audio</en-badge>
                   </div>
-                  ${za.map(e=>_`
+                  ${Ba.map(e=>_`
                       <wj-audio-clip
                         .clip=${e}
                         ?active=${i.activeTrack?.id===e.id}
@@ -2998,7 +3442,7 @@
           </div>
 
           <div class="hardware-grid">
-            ${Ia.map(e=>_`
+            ${La.map(e=>_`
                 <article class="hardware-card">
                   <div class="hardware-head">
                     <h3>${e.category}</h3>
@@ -3037,9 +3481,9 @@
             </en-segmented-control>
           </div>
 
-          ${n===`full`?_`<p class="bio-prose">${Pa}</p>`:_`
+          ${n===`full`?_`<p class="bio-prose">${Fa}</p>`:_`
                 <div class="signal-blocks">
-                  ${Fa.map(e=>_`
+                  ${Ia.map(e=>_`
                       <article class="signal-block">
                         <h3 class="signal-block-label">${e.label}</h3>
                         <p class="signal-block-value">${e.value}</p>
@@ -3119,7 +3563,7 @@
           </div>
 
           <div class="footer-links" aria-label="External music links">
-            ${Ba.map(e=>_`
+            ${Va.map(e=>_`
                 <en-link
                   href=${e.href}
                   target="_blank"
@@ -3144,58 +3588,6 @@
         @wj-audio-seek=${e=>this.audio.seek(e.detail.seconds)}
         @wj-audio-spin-default=${this.handleSpinDefault}
       ></wj-now-playing>
-
-      <en-drawer
-        placement="end"
-        dismissible
-        backdrop-dismiss
-        .open=${t!==null}
-        label=${t?.title??`Liner Notes`}
-        description=${t?`${t.ensemble} · ${t.year}`:``}
-        @en-change=${this.handleLinerDrawerChange}
-      >
-        ${t?_`
-              <div class="drawer-stack" @wj-play-clip=${this.handlePlayClip}>
-                <p class="drawer-meta">${t.role}</p>
-                <p class="drawer-prose">${t.linerNotes}</p>
-
-                ${t.personnel?_`
-                      <div>
-                        <h3 class="drawer-heading">Personnel</h3>
-                        <p class="drawer-prose">${t.personnel}</p>
-                      </div>
-                    `:``}
-                ${t.tracks?.length?_`
-                      <div>
-                        <h3 class="drawer-heading">Tracklist</h3>
-                        <ol class="track-list">
-                          ${t.tracks.map(e=>_`<li>${e}</li>`)}
-                        </ol>
-                      </div>
-                    `:``}
-                ${t.audioClips?.length?_`
-                      <div class="drawer-stack">
-                        <h3 class="drawer-heading">Live Audio Excerpts</h3>
-                        ${t.audioClips.map(e=>_`
-                            <wj-audio-clip
-                              .clip=${e}
-                              ?active=${i.activeTrack?.id===e.id}
-                              ?playing=${i.activeTrack?.id===e.id&&i.isPlaying}
-                            ></wj-audio-clip>
-                          `)}
-                      </div>
-                    `:``}
-
-                <div class="drawer-links">
-                  ${t.links.map(e=>_`
-                      <en-link href=${e.href} target="_blank" rel="noopener noreferrer">
-                        ${e.label} ↗
-                      </en-link>
-                    `)}
-                </div>
-              </div>
-            `:``}
-      </en-drawer>
 
       <en-drawer
         placement="end"
@@ -3252,4 +3644,4 @@
               </form>
             `}
       </en-drawer>
-    `}};customElements.get(`wj-portfolio-app`)||customElements.define(`wj-portfolio-app`,Qa);
+    `}};customElements.get(`wj-portfolio-app`)||customElements.define(`wj-portfolio-app`,$a);
