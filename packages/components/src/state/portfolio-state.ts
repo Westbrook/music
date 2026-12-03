@@ -32,13 +32,13 @@ export interface PortfolioStore {
 }
 
 const SLIDE_POSITIONS = [
-  '1st · B♭2 (116.5 Hz)',
-  '2nd · A2 (110.0 Hz)',
-  '3rd · A♭2 (103.8 Hz)',
-  '4th · G2 (98.0 Hz)',
-  '5th · G♭2 (92.5 Hz)',
-  '6th · F2 (87.3 Hz)',
-  '7th · E2 (82.4 Hz)',
+  '1st · B♭3 (233.1 Hz)',
+  '2nd · A3 (220.0 Hz)',
+  '3rd · A♭3 (207.7 Hz)',
+  '4th · G3 (196.0 Hz)',
+  '5th · G♭3 (185.0 Hz)',
+  '6th · F3 (174.6 Hz)',
+  '7th · E3 (164.8 Hz)',
 ] as const;
 
 export function createPortfolioStore(): PortfolioStore {

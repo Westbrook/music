@@ -21,7 +21,7 @@ export class WjSignalChain extends LitElement {
   public mute: MuteId = 'open-bell';
   public pedal: PedalId = 'bypass';
   public slidePosition = 1;
-  public slideNoteLabel = '1st · B♭2 (116.5 Hz)';
+  public slideNoteLabel = '1st · B♭3 (233.1 Hz)';
   public synthPlaying = false;
   private slideFocused = false;
 

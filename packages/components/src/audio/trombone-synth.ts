@@ -1,6 +1,6 @@
 import type { MuteId, PedalId } from '../data/catalog.js';
 
-const POSITION_FREQUENCIES = [116.54, 110.0, 103.83, 98.0, 92.5, 87.31, 82.41] as const;
+const POSITION_FREQUENCIES = [233.08, 220.0, 207.65, 196.0, 185.0, 174.61, 164.81] as const;
 
 function makeDistortionCurve(amount: number): Float32Array<ArrayBuffer> {
   const samples = 512;

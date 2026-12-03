@@ -69,4 +69,11 @@ describe('Portfolio signal state & central audio manager', () => {
     a.muteId.set('plunger');
     expect(b.muteId.get()).toBe('open-bell');
   });
+
+  it('maps slide positions 1 through 7 from Bb3 down to E3', () => {
+    const store = createPortfolioStore();
+    expect(store.slideNoteLabel.get()).toBe('1st · B♭3 (233.1 Hz)');
+    store.slidePosition.set(7);
+    expect(store.slideNoteLabel.get()).toBe('7th · E3 (164.8 Hz)');
+  });
 });
