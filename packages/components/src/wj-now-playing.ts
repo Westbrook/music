@@ -12,6 +12,7 @@ function formatTime(seconds: number): string {
 export class WjNowPlaying extends LitElement {
   static properties = {
     snapshot: { attribute: false },
+    expanded: { type: Boolean, state: true },
   };
 
   public snapshot: AudioSnapshot = {
@@ -22,6 +23,8 @@ export class WjNowPlaying extends LitElement {
     error: '',
   };
 
+  private expanded = false;
+
   static styles = css`
     :host {
       display: block;
@@ -31,33 +34,25 @@ export class WjNowPlaying extends LitElement {
     }
 
     .bar {
+      box-sizing: border-box;
       background: var(--en-color-surface);
       border-top: 2px solid var(--en-color-action);
       box-shadow: 0 -8px 24px color-mix(in srgb, #000000 12%, transparent);
     }
 
     .inner {
-      max-width: 72rem;
+      max-width: 74rem;
       margin-inline: auto;
-      padding: 0.75rem clamp(1rem, 3vw, 2rem);
+      padding: 0.65rem clamp(1rem, 3vw, 2.25rem);
       display: grid;
       grid-template-columns: auto minmax(0, 1fr) auto;
       align-items: center;
-      gap: 0.875rem;
-    }
-
-    @media (max-width: 720px) {
-      .inner {
-        grid-template-columns: auto minmax(0, 1fr);
-      }
-      .controls {
-        grid-column: 1 / -1;
-      }
+      gap: 0.75rem;
     }
 
     .disc {
-      width: 2.5rem;
-      height: 2.5rem;
+      width: 2.25rem;
+      height: 2.25rem;
       border-radius: 9999px;
       background: radial-gradient(
         circle at center,
@@ -103,14 +98,15 @@ export class WjNowPlaying extends LitElement {
       display: flex;
       align-items: center;
       gap: 0.5rem;
-      flex-wrap: wrap;
+      min-width: 0;
     }
 
     .title {
       margin: 0;
       font-family: var(--en-font-heading-small-family);
       font-weight: 700;
-      font-size: 0.9375rem;
+      font-size: 1rem;
+      line-height: 1.15;
       color: var(--en-color-text);
       white-space: nowrap;
       overflow: hidden;
@@ -133,11 +129,22 @@ export class WjNowPlaying extends LitElement {
       color: var(--en-color-danger-text);
     }
 
-    .controls {
+    .primary-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex: none;
+    }
+
+    .secondary-controls {
       display: flex;
       align-items: center;
       gap: 0.625rem;
       flex-wrap: wrap;
+    }
+
+    .expand-toggle {
+      display: none;
     }
 
     .scrub {
@@ -168,6 +175,44 @@ export class WjNowPlaying extends LitElement {
       clip-path: inset(50%);
       white-space: nowrap;
     }
+
+    /* Compact 70px mobile bar with expandable drawer controls */
+    @media (max-width: 720px) {
+      .bar[data-expanded='false'] {
+        height: 70px;
+        overflow: hidden;
+      }
+
+      .bar[data-expanded='false'] .inner {
+        height: 70px;
+        padding-block: 0;
+        padding-inline: 0.875rem;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+        align-items: center;
+        gap: 0.625rem;
+      }
+
+      .bar[data-expanded='false'] .sub,
+      .bar[data-expanded='false'] .status-badge,
+      .bar[data-expanded='false'] .secondary-controls {
+        display: none;
+      }
+
+      .bar[data-expanded='true'] .inner {
+        padding: 0.75rem 0.875rem;
+        grid-template-columns: auto minmax(0, 1fr) auto;
+      }
+
+      .bar[data-expanded='true'] .secondary-controls {
+        grid-column: 1 / -1;
+        padding-top: 0.5rem;
+        border-top: 1px solid var(--en-color-line);
+      }
+
+      .expand-toggle {
+        display: inline-flex;
+      }
+    }
   `;
 
   private emit(name: string, detail?: unknown): void {
@@ -183,27 +228,31 @@ export class WjNowPlaying extends LitElement {
     }
   }
 
+  private toggleExpanded(): void {
+    this.expanded = !this.expanded;
+  }
+
   override render() {
     const { activeTrack, isPlaying, currentTime, duration, error } = this.snapshot;
 
     if (!activeTrack) {
       return html`
-        <aside class="bar" aria-label="Now playing audio deck">
+        <aside class="bar" data-expanded=${this.expanded ? 'true' : 'false'} aria-label="Now playing audio deck">
           <div class="inner">
             <div class="disc" data-spinning="false" aria-hidden="true"></div>
             <div class="info">
-              <p class="title">Turntable Ready · King 2B &amp; Live NYC Excerpts</p>
+              <p class="title">Turntable Ready · King 2B &amp; Live Recordings</p>
               <p class="sub">
                 Pick any live recording or test a mute &amp; pedal — one stream plays at a time.
               </p>
             </div>
-            <div class="controls">
+            <div class="primary-actions">
               <en-button
                 size="small"
                 variant="primary"
                 @click=${() => this.emit('wj-audio-spin-default')}
               >
-                Spin Latest Excerpt
+                Spin Track
               </en-button>
             </div>
           </div>
@@ -212,12 +261,12 @@ export class WjNowPlaying extends LitElement {
     }
 
     return html`
-      <aside class="bar" aria-label="Now playing audio deck">
+      <aside class="bar" data-expanded=${this.expanded ? 'true' : 'false'} aria-label="Now playing audio deck">
         <div class="inner">
           <div class="disc" data-spinning=${isPlaying ? 'true' : 'false'} aria-hidden="true"></div>
           <div class="info">
             <div class="title-row">
-              <en-badge variant=${isPlaying ? 'accent' : 'neutral'}>
+              <en-badge class="status-badge" variant=${isPlaying ? 'accent' : 'neutral'}>
                 ${isPlaying ? 'Now Playing' : 'Paused'}
               </en-badge>
               <p class="title">${activeTrack.title}</p>
@@ -226,7 +275,26 @@ export class WjNowPlaying extends LitElement {
             ${error ? html`<p class="error">${error}</p>` : ''}
           </div>
 
-          <div class="controls">
+          <div class="primary-actions">
+            <en-button
+              size="small"
+              variant="primary"
+              @click=${() => this.emit('wj-audio-toggle')}
+            >
+              ${isPlaying ? 'Pause' : 'Play'}
+            </en-button>
+            <en-button
+              class="expand-toggle"
+              size="small"
+              variant="secondary"
+              aria-expanded=${this.expanded ? 'true' : 'false'}
+              @click=${this.toggleExpanded}
+            >
+              ${this.expanded ? 'Less' : 'More'}
+            </en-button>
+          </div>
+
+          <div class="secondary-controls">
             ${activeTrack.kind === 'clip' && duration > 0
               ? html`
                   <div class="scrub">
@@ -246,14 +314,6 @@ export class WjNowPlaying extends LitElement {
                   </div>
                 `
               : ''}
-
-            <en-button
-              size="small"
-              variant="primary"
-              @click=${() => this.emit('wj-audio-toggle')}
-            >
-              ${isPlaying ? 'Pause' : 'Play'}
-            </en-button>
 
             <en-button
               size="small"

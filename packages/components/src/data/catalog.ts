@@ -48,6 +48,12 @@ export interface WorkArtwork {
   readonly tone?: 'color' | 'mono' | 'cyan';
 }
 
+export interface BandcampEmbedRef {
+  readonly albumId: string;
+  readonly title: string;
+  readonly href: string;
+}
+
 export interface MusicalWork {
   readonly id: string;
   readonly catalogNo: string;
@@ -62,6 +68,7 @@ export interface MusicalWork {
   readonly tracks?: readonly string[];
   readonly personnel?: string;
   readonly artwork?: WorkArtwork;
+  readonly bandcamp?: BandcampEmbedRef;
   readonly links: readonly ExternalLinkRef[];
   readonly audioClips?: readonly AudioClipRef[];
 }
@@ -210,6 +217,8 @@ export const PEDAL_SPECS: readonly PedalSpec[] = [
   },
 ];
 
+const SHFL_BASE = 'https://kwjtrio.com/music/Live%20at%20Super%20Happy%20Fun%20Land';
+
 export const MUSICAL_WORKS: readonly MusicalWork[] = [
   {
     id: 'kwj-can-we-go-back',
@@ -230,6 +239,11 @@ export const MUSICAL_WORKS: readonly MusicalWork[] = [
       src: 'https://kwjtrio.com/canwegobackwherewebegan.jpg',
       alt: 'Album cover for The Karl Walters Jr Trio — Can We Go Back Where We Began?',
       tone: 'color',
+    },
+    bandcamp: {
+      albumId: '2497348196',
+      title: 'Can We Go Back Where We Began? by The Karl Walters Jr Trio',
+      href: 'https://music.kwjtrio.com/album/can-we-go-back-where-we-began',
     },
     tracks: [
       'Fluxura',
@@ -253,7 +267,7 @@ export const MUSICAL_WORKS: readonly MusicalWork[] = [
     title: 'Belly Full of Brains',
     ensemble: 'The Big Fatt',
     role: 'Trombone',
-    year: 'Bandcamp',
+    year: '2009',
     categories: ['albums', 'ensembles'],
     formatLabel: 'Album',
     summary:
@@ -265,6 +279,25 @@ export const MUSICAL_WORKS: readonly MusicalWork[] = [
       alt: 'Album cover for The Big Fatt — Belly Full of Brains',
       tone: 'color',
     },
+    bandcamp: {
+      albumId: '2312099851',
+      title: 'Belly Full of Brains by The Big Fatt',
+      href: 'https://thebigfatt.bandcamp.com/album/belly-full-of-brains',
+    },
+    tracks: [
+      'Subway Man',
+      'Birthday Wishes and Goodbye Kisses',
+      'Ivy’s Lullaby',
+      'Pretty Promises (#74-104)',
+      'Got Nothin',
+      'Baby Bird',
+      '11 Non Believers',
+      'One Plus One',
+      'Chicken Crazy',
+      'Wiretap That Ass',
+      'Baby Goodbye',
+      'To Love a Killer',
+    ],
     links: [
       {
         label: 'Listen on Bandcamp',
@@ -300,7 +333,10 @@ export const MUSICAL_WORKS: readonly MusicalWork[] = [
       'Them Notes',
       'In Search of Something New',
     ],
-    links: [{ label: 'Archive & Notes (kwjtrio.com)', href: 'https://kwjtrio.com/' }],
+    links: [
+      { label: 'Full Show ZIP (kwjtrio.com)', href: 'https://kwjtrio.com/SoloTrombone.zip' },
+      { label: 'Archive & Notes (kwjtrio.com)', href: 'https://kwjtrio.com/' },
+    ],
   },
   {
     id: 'transparency-kestra',
@@ -411,32 +447,179 @@ export const MUSICAL_WORKS: readonly MusicalWork[] = [
     categories: ['live', 'ensembles'],
     formatLabel: 'Live Archive',
     summary:
-      'Early 11-track live set capturing the Trio’s raw energy and evolving original repertoire shortly after Westbrook’s move to Brooklyn.',
+      'Early 11-track live set capturing the Trio’s raw energy and evolving original repertoire shortly after Westbrook’s move to Brooklyn — playable directly track by track.',
     linerNotes:
-      'An archival 2007 live recording featuring early versions of Can We Go Back Where We Began? pieces alongside unreleased originals.',
-    artwork: {
-      src: 'https://kwjtrio.com/canwe_inside.jpg',
-      alt: 'Inside sleeve artwork from The Karl Walters Jr Trio',
-      tone: 'mono',
-    },
-    tracks: [
-      'Fluxura',
-      'Believe',
-      'Thoughts on the End of Winter',
-      'Man in the Raindrop',
-      'Precipice of a Moment',
-      'Forget About',
-      'Cait’s Park',
-      'Physical Science/Off Balance',
-      'In Search of Something New',
-      'Someday I’ll Travel',
-      'Late at Night I Lay Awake',
+      'An archival February 16, 2007 live recording featuring early versions of Can We Go Back Where We Began? pieces alongside unreleased originals, streamed directly from the kwjtrio.com archive.',
+    audioClips: [
+      {
+        id: 'shfl-01',
+        title: '01 · Fluxura',
+        ensemble: 'The Karl Walters Jr Trio',
+        date: 'Feb 16, 2007',
+        venue: 'Super Happy Fun Land',
+        src: `${SHFL_BASE}/01%20Fluxura.mp3`,
+      },
+      {
+        id: 'shfl-02',
+        title: '02 · Believe',
+        ensemble: 'The Karl Walters Jr Trio',
+        date: 'Feb 16, 2007',
+        venue: 'Super Happy Fun Land',
+        src: `${SHFL_BASE}/02%20Believe.mp3`,
+      },
+      {
+        id: 'shfl-03',
+        title: '03 · Thoughts on the End of Winter',
+        ensemble: 'The Karl Walters Jr Trio',
+        date: 'Feb 16, 2007',
+        venue: 'Super Happy Fun Land',
+        src: `${SHFL_BASE}/03%20Thoughts%20on%20the%20End%20of%20Winter.mp3`,
+      },
+      {
+        id: 'shfl-04',
+        title: '04 · Man in the Raindrop',
+        ensemble: 'The Karl Walters Jr Trio',
+        date: 'Feb 16, 2007',
+        venue: 'Super Happy Fun Land',
+        src: `${SHFL_BASE}/04%20Man%20in%20the%20Raindrop.mp3`,
+      },
+      {
+        id: 'shfl-05',
+        title: '05 · Precipice of a Moment',
+        ensemble: 'The Karl Walters Jr Trio',
+        date: 'Feb 16, 2007',
+        venue: 'Super Happy Fun Land',
+        src: `${SHFL_BASE}/05%20Precipice%20of%20a%20Moment.mp3`,
+      },
+      {
+        id: 'shfl-06',
+        title: '06 · Forget About',
+        ensemble: 'The Karl Walters Jr Trio',
+        date: 'Feb 16, 2007',
+        venue: 'Super Happy Fun Land',
+        src: `${SHFL_BASE}/06%20Forget%20About.mp3`,
+      },
+      {
+        id: 'shfl-07',
+        title: '07 · Cait’s Park',
+        ensemble: 'The Karl Walters Jr Trio',
+        date: 'Feb 16, 2007',
+        venue: 'Super Happy Fun Land',
+        src: `${SHFL_BASE}/07%20Cait's%20Park.mp3`,
+      },
+      {
+        id: 'shfl-08',
+        title: '08 · Physical Science / Off Balance',
+        ensemble: 'The Karl Walters Jr Trio',
+        date: 'Feb 16, 2007',
+        venue: 'Super Happy Fun Land',
+        src: `${SHFL_BASE}/08%20Physical%20Science_Off%20Balance.mp3`,
+      },
+      {
+        id: 'shfl-09',
+        title: '09 · In Search of Something New',
+        ensemble: 'The Karl Walters Jr Trio',
+        date: 'Feb 16, 2007',
+        venue: 'Super Happy Fun Land',
+        src: `${SHFL_BASE}/09%20In%20Search%20of%20Something%20New.mp3`,
+      },
+      {
+        id: 'shfl-10',
+        title: '10 · Someday I’ll Travel',
+        ensemble: 'The Karl Walters Jr Trio',
+        date: 'Feb 16, 2007',
+        venue: 'Super Happy Fun Land',
+        src: `${SHFL_BASE}/10%20Someday%20I'll%20Travel.mp3`,
+      },
+      {
+        id: 'shfl-11',
+        title: '11 · Late at Night I Lay Awake',
+        ensemble: 'The Karl Walters Jr Trio',
+        date: 'Feb 16, 2007',
+        venue: 'Super Happy Fun Land',
+        src: `${SHFL_BASE}/11%20Late%20at%20Night%20I%20Lay%20Awake.mp3`,
+      },
     ],
     links: [{ label: 'Live Archive (kwjtrio.com)', href: 'https://kwjtrio.com/' }],
   },
   {
-    id: 'dance-and-bennington',
+    id: 'kwj-live-freddys-backroom',
     catalogNo: '08',
+    title: 'Live at Freddy’s Backroom',
+    ensemble: 'The Karl Walters Jr Trio',
+    role: 'Leader · Composer · Trombone',
+    year: 'Live LP',
+    categories: ['live', 'ensembles'],
+    formatLabel: 'Bandcamp Live Release',
+    summary:
+      'Brooklyn club set captured live at Freddy’s Backroom, featured on music.kwjtrio.com — stretching the Trio’s compositions into freewheeling room interplay.',
+    linerNotes:
+      'Recorded live at Freddy’s Backroom in Brooklyn, NY and released via The Karl Walters Jr Trio’s Bandcamp catalog (music.kwjtrio.com).',
+    bandcamp: {
+      albumId: '1331161635',
+      title: 'Live at Freddy’s Backroom by The Karl Walters Jr Trio',
+      href: 'https://music.kwjtrio.com/album/live-at-freddys-backroom',
+    },
+    links: [
+      {
+        label: 'Stream on music.kwjtrio.com',
+        href: 'https://music.kwjtrio.com/album/live-at-freddys-backroom',
+      },
+    ],
+  },
+  {
+    id: 'kwj-live-parkside-lounge',
+    catalogNo: '09',
+    title: 'Live at the Parkside Lounge',
+    ensemble: 'The Karl Walters Jr Trio',
+    role: 'Leader · Composer · Trombone',
+    year: 'Live LP',
+    categories: ['live', 'ensembles'],
+    formatLabel: 'Bandcamp Live Release',
+    summary:
+      'Lower East Side live recording from the Parkside Lounge, featured on music.kwjtrio.com.',
+    linerNotes:
+      'Captured live at the Parkside Lounge in Manhattan, showcasing the Trio’s tight compositional twists and spontaneous ensemble detours.',
+    bandcamp: {
+      albumId: '804011742',
+      title: 'Live at the Parkside Lounge by The Karl Walters Jr Trio',
+      href: 'https://music.kwjtrio.com/album/live-at-the-parkside-lounge',
+    },
+    links: [
+      {
+        label: 'Stream on music.kwjtrio.com',
+        href: 'https://music.kwjtrio.com/album/live-at-the-parkside-lounge',
+      },
+    ],
+  },
+  {
+    id: 'kwj-live-trash-bar',
+    catalogNo: '10',
+    title: 'Live at the Trash Bar (7-11-08)',
+    ensemble: 'The Karl Walters Jr Trio',
+    role: 'Leader · Composer · Trombone',
+    year: '2008',
+    categories: ['live', 'ensembles'],
+    formatLabel: 'Bandcamp Live Release',
+    summary:
+      'High-energy Williamsburg live set from July 11, 2008 at the Trash Bar, featured on music.kwjtrio.com.',
+    linerNotes:
+      'Recorded live at the Trash Bar in Williamsburg, Brooklyn on July 11, 2008 — part of The Karl Walters Jr Trio’s Bandcamp live series.',
+    bandcamp: {
+      albumId: '1857676475',
+      title: 'Live at the Trash Bar (7-11-08) by The Karl Walters Jr Trio',
+      href: 'https://music.kwjtrio.com/album/live-at-the-trash-bar-7-11-08',
+    },
+    links: [
+      {
+        label: 'Stream on music.kwjtrio.com',
+        href: 'https://music.kwjtrio.com/album/live-at-the-trash-bar-7-11-08',
+      },
+    ],
+  },
+  {
+    id: 'dance-and-bennington',
+    catalogNo: '11',
     title: 'Dance Improvisation & Bennington Archives',
     ensemble: 'Ava Heller & Matthew Ferry · Bennington Ensembles',
     role: 'Trombone · Compositional Improvisation',

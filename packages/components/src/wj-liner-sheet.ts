@@ -7,6 +7,7 @@ export class WjLinerSheet extends LitElement {
     works: { attribute: false },
     selectedWork: { attribute: false },
     audioSnap: { attribute: false },
+    activeBandcampAlbumId: { type: String, state: true },
   };
 
   public works: readonly MusicalWork[] = [];
@@ -18,6 +19,8 @@ export class WjLinerSheet extends LitElement {
     duration: 0,
     error: '',
   };
+
+  private activeBandcampAlbumId = '';
 
   static styles = css`
     :host {
@@ -99,7 +102,7 @@ export class WjLinerSheet extends LitElement {
     .index-num {
       display: grid;
       place-items: center;
-      padding: 0.75rem 0.25rem;
+      padding: 0.65rem 0.25rem;
       border-inline-end: 1px solid var(--en-color-line);
       font-family: var(--en-font-heading-small-family);
       font-weight: 800;
@@ -115,7 +118,7 @@ export class WjLinerSheet extends LitElement {
     }
 
     .index-text {
-      padding: 0.75rem 0.875rem;
+      padding: 0.65rem 0.875rem;
       display: grid;
       gap: 0.15rem;
       min-width: 0;
@@ -208,7 +211,7 @@ export class WjLinerSheet extends LitElement {
       }
     }
 
-    /* Typographic fallback plate for entries without an origin photo */
+    /* Typographic catalog plate */
     .typo-plate {
       width: 100%;
       height: 100%;
@@ -284,7 +287,6 @@ export class WjLinerSheet extends LitElement {
       line-height: 1.35;
     }
 
-    /* Two-column newspaper-style LP back-cover liner notes */
     .liner-columns {
       columns: 2;
       column-gap: 1.75rem;
@@ -309,11 +311,21 @@ export class WjLinerSheet extends LitElement {
       margin-bottom: 0;
     }
 
-    .tracklist-block {
+    .tracklist-block,
+    .clips-block,
+    .bandcamp-block {
       border-top: 1px solid var(--en-color-line);
       padding-top: 1rem;
       display: grid;
-      gap: 0.625rem;
+      gap: 0.75rem;
+    }
+
+    .block-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
     }
 
     .sub-heading {
@@ -351,11 +363,16 @@ export class WjLinerSheet extends LitElement {
       min-width: 1.35rem;
     }
 
-    .clips-block {
-      border-top: 1px solid var(--en-color-line);
-      padding-top: 1rem;
+    .bandcamp-frame {
+      border: 1px solid var(--en-color-line);
+      width: 100%;
+      height: 120px;
+      background: var(--en-color-surface-subtle);
+    }
+
+    .clips-list {
       display: grid;
-      gap: 0.625rem;
+      gap: 0.5rem;
     }
 
     .links-bar {
@@ -378,8 +395,26 @@ export class WjLinerSheet extends LitElement {
     );
   }
 
+  private handleActivateBandcamp(albumId: string): void {
+    const next = this.activeBandcampAlbumId === albumId ? '' : albumId;
+    this.activeBandcampAlbumId = next;
+    if (next) {
+      // Stop any playing MP3 or Web Audio synth in the central manager so audio never overlaps.
+      this.dispatchEvent(
+        new CustomEvent('wj-bandcamp-activate', {
+          detail: { albumId: next },
+          bubbles: true,
+          composed: true,
+        }),
+      );
+    }
+  }
+
   override render() {
     const work = this.selectedWork ?? this.works[0] ?? null;
+    const bandcampOpen = Boolean(
+      work?.bandcamp && this.activeBandcampAlbumId === work.bandcamp.albumId,
+    );
 
     return html`
       <div class="sheet">
@@ -449,6 +484,54 @@ export class WjLinerSheet extends LitElement {
                   <p>${work.linerNotes}</p>
                 </div>
 
+                ${work.bandcamp
+                  ? html`
+                      <div class="bandcamp-block">
+                        <div class="block-head">
+                          <h4 class="sub-heading">Bandcamp Player</h4>
+                          <en-button
+                            size="small"
+                            variant=${bandcampOpen ? 'secondary' : 'primary'}
+                            @click=${() => this.handleActivateBandcamp(work.bandcamp!.albumId)}
+                          >
+                            ${bandcampOpen ? 'Hide Player' : 'Load Bandcamp Player'}
+                          </en-button>
+                        </div>
+                        ${bandcampOpen
+                          ? html`
+                              <iframe
+                                class="bandcamp-frame"
+                                title=${work.bandcamp.title}
+                                src="https://bandcamp.com/EmbeddedPlayer/album=${work.bandcamp.albumId}/size=large/bgcol=f7f3ea/linkcol=bc2209/tracklist=false/artwork=small/transparent=true/"
+                                seamless
+                                loading="lazy"
+                              >
+                                <a href=${work.bandcamp.href}>${work.bandcamp.title}</a>
+                              </iframe>
+                            `
+                          : ''}
+                      </div>
+                    `
+                  : ''}
+                ${work.audioClips?.length
+                  ? html`
+                      <div class="clips-block">
+                        <h4 class="sub-heading">Playable Tracks (${work.audioClips.length})</h4>
+                        <div class="clips-list">
+                          ${work.audioClips.map(
+                            (clip) => html`
+                              <wj-audio-clip
+                                .clip=${clip}
+                                ?active=${this.audioSnap.activeTrack?.id === clip.id}
+                                ?playing=${this.audioSnap.activeTrack?.id === clip.id &&
+                                this.audioSnap.isPlaying}
+                              ></wj-audio-clip>
+                            `,
+                          )}
+                        </div>
+                      </div>
+                    `
+                  : ''}
                 ${work.tracks?.length
                   ? html`
                       <div class="tracklist-block">
@@ -463,23 +546,6 @@ export class WjLinerSheet extends LitElement {
                             `,
                           )}
                         </ol>
-                      </div>
-                    `
-                  : ''}
-                ${work.audioClips?.length
-                  ? html`
-                      <div class="clips-block">
-                        <h4 class="sub-heading">Live Audio Excerpts</h4>
-                        ${work.audioClips.map(
-                          (clip) => html`
-                            <wj-audio-clip
-                              .clip=${clip}
-                              ?active=${this.audioSnap.activeTrack?.id === clip.id}
-                              ?playing=${this.audioSnap.activeTrack?.id === clip.id &&
-                              this.audioSnap.isPlaying}
-                            ></wj-audio-clip>
-                          `,
-                        )}
                       </div>
                     `
                   : ''}
