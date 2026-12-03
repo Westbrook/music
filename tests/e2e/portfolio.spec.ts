@@ -28,6 +28,15 @@ test.describe('Westbrook Johnson Blue Note artist portfolio', () => {
     const bench = page.locator('wj-signal-chain section.chassis');
     await expect(bench).toHaveAttribute('data-en-theme', 'blue-note-cyan');
     await expect(bench.getByText('GRANULAR DELAY')).toBeVisible();
+    await expect(bench.locator('.tb-bell-mute')).toHaveAttribute('data-mute', 'cd-r');
+
+    // Extend the trombone slide to 3rd position via keyboard and verify outer slide telescopes
+    const slideInput = bench.getByRole('slider', { name: 'Slide Position' });
+    await slideInput.focus();
+    await page.keyboard.press('ArrowRight');
+    await page.keyboard.press('ArrowRight');
+    await expect(bench.locator('.trombone-stage')).toHaveAttribute('data-position', '3');
+    await expect(bench.locator('.tb-outer-slide')).toHaveAttribute('data-offset', '90');
 
     // Play Test Tone updates the persistent Now Playing turntable bar
     await page.getByRole('button', { name: /Play Test Tone/i }).click();
