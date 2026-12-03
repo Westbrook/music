@@ -1,0 +1,37 @@
+@import '@en-reve/tokens/default.css';
+@import './generated/brass-stompbox.css';
+
+:root {
+  color-scheme: light dark;
+
+  &:has(> head > meta[name='color-scheme'][content='dark']) {
+    color-scheme: dark;
+  }
+
+  &:has(> head > meta[name='color-scheme'][content='light']) {
+    color-scheme: light;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  margin: 0;
+  padding: 0;
+  background: var(--en-color-canvas);
+  color: var(--en-color-text);
+  font-family: var(--en-font-body-family, system-ui, sans-serif);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  min-height: 100dvh;
+  background: var(--en-color-canvas);
+  color: var(--en-color-text);
+}
