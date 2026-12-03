@@ -137,11 +137,25 @@ export class WjNowPlaying extends LitElement {
       flex: none;
     }
 
+    .primary-play-btn {
+      min-inline-size: 4.75rem;
+    }
+
+    .primary-play-btn::part(control) {
+      width: 100%;
+      justify-content: center;
+    }
+
     .secondary-controls {
       display: flex;
       align-items: center;
       gap: 0.625rem;
-      flex-wrap: wrap;
+      flex-wrap: nowrap;
+    }
+
+    .stop-btn[data-hidden='true'] {
+      visibility: hidden;
+      pointer-events: none;
     }
 
     .expand-toggle {
@@ -261,6 +275,8 @@ export class WjNowPlaying extends LitElement {
       `;
     }
 
+    const canStop = isPlaying || currentTime > 0;
+
     return html`
       <aside class="bar" data-expanded=${this.expanded ? 'true' : 'false'} aria-label="Now playing audio deck">
         <div class="inner">
@@ -278,6 +294,7 @@ export class WjNowPlaying extends LitElement {
 
           <div class="primary-actions">
             <en-button
+              class="primary-play-btn"
               size="small"
               variant="primary"
               @click=${() => this.emit('wj-audio-toggle')}
@@ -316,14 +333,6 @@ export class WjNowPlaying extends LitElement {
                 `
               : ''}
 
-            <en-button
-              size="small"
-              variant="secondary"
-              @click=${() => this.emit('wj-audio-stop')}
-            >
-              Stop
-            </en-button>
-
             ${activeTrack.src
               ? html`
                   <en-link
@@ -336,6 +345,17 @@ export class WjNowPlaying extends LitElement {
                   </en-link>
                 `
               : ''}
+
+            <en-button
+              class="stop-btn"
+              size="small"
+              variant="secondary"
+              data-hidden=${canStop ? 'false' : 'true'}
+              ?disabled=${!canStop}
+              @click=${() => this.emit('wj-audio-stop')}
+            >
+              Stop
+            </en-button>
           </div>
         </div>
       </aside>

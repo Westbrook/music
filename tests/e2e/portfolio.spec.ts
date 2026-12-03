@@ -64,15 +64,23 @@ test.describe('Westbrook Johnson Blue Note artist portfolio', () => {
     await expect(holdToneBtn).toHaveAttribute('aria-pressed', 'false');
     await nowPlaying.getByRole('button', { name: 'Play' }).click();
     await expect(nowPlaying.getByRole('button', { name: 'Pause' })).toBeVisible();
+    const playXWhilePlaying =
+      (await nowPlaying.getByRole('button', { name: 'Pause' }).boundingBox())?.x ?? 0;
     await nowPlaying.getByRole('button', { name: 'Stop' }).click();
+    await expect(nowPlaying.locator('.stop-btn')).toHaveAttribute('data-hidden', 'true');
+    const playXAfterStop =
+      (await nowPlaying.getByRole('button', { name: 'Play' }).boundingBox())?.x ?? 0;
+    expect(Math.abs(playXAfterStop - playXWhilePlaying)).toBeLessThanOrEqual(1);
 
-    // Chronological LP Back-Cover Split Sheet: starts on 01 SOUNDWRDS (2026)
+    // Chronological LP Back-Cover Split Sheet: starts on 12 SOUNDWRDS (2026) and counts down to 01 oldest
     const linerSheet = page.locator('wj-liner-sheet');
     await expect(
       linerSheet.getByRole('heading', { level: 3, name: 'SOUNDWRDS' }),
     ).toBeVisible();
+    await expect(linerSheet.locator('.index-num').first()).toHaveText('12');
+    await expect(linerSheet.locator('.index-num').last()).toHaveText('01');
 
-    // 04 NYSWU Ibeam Trombone Festival 2010 — The Three Roads Band with full personnel
+    // 09 NYSWU Ibeam Trombone Festival 2010 — The Three Roads Band with full personnel
     await linerSheet.getByRole('button', { name: /NYSWU Ibeam Trombone Festival 2010/i }).click();
     await expect(linerSheet.getByText('The Three Roads Band').first()).toBeVisible();
     const personnel = linerSheet.locator('.personnel-bar');
@@ -80,7 +88,7 @@ test.describe('Westbrook Johnson Blue Note artist portfolio', () => {
     await expect(personnel).toContainText('Jesse Bartlett-Webber');
     await expect(personnel).toContainText('John Welsh');
 
-    // 05 Can We Go Back Where We Began? -> origin album art & Bandcamp embed trigger
+    // 08 Can We Go Back Where We Began? -> origin album art & Bandcamp embed trigger
     await linerSheet.getByRole('button', { name: /Can We Go Back Where We Began/i }).click();
     await expect(linerSheet.locator('img').first()).toHaveAttribute(
       'src',
@@ -89,41 +97,44 @@ test.describe('Westbrook Johnson Blue Note artist portfolio', () => {
     await linerSheet.getByRole('button', { name: /Load Bandcamp Player/i }).click();
     await expect(linerSheet.locator('iframe.bandcamp-frame')).toBeVisible();
 
-    // 11 Super Happy Fun Land -> typographic plate + 11 direct playable kwjtrio.com MP3s
+    // 02 Super Happy Fun Land -> typographic plate + 11 direct playable kwjtrio.com MP3s
     await linerSheet.getByRole('button', { name: /Live at Super Happy Fun Land/i }).click();
     await expect(linerSheet.locator('.typo-plate')).toBeVisible();
     await expect(linerSheet.locator('wj-audio-clip')).toHaveCount(11);
   });
 
-  test('toggles appearance & mood picker behind header button, full-width mobile nav-links, 70px mobile player, and passes axe audit', async ({
+  test('toggles appearance & mood picker behind native popover with light-dismiss, full-width mobile nav-links, 70px mobile player, and passes axe audit', async ({
     page,
   }) => {
     await page.goto('/');
 
-    // Appearance controls are hidden behind the Appearance toggle button by default
-    await expect(page.locator('#appearance-panel')).toHaveCount(0);
+    // Native [popover="auto"] is closed by default
+    const panel = page.locator('#appearance-panel');
+    await expect(panel).toBeHidden();
     await page.getByRole('button', { name: 'Appearance' }).click();
-    await page.locator('#appearance-panel en-segmented-item', { hasText: 'Daylight' }).click();
+    await expect(panel).toBeVisible();
+
+    await panel.locator('en-segmented-item', { hasText: 'Daylight' }).click();
     await expect(page.locator('html')).toHaveAttribute('data-en-appearance', 'light');
     await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute('content', 'light');
 
-    // Pick Emerald mood and verify theme updates
-    await page.locator('#appearance-panel').getByRole('button', { name: 'Emerald' }).click();
+    // Pick Emerald mood (color-only swatch with accessible label) and verify theme updates
+    await panel.getByRole('button', { name: 'Emerald' }).click();
     await expect(page.locator('html')).toHaveAttribute('data-en-theme', 'blue-note-emerald');
 
     const lightResults = await new AxeBuilder({ page }).analyze();
     expect(lightResults.violations).toEqual([]);
 
-    // Switch to Midnight (dark) + Plum mood while panel is open
-    await page.locator('#appearance-panel en-segmented-item', { hasText: 'Midnight' }).click();
+    // Switch to Midnight (dark) + Plum mood while popover is open
+    await panel.locator('en-segmented-item', { hasText: 'Midnight' }).click();
     await expect(page.locator('html')).toHaveAttribute('data-en-appearance', 'dark');
     await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute('content', 'dark');
-    await page.locator('#appearance-panel').getByRole('button', { name: 'Plum' }).click();
+    await panel.getByRole('button', { name: 'Plum' }).click();
     await expect(page.locator('html')).toHaveAttribute('data-en-theme', 'blue-note-plum');
 
-    // Close appearance menu before audit & mobile check
-    await page.getByRole('button', { name: 'Appearance' }).click();
-    await expect(page.locator('#appearance-panel')).toHaveCount(0);
+    // Verify native light-dismiss closes #appearance-panel when clicking outside
+    await page.getByRole('heading', { level: 1 }).click();
+    await expect(panel).toBeHidden();
 
     const darkResults = await new AxeBuilder({ page }).analyze();
     expect(darkResults.violations).toEqual([]);

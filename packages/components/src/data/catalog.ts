@@ -223,7 +223,7 @@ const SHFL_BASE = 'https://kwjtrio.com/music/Live%20at%20Super%20Happy%20Fun%20L
 export const MUSICAL_WORKS: readonly MusicalWork[] = [
   {
     id: 'soundwrds-2026',
-    catalogNo: '01',
+    catalogNo: '12',
     title: 'SOUNDWRDS',
     ensemble: 'Patrick Brennan & Arteidolia Press',
     role: 'Trombone',
@@ -240,7 +240,7 @@ export const MUSICAL_WORKS: readonly MusicalWork[] = [
   },
   {
     id: 'transparency-kestra',
-    catalogNo: '02',
+    catalogNo: '11',
     title: 'transparency kestra',
     ensemble: 'Patrick Brennan’s transparency kestra',
     role: 'Trombone',
@@ -297,7 +297,7 @@ export const MUSICAL_WORKS: readonly MusicalWork[] = [
   },
   {
     id: 'cms-improvisers-orchestra',
-    catalogNo: '03',
+    catalogNo: '10',
     title: 'Improvisers Orchestra',
     ensemble: 'Karl Berger’s Creative Music Studio',
     role: 'Trombone',
@@ -322,7 +322,7 @@ export const MUSICAL_WORKS: readonly MusicalWork[] = [
   },
   {
     id: 'three-roads-nyswu-ibeam-2010',
-    catalogNo: '04',
+    catalogNo: '09',
     title: 'NYSWU Ibeam Trombone Festival 2010',
     ensemble: 'The Three Roads Band',
     role: 'Trombone · Composition',
@@ -344,7 +344,7 @@ export const MUSICAL_WORKS: readonly MusicalWork[] = [
   },
   {
     id: 'kwj-can-we-go-back',
-    catalogNo: '05',
+    catalogNo: '08',
     title: 'Can We Go Back Where We Began?',
     ensemble: 'The Karl Walters Jr Trio',
     role: 'Leader · Composer · Trombone, Melodica, Electronics',
@@ -385,7 +385,7 @@ export const MUSICAL_WORKS: readonly MusicalWork[] = [
   },
   {
     id: 'big-fatt-belly-full-of-brains',
-    catalogNo: '06',
+    catalogNo: '07',
     title: 'Belly Full of Brains',
     ensemble: 'The Big Fatt',
     role: 'Trombone',
@@ -429,7 +429,7 @@ export const MUSICAL_WORKS: readonly MusicalWork[] = [
   },
   {
     id: 'solo-trombone-2009',
-    catalogNo: '07',
+    catalogNo: '06',
     title: 'Solo Trombone — July 21, 2009',
     ensemble: 'Westbrook Johnson (Solo)',
     role: 'Solo Trombone · Melodica · Composer',
@@ -462,7 +462,7 @@ export const MUSICAL_WORKS: readonly MusicalWork[] = [
   },
   {
     id: 'kwj-live-freddys-backroom',
-    catalogNo: '08',
+    catalogNo: '05',
     title: 'Live at Freddy’s Backroom',
     ensemble: 'The Karl Walters Jr Trio',
     role: 'Leader · Composer · Trombone',
@@ -487,7 +487,7 @@ export const MUSICAL_WORKS: readonly MusicalWork[] = [
   },
   {
     id: 'kwj-live-trash-bar',
-    catalogNo: '09',
+    catalogNo: '04',
     title: 'Live at the Trash Bar (7-11-08)',
     ensemble: 'The Karl Walters Jr Trio',
     role: 'Leader · Composer · Trombone',
@@ -512,7 +512,7 @@ export const MUSICAL_WORKS: readonly MusicalWork[] = [
   },
   {
     id: 'kwj-live-parkside-lounge',
-    catalogNo: '10',
+    catalogNo: '03',
     title: 'Live at the Parkside Lounge',
     ensemble: 'The Karl Walters Jr Trio',
     role: 'Leader · Composer · Trombone',
@@ -537,7 +537,7 @@ export const MUSICAL_WORKS: readonly MusicalWork[] = [
   },
   {
     id: 'kwj-super-happy-fun-land',
-    catalogNo: '11',
+    catalogNo: '02',
     title: 'Live at Super Happy Fun Land (2-16-07)',
     ensemble: 'The Karl Walters Jr Trio',
     role: 'Leader · Composer · Trombone',
@@ -642,7 +642,7 @@ export const MUSICAL_WORKS: readonly MusicalWork[] = [
   },
   {
     id: 'dance-and-bennington',
-    catalogNo: '12',
+    catalogNo: '01',
     title: 'Dance Improvisation & Bennington Archives',
     ensemble: 'Ava Heller & Matthew Ferry · Bennington Ensembles',
     role: 'Trombone · Compositional Improvisation',

@@ -143,23 +143,38 @@ export class WjPortfolioApp extends LitElement {
       position: relative;
     }
 
+    .appearance-trigger {
+      anchor-name: --appearance-trigger;
+    }
+
     .appearance-popover {
-      position: absolute;
-      inset-inline-end: 0;
-      inset-block-start: calc(100% + 0.5rem);
-      z-index: 40;
+      position-anchor: --appearance-trigger;
       background: var(--en-color-surface);
       border: 1px solid var(--en-color-line);
+      color: var(--en-color-text);
       padding: 0.85rem;
+      max-width: calc(100vw - 1.5rem);
+      box-sizing: border-box;
+      box-shadow: 0 12px 28px color-mix(in srgb, #000000 18%, transparent);
+    }
+
+    .appearance-popover:popover-open {
       display: grid;
       gap: 0.85rem;
-      min-width: 15.5rem;
-      box-shadow: 0 12px 28px color-mix(in srgb, #000000 18%, transparent);
+    }
+
+    @supports (position-area: block-end) {
+      .appearance-popover {
+        inset: auto;
+        margin: 0.5rem 0 0 0;
+        position-area: block-end span-inline-start;
+        position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+      }
     }
 
     .mood-picker {
       display: grid;
-      gap: 0.5rem;
+      gap: 0.55rem;
       padding-top: 0.75rem;
       border-top: 1px solid var(--en-color-line);
     }
@@ -182,35 +197,29 @@ export class WjPortfolioApp extends LitElement {
 
     .mood-swatches {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(6, 2rem);
+      justify-content: space-between;
       gap: 0.45rem;
     }
 
     .mood-swatch {
       appearance: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      padding: 0.35rem 0.45rem;
-      background: transparent;
-      border: 1px solid var(--en-color-line);
-      color: var(--en-color-text);
-      font-family: var(--en-font-code-family, ui-monospace, monospace);
-      font-size: 0.7rem;
-      font-weight: 600;
+      width: 2rem;
+      height: 2rem;
+      padding: 0;
+      border: 2px solid var(--en-color-line);
       cursor: pointer;
+      position: relative;
       transition:
-        background-color 140ms ease,
-        color 140ms ease,
-        border-color 140ms ease;
+        border-color 140ms ease,
+        box-shadow 140ms ease;
     }
 
     @media (prefers-reduced-motion: no-preference) {
       .mood-swatch {
         transition:
-          background-color 140ms ease,
-          color 140ms ease,
           border-color 140ms ease,
+          box-shadow 140ms ease,
           rotate 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
           scale 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
       }
@@ -222,23 +231,18 @@ export class WjPortfolioApp extends LitElement {
     }
 
     .mood-swatch[aria-pressed='true'] {
-      background: var(--en-color-action);
-      color: var(--en-color-on-action);
-      border-color: var(--en-color-action);
-      rotate: -3deg;
-      scale: 1.05;
+      border-color: var(--en-color-text);
+      rotate: -5deg;
+      scale: 1.12;
+      z-index: 1;
       box-shadow: 2px 2px 0 var(--en-color-text);
     }
 
-    .mood-chip {
-      width: 0.7rem;
-      height: 0.7rem;
-      flex: none;
-      border: 1px solid color-mix(in srgb, var(--en-color-text) 45%, transparent);
-    }
-
-    .mood-swatch[aria-pressed='true'] .mood-chip {
-      border-color: var(--en-color-on-action);
+    .mood-swatch[aria-pressed='true']::after {
+      content: '';
+      position: absolute;
+      inset: 5px;
+      border: 2px solid #ffffff;
     }
 
     #about en-segmented-control::part(options) {
@@ -1045,13 +1049,17 @@ export class WjPortfolioApp extends LitElement {
   }
 
   private toggleAppearanceMenu(): void {
-    this.appearanceMenuOpen = !this.appearanceMenuOpen;
+    const panel = this.renderRoot.querySelector<HTMLElement>('#appearance-panel');
+    if (panel && typeof panel.togglePopover === 'function') {
+      panel.togglePopover();
+    } else {
+      this.appearanceMenuOpen = !this.appearanceMenuOpen;
+    }
   }
 
-  private handleAppearanceKeydown(event: KeyboardEvent): void {
-    if (event.key === 'Escape' && this.appearanceMenuOpen) {
-      this.appearanceMenuOpen = false;
-    }
+  private handleAppearanceToggle(event: Event): void {
+    const toggle = event as ToggleEvent;
+    this.appearanceMenuOpen = toggle.newState === 'open';
   }
 
   override render() {
@@ -1121,8 +1129,9 @@ export class WjPortfolioApp extends LitElement {
             </en-link>
           </nav>
 
-          <div class="appearance-control" @keydown=${this.handleAppearanceKeydown}>
+          <div class="appearance-control">
             <en-button
+              class="appearance-trigger"
               size="small"
               variant="secondary"
               aria-expanded=${this.appearanceMenuOpen ? 'true' : 'false'}
@@ -1132,56 +1141,53 @@ export class WjPortfolioApp extends LitElement {
               Appearance
             </en-button>
 
-            ${this.appearanceMenuOpen
-              ? html`
-                  <div id="appearance-panel" class="appearance-popover">
-                    <en-segmented-control
-                      size="small"
-                      label="Color appearance"
-                      .value=${appearance}
-                      @en-change=${(e: Event) => {
-                        this.handleAppearanceChange(e);
-                      }}
-                    >
-                      <en-segmented-item value="auto" label="Auto">Auto</en-segmented-item>
-                      <en-segmented-item value="light" label="Daylight">Daylight</en-segmented-item>
-                      <en-segmented-item value="dark" label="Midnight">Midnight</en-segmented-item>
-                    </en-segmented-control>
+            <div
+              id="appearance-panel"
+              popover="auto"
+              class="appearance-popover"
+              @toggle=${this.handleAppearanceToggle}
+            >
+              <en-segmented-control
+                size="small"
+                label="Color appearance"
+                .value=${appearance}
+                @en-change=${(e: Event) => {
+                  this.handleAppearanceChange(e);
+                }}
+              >
+                <en-segmented-item value="auto" label="Auto">Auto</en-segmented-item>
+                <en-segmented-item value="light" label="Daylight">Daylight</en-segmented-item>
+                <en-segmented-item value="dark" label="Midnight">Midnight</en-segmented-item>
+              </en-segmented-control>
 
-                    <div class="mood-picker" role="group" aria-label="Mood picker">
-                      <div class="mood-header">
-                        <span class="mood-label">Mood</span>
-                        <en-button
-                          size="small"
-                          variant="secondary"
-                          @click=${this.handleRandomMood}
-                        >
-                          Random
-                        </en-button>
-                      </div>
-                      <div class="mood-swatches">
-                        ${MOOD_OPTIONS.map(
-                          (option) => html`
-                            <button
-                              type="button"
-                              class="mood-swatch"
-                              aria-pressed=${mood === option.id ? 'true' : 'false'}
-                              @click=${() => this.handleSelectMood(option.id)}
-                            >
-                              <span
-                                class="mood-chip"
-                                style=${`background: ${option.swatchHex};`}
-                                aria-hidden="true"
-                              ></span>
-                              <span>${option.label}</span>
-                            </button>
-                          `,
-                        )}
-                      </div>
-                    </div>
-                  </div>
-                `
-              : ''}
+              <div class="mood-picker" role="group" aria-label="Mood picker">
+                <div class="mood-header">
+                  <span class="mood-label">Mood</span>
+                  <en-button
+                    size="small"
+                    variant="secondary"
+                    @click=${this.handleRandomMood}
+                  >
+                    Random
+                  </en-button>
+                </div>
+                <div class="mood-swatches">
+                  ${MOOD_OPTIONS.map(
+                    (option) => html`
+                      <button
+                        type="button"
+                        class="mood-swatch"
+                        style=${`background: ${option.swatchHex};`}
+                        aria-label=${option.label}
+                        title=${option.label}
+                        aria-pressed=${mood === option.id ? 'true' : 'false'}
+                        @click=${() => this.handleSelectMood(option.id)}
+                      ></button>
+                    `,
+                  )}
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </header>
