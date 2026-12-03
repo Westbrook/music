@@ -153,11 +153,6 @@ export class WjNowPlaying extends LitElement {
       flex-wrap: nowrap;
     }
 
-    .stop-btn[data-hidden='true'] {
-      visibility: hidden;
-      pointer-events: none;
-    }
-
     .expand-toggle {
       display: none;
     }
@@ -219,6 +214,7 @@ export class WjNowPlaying extends LitElement {
       }
 
       .bar[data-expanded='true'] .secondary-controls {
+        order: 4;
         grid-column: 1 / -1;
         padding-top: 0.5rem;
         border-top: 1px solid var(--en-color-line);
@@ -292,26 +288,6 @@ export class WjNowPlaying extends LitElement {
             ${error ? html`<p class="error">${error}</p>` : ''}
           </div>
 
-          <div class="primary-actions">
-            <en-button
-              class="primary-play-btn"
-              size="small"
-              variant="primary"
-              @click=${() => this.emit('wj-audio-toggle')}
-            >
-              ${isPlaying ? 'Pause' : 'Play'}
-            </en-button>
-            <en-button
-              class="expand-toggle"
-              size="small"
-              variant="secondary"
-              aria-expanded=${this.expanded ? 'true' : 'false'}
-              @click=${this.toggleExpanded}
-            >
-              ${this.expanded ? 'Less' : 'More'}
-            </en-button>
-          </div>
-
           <div class="secondary-controls">
             ${activeTrack.kind === 'clip' && duration > 0
               ? html`
@@ -346,15 +322,36 @@ export class WjNowPlaying extends LitElement {
                 `
               : ''}
 
+            ${canStop
+              ? html`
+                  <en-button
+                    size="small"
+                    variant="secondary"
+                    @click=${() => this.emit('wj-audio-stop')}
+                  >
+                    Stop
+                  </en-button>
+                `
+              : ''}
+          </div>
+
+          <div class="primary-actions">
             <en-button
-              class="stop-btn"
+              class="primary-play-btn"
+              size="small"
+              variant="primary"
+              @click=${() => this.emit('wj-audio-toggle')}
+            >
+              ${isPlaying ? 'Pause' : 'Play'}
+            </en-button>
+            <en-button
+              class="expand-toggle"
               size="small"
               variant="secondary"
-              data-hidden=${canStop ? 'false' : 'true'}
-              ?disabled=${!canStop}
-              @click=${() => this.emit('wj-audio-stop')}
+              aria-expanded=${this.expanded ? 'true' : 'false'}
+              @click=${this.toggleExpanded}
             >
-              Stop
+              ${this.expanded ? 'Less' : 'More'}
             </en-button>
           </div>
         </div>

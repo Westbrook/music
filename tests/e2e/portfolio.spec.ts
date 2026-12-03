@@ -40,10 +40,11 @@ test.describe('Westbrook Johnson Blue Note artist portfolio', () => {
     const nowPlaying = page.locator('wj-now-playing');
     await expect(nowPlaying.getByText('King 2B Test Tone')).toBeVisible();
 
-    // Verify Play and Stop stay on the same single row on desktop (no orphaned Stop on row 2)
+    // Verify Stop sits to the left of Play on the same single row on desktop
     const npPlayBox = await nowPlaying.getByRole('button', { name: /Play|Pause/i }).boundingBox();
     const npStopBox = await nowPlaying.getByRole('button', { name: 'Stop' }).boundingBox();
     expect(Math.abs((npPlayBox?.y ?? 0) - (npStopBox?.y ?? 0))).toBeLessThanOrEqual(4);
+    expect(npStopBox?.x ?? 0).toBeLessThan(npPlayBox?.x ?? 0);
 
     // Hold Tone plays until toggled off and updates pitch in realtime via the trombone slide
     const holdToneBtn = page.getByRole('button', { name: /Hold Tone|Release Tone/i });
@@ -67,7 +68,7 @@ test.describe('Westbrook Johnson Blue Note artist portfolio', () => {
     const playXWhilePlaying =
       (await nowPlaying.getByRole('button', { name: 'Pause' }).boundingBox())?.x ?? 0;
     await nowPlaying.getByRole('button', { name: 'Stop' }).click();
-    await expect(nowPlaying.locator('.stop-btn')).toHaveAttribute('data-hidden', 'true');
+    await expect(nowPlaying.getByRole('button', { name: 'Stop' })).toHaveCount(0);
     const playXAfterStop =
       (await nowPlaying.getByRole('button', { name: 'Play' }).boundingBox())?.x ?? 0;
     expect(Math.abs(playXAfterStop - playXWhilePlaying)).toBeLessThanOrEqual(1);
