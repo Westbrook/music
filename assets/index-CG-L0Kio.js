@@ -2374,7 +2374,7 @@
             </div>
           </div>
         </aside>
-      `}};customElements.get(`wj-now-playing`)||customElements.define(`wj-now-playing`,Pa);var Fa=`Westbrook Johnson deconstructs the sound of the trombone using an array of traditional and improvised mutes or guitar effects pedals. He takes the sound apart, tone by tone, revealing its rawest elements before piecing it back together, whether through his own compositions, which sit at the intersection of written and improvised music, or as a member of improvising ensembles led by artists such as Patrick Brennan and the late Karl Berger. Originally from Texas, Westbrook made his way to Brooklyn in 2006, by way of Vermont and Bennington College. Since then, he has continued to explore the boundaries of sonic creation through the trombone and the role of technology in shaping unique, unrepeatable musical experiences.`,Ia=[{label:`Route`,value:`San Antonio, TX → Bennington College, VT (’06) → Brooklyn, NY (2006–present)`},{label:`Horn & Mouthpiece`,value:`King 2B Trombone · Giddings Chubasco Small Bore with Dragon’s Breath`},{label:`Lineage & Studies`,value:`Trombone with Brian Drye & Josh Roseman · Composition with Kitty Brazelton & Allen Shawn · Performance theory with Milford Graves & Bruce Williamson`},{label:`Ensembles`,value:`The Karl Walters Jr Trio · The Three Roads Band · Patrick Brennan’s transparency kestra & SOUNDWRDS · Karl Berger’s CMS Improvisers Orchestra · The Big Fatt`}],La=[{id:`horn-mouthpiece`,category:`Horn & Mouthpiece`,code:`IN · 01`,items:[{name:`King 2B`,note:`Classic small-bore jazz tenor — agile, quick-speaking, built to slice or whisper.`},{name:`Giddings Chubasco Small Bore with Dragon’s Breath`,note:`Stainless steel precision with extra bite and crisp articulation at the rim.`}]},{id:`mutes`,category:`Traditional & Improvised Mutes`,code:`BELL · 02`,items:[{name:`Harmon`,note:`Metallic, close-mic’d buzz that exposes every upper partial.`},{name:`Plunger`,note:`Vocal wah inflection and “firmament separation.”`},{name:`CD-R`,note:`Improvised optical disc mute — glassy, fluttering reflections off the bell.`},{name:`Chicago Stinger`,note:`Tight, punchy focus with a sharp, cutting edge.`}]},{id:`pedals`,category:`Guitar Effects Pedals`,code:`FX · 03`,items:[{name:`Boss ME-50`,note:`Multi-effects workhorse for overdrive, modulation, and tactile on-the-fly shaping.`},{name:`Red Panda Particle 1`,note:`Granular delay & pitch-shifting micro-chopper for unrepeatable sonic fractures.`}]}],Ra=[{id:`open-bell`,label:`Open Bell`,shortLabel:`Open Bell`,badge:`KING 2B · RAW`,tagline:`Unfiltered King 2B brass — warm, direct, straight off the slide.`,eqHint:`Full harmonic spectrum · 82 Hz – 6 kHz`},{id:`harmon`,label:`Harmon`,shortLabel:`Harmon`,badge:`HARMON MUTE`,tagline:`Metallic, intimate whisper — every breath and overtone laid bare.`,eqHint:`Nasal bandpass · 1.45 kHz + 2.8 kHz shimmer`},{id:`plunger`,label:`Plunger`,shortLabel:`Plunger`,badge:`PLUNGER WAH`,tagline:`Talking brass & firmament separation — speech-like sweep in motion.`,eqHint:`Vocal formant sweep · 380 Hz ↔ 1.6 kHz`},{id:`cd-r`,label:`CD-R`,shortLabel:`CD-R`,badge:`IMPROVISED DISC`,tagline:`Optical disc at the bell — glassy comb-filter flutter and metallic halo.`,eqHint:`Short reflection comb · 2.2 kHz – 4.4 kHz`},{id:`chicago-stinger`,label:`Chicago Stinger`,shortLabel:`Chicago Stinger`,badge:`STINGER`,tagline:`Focused, biting brass core — tight projection with crisp snap.`,eqHint:`Punchy presence peak · 1.95 kHz`}],za=[{id:`bypass`,label:`Dry (No Pedal)`,shortLabel:`Dry`,badge:`ACOUSTIC`,tagline:`Pure acoustic horn and mute — straight to the room.`,overdrive:!1},{id:`boss-me-50`,label:`Boss ME-50`,shortLabel:`Boss ME-50`,badge:`ME-50 OVERDRIVE`,tagline:`Saturated brass grit folded into warm slapback echo.`,overdrive:!0},{id:`particle-1`,label:`Red Panda Particle 1`,shortLabel:`Particle 1`,badge:`GRANULAR DELAY`,tagline:`Sliced into micro-grains, pitch-nudged, and scattered back in time.`,overdrive:!0}],$=`https://kwjtrio.com/music/Live%20at%20Super%20Happy%20Fun%20Land`,Ba=[{id:`soundwrds-2026`,catalogNo:`01`,title:`SOUNDWRDS`,ensemble:`Patrick Brennan & Arteidolia Press`,role:`Trombone`,year:`2026`,categories:[`ensembles`,`live`],formatLabel:`Ensemble Performance`,summary:`Ensemble interfacing voice, musical sound, political essay, and poetry — performing “The Thing They Cannot Imagine is Us” and Randee Silv’s wordslab “Disarray.”`,linerNotes:`Presented by Arteidolia Press at DADA in Ridgewood, Queens (June 2 & November 10, 2026), weaving trombone with voice, electronics, bassoon, guitar, and percussion.`,personnel:`Westbrook Johnson (trombone) · Patrick Brennan (composition, conducting, sax, voice) · On Ka’a Davis (guitar) · Claire de Brunner (bassoon, voice) · Susan Hwang (voice) · Dafna Naphtali (voice, electronics) · Michael T.A. Thompson (percussion)`,links:[{label:`SOUNDWRDS at Arteidolia`,href:`https://www.arteidolia.com/soundwrds/`}]},{id:`transparency-kestra`,catalogNo:`02`,title:`transparency kestra`,ensemble:`Patrick Brennan’s transparency kestra`,role:`Trombone`,year:`2017–2026`,categories:[`ensembles`,`live`],formatLabel:`Live Excerpts & Ensemble`,summary:`Modular, decentralized community improvisers orchestra exploring “consensual self-organization” through overlaid rhythmelodic patterns, improvisation, and conducted signals across NYC.`,linerNotes:`Performed regularly with Patrick Brennan’s transparency kestra at Downtown Music Gallery, Nublu, El Taller Latino Americano, Soup & Sound, Loove Annex, Intercomm, Continuum Culture & Arts, and Ibeam Brooklyn.`,personnel:`Conducted & composed by Patrick Brennan with rotating NYC improvisers including Eli Asher, Claire de Brunner, On Ka’a Davis, Andrew Drury, Haruna Fukazawa, Hilliard Greene, Thomas Heberer, Jason Kao Hwang, Josh Sinton, Michael T.A. Thompson, and poet Bob Holman.`,artwork:{src:`https://www.transparencykestra.org/wp-content/uploads/2025/08/ketsrawebhome3on8-7-25.jpg`,alt:`Patrick Brennan’s transparency kestra performing live in New York City`,tone:`cyan`},links:[{label:`Performances & Audio Archive`,href:`https://www.transparencykestra.org/performances/`},{label:`transparency kestra Home`,href:`https://www.transparencykestra.org/`}],audioClips:[{id:`kestra-pyramid-2026`,title:`pyramid (live excerpt)`,ensemble:`transparency kestra`,date:`Mar 2, 2026`,venue:`Downtown Music Gallery, NYC`,src:`https://www.transparencykestra.org/wp-content/uploads/2026/03/pyramidkestra3-2-26-excerpt.mp3`},{id:`kestra-permeations-2025`,title:`permeations gumvindaboloo (intro, w/ Bob Holman)`,ensemble:`transparency kestra`,date:`Nov 18, 2025`,venue:`Transparency Series at Intercomm, NYC`,src:`https://www.transparencykestra.org/wp-content/uploads/2025/12/Kestra11-18-25-no1-short-clip.mp3`},{id:`kestra-refraccion-2023`,title:`refracción 1 (Porteño Refractions w/ Ariel Pirotti)`,ensemble:`transparency kestra`,date:`Apr 28, 2023`,venue:`El Taller Latino Americano, NYC`,src:`https://www.transparencykestra.org/wp-content/uploads/2023/10/refraction%201.mp3`}]},{id:`cms-improvisers-orchestra`,catalogNo:`03`,title:`Improvisers Orchestra`,ensemble:`Karl Berger’s Creative Music Studio`,role:`Trombone`,year:`2013–2022`,categories:[`ensembles`,`live`],formatLabel:`Conducted Improvisation`,summary:`Member of the late Karl Berger’s Improvisers Orchestra, performing conducted orchestral improvisations rooted in CMS’s “Music Mind” deep-listening practice.`,linerNotes:`Includes Music Without Borders series performances at El Taller Latino Americano (such as Patrick Brennan’s “rough hue” with the Karl Berger Improvisers Orchestra) and open public rehearsals.`,artwork:{src:`https://i0.wp.com/creativemusic.org/wp-content/uploads/2016/02/kbconduct.jpg?fit=500%2C333&ssl=1`,alt:`Karl Berger conducting the Creative Music Studio Improvisers Orchestra`,tone:`mono`},links:[{label:`Creative Music Studio Improvisers Orchestra`,href:`https://creativemusic.org/programs/improvisers-orchestra/`}]},{id:`three-roads-nyswu-ibeam-2010`,catalogNo:`04`,title:`NYSWU Ibeam Trombone Festival 2010`,ensemble:`The Three Roads Band`,role:`Trombone · Composition`,year:`2010`,categories:[`live`,`ensembles`],formatLabel:`Live Festival Recording`,summary:`Live quartet performance by The Three Roads Band at the 2010 NYSWU Ibeam Trombone Festival in Brooklyn, presenting Westbrook’s compositions at the intersection of written structure and group improvisation.`,linerNotes:`Recorded live at Ibeam Brooklyn for the 2010 NYSWU Trombone Festival, bringing together Westbrook Johnson’s trombone and compositions with John Welsh, Alex Vallejo, and Jesse Bartlett-Webber.`,personnel:`Westbrook Johnson (trombone, composition) · John Welsh (guitar) · Alex Vallejo (bass) · Jesse Bartlett-Webber (drums)`,links:[{label:`Listen on Bandcamp`,href:`https://thekarlwaltersjrtrio.bandcamp.com/album/nyswu-ibeam-trombone-festival-2010`}]},{id:`kwj-can-we-go-back`,catalogNo:`05`,title:`Can We Go Back Where We Began?`,ensemble:`The Karl Walters Jr Trio`,role:`Leader · Composer · Trombone, Melodica, Electronics`,year:`Oct 2009`,categories:[`albums`,`ensembles`],formatLabel:`Studio Album`,summary:`Debut studio album of original compositions balancing indie-jazz honesty with wide-open improvisation. Featured on NPR affiliate WGLT’s Jazz Next Podcast and The Independent Music Awards Spotlight.`,linerNotes:`Recorded at The Buddy Project Studio with engineer Zach McNees and mastered by Ricardo Gutierrez. WGLT’s Jon Norton called the trio an artist “you need to know about” who have “crafted a sound all [their] own.”`,personnel:`Westbrook Johnson (trombone, melodica, electronics) · Keegan Schelling (bass) · Matthew Ferry (drums, percussion, laptop)`,artwork:{src:`https://kwjtrio.com/canwegobackwherewebegan.jpg`,alt:`Album cover for The Karl Walters Jr Trio — Can We Go Back Where We Began?`,tone:`color`},bandcamp:{albumId:`2497348196`,title:`Can We Go Back Where We Began? by The Karl Walters Jr Trio`,href:`https://music.kwjtrio.com/album/can-we-go-back-where-we-began`},tracks:[`Fluxura`,`Believe`,`Cait’s Park - Urisaglo`,`Precipice of a Moment`,`Eternal Wait for What’s Next`,`Forget About`,`Wait Till You See`,`Thoughts On the End of Winter`,`Someday I’ll Travel`],links:[{label:`Stream / Download (music.kwjtrio.com)`,href:`https://music.kwjtrio.com`},{label:`KWJ Trio Archive (kwjtrio.com)`,href:`https://kwjtrio.com/`}]},{id:`big-fatt-belly-full-of-brains`,catalogNo:`06`,title:`Belly Full of Brains`,ensemble:`The Big Fatt`,role:`Trombone`,year:`Sep 2009`,categories:[`albums`,`ensembles`],formatLabel:`Album`,summary:`Horn-driven collaborative release with Jesse Alejandro and The Big Fatt — raw groove, brass grit, and Brooklyn ensemble interplay.`,linerNotes:`Westbrook’s trombone work alongside Jesse Alejandro and The Big Fatt, bringing muted textures and bold brass voicings to the band’s eclectic Brooklyn sound.`,artwork:{src:`https://f4.bcbits.com/img/a3860718405_10.jpg`,alt:`Album cover for The Big Fatt — Belly Full of Brains`,tone:`color`},bandcamp:{albumId:`2312099851`,title:`Belly Full of Brains by The Big Fatt`,href:`https://thebigfatt.bandcamp.com/album/belly-full-of-brains`},tracks:[`Subway Man`,`Birthday Wishes and Goodbye Kisses`,`Ivy’s Lullaby`,`Pretty Promises (#74-104)`,`Got Nothin`,`Baby Bird`,`11 Non Believers`,`One Plus One`,`Chicken Crazy`,`Wiretap That Ass`,`Baby Goodbye`,`To Love a Killer`],links:[{label:`Listen on Bandcamp`,href:`https://thebigfatt.bandcamp.com/album/belly-full-of-brains`}]},{id:`solo-trombone-2009`,catalogNo:`07`,title:`Solo Trombone — July 21, 2009`,ensemble:`Westbrook Johnson (Solo)`,role:`Solo Trombone · Melodica · Composer`,year:`Jul 2009`,categories:[`solo`,`live`],formatLabel:`Solo Live Recording`,summary:`Debut solo trombone performance at Freddy’s Backroom in Brooklyn, featuring free improvisation, Trio standards, and the premiere preview of “Three Roads Diverged.”`,linerNotes:`Recorded live at Freddy’s Backroom, Brooklyn, NY. Highlights the premiere of “Three Roads Diverged,” conceptualized using Westbrook’s custom notation system that places equal weight on composition and improvisation in every note.`,artwork:{src:`https://kwjtrio.com/wj_400.jpg`,alt:`Portrait of trombonist Westbrook Johnson`,tone:`mono`},tracks:[`They Were a Strange People`,`Three Roads`,`Melodica in Cm`,`No Tuplets into Free`,`Tantrumplets`,`Urisaglo`,`Them Notes`,`In Search of Something New`],links:[{label:`Full Show ZIP (kwjtrio.com)`,href:`https://kwjtrio.com/SoloTrombone.zip`},{label:`Archive & Notes (kwjtrio.com)`,href:`https://kwjtrio.com/`}]},{id:`kwj-live-freddys-backroom`,catalogNo:`08`,title:`Live at Freddy’s Backroom`,ensemble:`The Karl Walters Jr Trio`,role:`Leader · Composer · Trombone`,year:`2009`,categories:[`live`,`ensembles`],formatLabel:`Bandcamp Live Release`,summary:`Brooklyn club set captured live at Freddy’s Backroom, featured on music.kwjtrio.com — stretching the Trio’s compositions into freewheeling room interplay.`,linerNotes:`Recorded live at Freddy’s Backroom in Brooklyn, NY and released via The Karl Walters Jr Trio’s Bandcamp catalog (music.kwjtrio.com).`,bandcamp:{albumId:`1331161635`,title:`Live at Freddy’s Backroom by The Karl Walters Jr Trio`,href:`https://music.kwjtrio.com/album/live-at-freddys-backroom`},links:[{label:`Stream on music.kwjtrio.com`,href:`https://music.kwjtrio.com/album/live-at-freddys-backroom`}]},{id:`kwj-live-trash-bar`,catalogNo:`09`,title:`Live at the Trash Bar (7-11-08)`,ensemble:`The Karl Walters Jr Trio`,role:`Leader · Composer · Trombone`,year:`Jul 2008`,categories:[`live`,`ensembles`],formatLabel:`Bandcamp Live Release`,summary:`High-energy Williamsburg live set from July 11, 2008 at the Trash Bar, featured on music.kwjtrio.com.`,linerNotes:`Recorded live at the Trash Bar in Williamsburg, Brooklyn on July 11, 2008 — part of The Karl Walters Jr Trio’s Bandcamp live series.`,bandcamp:{albumId:`1857676475`,title:`Live at the Trash Bar (7-11-08) by The Karl Walters Jr Trio`,href:`https://music.kwjtrio.com/album/live-at-the-trash-bar-7-11-08`},links:[{label:`Stream on music.kwjtrio.com`,href:`https://music.kwjtrio.com/album/live-at-the-trash-bar-7-11-08`}]},{id:`kwj-live-parkside-lounge`,catalogNo:`10`,title:`Live at the Parkside Lounge`,ensemble:`The Karl Walters Jr Trio`,role:`Leader · Composer · Trombone`,year:`2008`,categories:[`live`,`ensembles`],formatLabel:`Bandcamp Live Release`,summary:`Lower East Side live recording from the Parkside Lounge, featured on music.kwjtrio.com.`,linerNotes:`Captured live at the Parkside Lounge in Manhattan, showcasing the Trio’s tight compositional twists and spontaneous ensemble detours.`,bandcamp:{albumId:`804011742`,title:`Live at the Parkside Lounge by The Karl Walters Jr Trio`,href:`https://music.kwjtrio.com/album/live-at-the-parkside-lounge`},links:[{label:`Stream on music.kwjtrio.com`,href:`https://music.kwjtrio.com/album/live-at-the-parkside-lounge`}]},{id:`kwj-super-happy-fun-land`,catalogNo:`11`,title:`Live at Super Happy Fun Land (2-16-07)`,ensemble:`The Karl Walters Jr Trio`,role:`Leader · Composer · Trombone`,year:`Feb 2007`,categories:[`live`,`ensembles`],formatLabel:`Live Archive`,summary:`Early 11-track live set capturing the Trio’s raw energy and evolving original repertoire shortly after Westbrook’s move to Brooklyn — playable directly track by track.`,linerNotes:`An archival February 16, 2007 live recording featuring early versions of Can We Go Back Where We Began? pieces alongside unreleased originals, streamed directly from the kwjtrio.com archive.`,audioClips:[{id:`shfl-01`,title:`01 · Fluxura`,ensemble:`The Karl Walters Jr Trio`,date:`Feb 16, 2007`,venue:`Super Happy Fun Land`,src:`${$}/01%20Fluxura.mp3`},{id:`shfl-02`,title:`02 · Believe`,ensemble:`The Karl Walters Jr Trio`,date:`Feb 16, 2007`,venue:`Super Happy Fun Land`,src:`${$}/02%20Believe.mp3`},{id:`shfl-03`,title:`03 · Thoughts on the End of Winter`,ensemble:`The Karl Walters Jr Trio`,date:`Feb 16, 2007`,venue:`Super Happy Fun Land`,src:`${$}/03%20Thoughts%20on%20the%20End%20of%20Winter.mp3`},{id:`shfl-04`,title:`04 · Man in the Raindrop`,ensemble:`The Karl Walters Jr Trio`,date:`Feb 16, 2007`,venue:`Super Happy Fun Land`,src:`${$}/04%20Man%20in%20the%20Raindrop.mp3`},{id:`shfl-05`,title:`05 · Precipice of a Moment`,ensemble:`The Karl Walters Jr Trio`,date:`Feb 16, 2007`,venue:`Super Happy Fun Land`,src:`${$}/05%20Precipice%20of%20a%20Moment.mp3`},{id:`shfl-06`,title:`06 · Forget About`,ensemble:`The Karl Walters Jr Trio`,date:`Feb 16, 2007`,venue:`Super Happy Fun Land`,src:`${$}/06%20Forget%20About.mp3`},{id:`shfl-07`,title:`07 · Cait’s Park`,ensemble:`The Karl Walters Jr Trio`,date:`Feb 16, 2007`,venue:`Super Happy Fun Land`,src:`${$}/07%20Cait's%20Park.mp3`},{id:`shfl-08`,title:`08 · Physical Science / Off Balance`,ensemble:`The Karl Walters Jr Trio`,date:`Feb 16, 2007`,venue:`Super Happy Fun Land`,src:`${$}/08%20Physical%20Science_Off%20Balance.mp3`},{id:`shfl-09`,title:`09 · In Search of Something New`,ensemble:`The Karl Walters Jr Trio`,date:`Feb 16, 2007`,venue:`Super Happy Fun Land`,src:`${$}/09%20In%20Search%20of%20Something%20New.mp3`},{id:`shfl-10`,title:`10 · Someday I’ll Travel`,ensemble:`The Karl Walters Jr Trio`,date:`Feb 16, 2007`,venue:`Super Happy Fun Land`,src:`${$}/10%20Someday%20I'll%20Travel.mp3`},{id:`shfl-11`,title:`11 · Late at Night I Lay Awake`,ensemble:`The Karl Walters Jr Trio`,date:`Feb 16, 2007`,venue:`Super Happy Fun Land`,src:`${$}/11%20Late%20at%20Night%20I%20Lay%20Awake.mp3`}],links:[{label:`Live Archive (kwjtrio.com)`,href:`https://kwjtrio.com/`}]},{id:`dance-and-bennington`,catalogNo:`12`,title:`Dance Improvisation & Bennington Archives`,ensemble:`Ava Heller & Matthew Ferry · Bennington Ensembles`,role:`Trombone · Compositional Improvisation`,year:`2005–2016`,categories:[`solo`,`ensembles`],formatLabel:`Interdisciplinary & Archival`,summary:`Compositional improvisation for dance and percussion with choreographer Ava Heller and Matthew Ferry, alongside Bennington College archival ensemble recordings including “Cartoon Music.”`,linerNotes:`At Bennington College (class of 2006), Westbrook served as Music SEPC co-organizer and performed trombone on multi-section chamber/jazz works like the 11-section “Cartoon Music” suite before bringing his collaborative practice to Brooklyn’s improvised music and dance communities.`,links:[{label:`KWJ Trio Background`,href:`https://kwjtrio.com/`}]}],Va=Ba.flatMap(e=>e.audioClips??[]),Ha=[{label:`music.kwjtrio.com`,href:`https://music.kwjtrio.com`},{label:`kwjtrio.com`,href:`https://kwjtrio.com/`},{label:`The Big Fatt — Belly Full of Brains`,href:`https://thebigfatt.bandcamp.com/album/belly-full-of-brains`},{label:`transparency kestra`,href:`https://www.transparencykestra.org/performances/`},{label:`SOUNDWRDS (Arteidolia)`,href:`https://www.arteidolia.com/soundwrds/`},{label:`Creative Music Studio`,href:`https://creativemusic.org/programs/improvisers-orchestra/`}],Ua=class extends k{constructor(...e){super(...e),this.mute=`open-bell`,this.pedal=`bypass`,this.slidePosition=1,this.slideNoteLabel=`1st · B♭2 (116.5 Hz)`,this.synthPlaying=!1}static{this.properties={mute:{type:String,reflect:!0},pedal:{type:String,reflect:!0},slidePosition:{type:Number,attribute:`slide-position`},slideNoteLabel:{type:String,attribute:`slide-note-label`},synthPlaying:{type:Boolean,attribute:`synth-playing`}}}static{this.styles=D`
+      `}};customElements.get(`wj-now-playing`)||customElements.define(`wj-now-playing`,Pa);var Fa=`Westbrook Johnson deconstructs the sound of the trombone using an array of traditional and improvised mutes or guitar effects pedals. He takes the sound apart, tone by tone, revealing its rawest elements before piecing it back together, whether through his own compositions, which sit at the intersection of written and improvised music, or as a member of improvising ensembles led by artists such as Patrick Brennan and the late Karl Berger. Originally from Texas, Westbrook made his way to Brooklyn in 2006, by way of Vermont and Bennington College. Since then, he has continued to explore the boundaries of sonic creation through the trombone and the role of technology in shaping unique, unrepeatable musical experiences.`,Ia=[{label:`Route`,value:`San Antonio, TX → Bennington College, VT (’06) → Brooklyn, NY (2006–present)`},{label:`Horn & Mouthpiece`,value:`King 2B Trombone · Giddings Chubasco Small Bore with Dragon’s Breath`},{label:`Lineage & Studies`,value:`Trombone with Brian Drye & Josh Roseman · Composition with Kitty Brazelton & Allen Shawn · Performance theory with Milford Graves & Bruce Williamson`},{label:`Ensembles`,value:`The Karl Walters Jr Trio · The Three Roads Band · Patrick Brennan’s transparency kestra & SOUNDWRDS · Karl Berger’s CMS Improvisers Orchestra · The Big Fatt`}],La=[{id:`horn-mouthpiece`,category:`Horn & Mouthpiece`,code:`IN · 01`,items:[{name:`King 2B`,note:`Classic small-bore jazz tenor — agile, quick-speaking, built to slice or whisper.`},{name:`Giddings Chubasco Small Bore with Dragon’s Breath`,note:`Stainless steel precision with extra bite and crisp articulation at the rim.`}]},{id:`mutes`,category:`Traditional & Improvised Mutes`,code:`BELL · 02`,items:[{name:`Harmon`,note:`Metallic, close-mic’d buzz that exposes every upper partial.`},{name:`Plunger`,note:`Vocal wah inflection and “firmament separation.”`},{name:`CD-R`,note:`Improvised optical disc mute — glassy, fluttering reflections off the bell.`},{name:`Chicago Stinger`,note:`Tight, punchy focus with a sharp, cutting edge.`}]},{id:`pedals`,category:`Guitar Effects Pedals`,code:`FX · 03`,items:[{name:`Boss ME-50`,note:`Multi-effects workhorse for overdrive, modulation, and tactile on-the-fly shaping.`},{name:`Red Panda Particle 1`,note:`Granular delay & pitch-shifting micro-chopper for unrepeatable sonic fractures.`}]}],Ra=[{id:`open-bell`,label:`Open Bell`,shortLabel:`Open Bell`,badge:`KING 2B · RAW`,tagline:`Unfiltered King 2B brass — warm, direct, straight off the slide.`,eqHint:`Full harmonic spectrum · 82 Hz – 6 kHz`},{id:`harmon`,label:`Harmon`,shortLabel:`Harmon`,badge:`HARMON MUTE`,tagline:`Metallic, intimate whisper — every breath and overtone laid bare.`,eqHint:`Nasal bandpass · 1.45 kHz + 2.8 kHz shimmer`},{id:`plunger`,label:`Plunger`,shortLabel:`Plunger`,badge:`PLUNGER WAH`,tagline:`Talking brass & firmament separation — speech-like sweep in motion.`,eqHint:`Vocal formant sweep · 380 Hz ↔ 1.6 kHz`},{id:`cd-r`,label:`CD-R`,shortLabel:`CD-R`,badge:`IMPROVISED DISC`,tagline:`Optical disc at the bell — glassy comb-filter flutter and metallic halo.`,eqHint:`Short reflection comb · 2.2 kHz – 4.4 kHz`},{id:`chicago-stinger`,label:`Chicago Stinger`,shortLabel:`Chicago Stinger`,badge:`STINGER`,tagline:`Focused, biting brass core — tight projection with crisp snap.`,eqHint:`Punchy presence peak · 1.95 kHz`}],za=[{id:`bypass`,label:`Dry (No Pedal)`,shortLabel:`Dry`,badge:`ACOUSTIC`,tagline:`Pure acoustic horn and mute — straight to the room.`,overdrive:!1},{id:`boss-me-50`,label:`Boss ME-50`,shortLabel:`Boss ME-50`,badge:`ME-50 OVERDRIVE`,tagline:`Saturated brass grit folded into warm slapback echo.`,overdrive:!0},{id:`particle-1`,label:`Red Panda Particle 1`,shortLabel:`Particle 1`,badge:`GRANULAR DELAY`,tagline:`Sliced into micro-grains, pitch-nudged, and scattered back in time.`,overdrive:!0}],$=`https://kwjtrio.com/music/Live%20at%20Super%20Happy%20Fun%20Land`,Ba=[{id:`soundwrds-2026`,catalogNo:`01`,title:`SOUNDWRDS`,ensemble:`Patrick Brennan & Arteidolia Press`,role:`Trombone`,year:`2026`,categories:[`ensembles`,`live`],formatLabel:`Ensemble Performance`,summary:`Ensemble interfacing voice, musical sound, political essay, and poetry — performing “The Thing They Cannot Imagine is Us” and Randee Silv’s wordslab “Disarray.”`,linerNotes:`Presented by Arteidolia Press at DADA in Ridgewood, Queens (June 2 & November 10, 2026), weaving trombone with voice, electronics, bassoon, guitar, and percussion.`,personnel:`Westbrook Johnson (trombone) · Patrick Brennan (composition, conducting, sax, voice) · On Ka’a Davis (guitar) · Claire de Brunner (bassoon, voice) · Susan Hwang (voice) · Dafna Naphtali (voice, electronics) · Michael T.A. Thompson (percussion)`,links:[{label:`SOUNDWRDS at Arteidolia`,href:`https://www.arteidolia.com/soundwrds/`}]},{id:`transparency-kestra`,catalogNo:`02`,title:`transparency kestra`,ensemble:`Patrick Brennan’s transparency kestra`,role:`Trombone`,year:`2017–2026`,categories:[`ensembles`,`live`],formatLabel:`Live Excerpts & Ensemble`,summary:`Modular, decentralized community improvisers orchestra exploring “consensual self-organization” through overlaid rhythmelodic patterns, improvisation, and conducted signals across NYC.`,linerNotes:`Performed regularly with Patrick Brennan’s transparency kestra at Downtown Music Gallery, Nublu, El Taller Latino Americano, Soup & Sound, Loove Annex, Intercomm, Continuum Culture & Arts, and Ibeam Brooklyn.`,personnel:`Conducted & composed by Patrick Brennan with rotating NYC improvisers including Eli Asher, Claire de Brunner, On Ka’a Davis, Andrew Drury, Haruna Fukazawa, Hilliard Greene, Thomas Heberer, Jason Kao Hwang, Josh Sinton, Michael T.A. Thompson, and poet Bob Holman.`,artwork:{src:`https://www.transparencykestra.org/wp-content/uploads/2025/08/ketsrawebhome3on8-7-25.jpg`,alt:`Patrick Brennan’s transparency kestra performing live in New York City`,tone:`cyan`},links:[{label:`Performances & Audio Archive`,href:`https://www.transparencykestra.org/performances/`},{label:`transparency kestra Home`,href:`https://www.transparencykestra.org/`}],audioClips:[{id:`kestra-pyramid-2026`,title:`pyramid (live excerpt)`,ensemble:`transparency kestra`,date:`Mar 2, 2026`,venue:`Downtown Music Gallery, NYC`,src:`https://www.transparencykestra.org/wp-content/uploads/2026/03/pyramidkestra3-2-26-excerpt.mp3`},{id:`kestra-permeations-2025`,title:`permeations gumvindaboloo (intro, w/ Bob Holman)`,ensemble:`transparency kestra`,date:`Nov 18, 2025`,venue:`Transparency Series at Intercomm, NYC`,src:`https://www.transparencykestra.org/wp-content/uploads/2025/12/Kestra11-18-25-no1-short-clip.mp3`},{id:`kestra-refraccion-2023`,title:`refracción 1 (Porteño Refractions w/ Ariel Pirotti)`,ensemble:`transparency kestra`,date:`Apr 28, 2023`,venue:`El Taller Latino Americano, NYC`,src:`https://www.transparencykestra.org/wp-content/uploads/2023/10/refraction%201.mp3`}]},{id:`cms-improvisers-orchestra`,catalogNo:`03`,title:`Improvisers Orchestra`,ensemble:`Karl Berger’s Creative Music Studio`,role:`Trombone`,year:`2013–2022`,categories:[`ensembles`,`live`],formatLabel:`Conducted Improvisation`,summary:`Member of the late Karl Berger’s Improvisers Orchestra, performing conducted orchestral improvisations rooted in CMS’s “Music Mind” deep-listening practice.`,linerNotes:`Includes Music Without Borders series performances at El Taller Latino Americano (such as Patrick Brennan’s “rough hue” with the Karl Berger Improvisers Orchestra) and open public rehearsals.`,artwork:{src:`https://i0.wp.com/creativemusic.org/wp-content/uploads/2016/02/kbconduct.jpg?fit=500%2C333&ssl=1`,alt:`Karl Berger conducting the Creative Music Studio Improvisers Orchestra`,tone:`mono`},links:[{label:`Creative Music Studio Improvisers Orchestra`,href:`https://creativemusic.org/programs/improvisers-orchestra/`}]},{id:`three-roads-nyswu-ibeam-2010`,catalogNo:`04`,title:`NYSWU Ibeam Trombone Festival 2010`,ensemble:`The Three Roads Band`,role:`Trombone · Composition`,year:`2010`,categories:[`live`,`ensembles`],formatLabel:`Live Festival Recording`,summary:`Live quartet performance by The Three Roads Band at the 2010 NYSWU Ibeam Trombone Festival in Brooklyn, presenting Westbrook’s compositions at the intersection of written structure and group improvisation.`,linerNotes:`Recorded live at Ibeam Brooklyn for the 2010 NYSWU Trombone Festival, bringing together Westbrook Johnson’s trombone and compositions with John Welsh, Alex Vallejo, and Jesse Bartlett-Webber.`,personnel:`Westbrook Johnson (trombone, composition) · John Welsh (guitar) · Alex Vallejo (bass) · Jesse Bartlett-Webber (drums)`,links:[{label:`Listen on Bandcamp`,href:`https://thekarlwaltersjrtrio.bandcamp.com/album/nyswu-ibeam-trombone-festival-2010`}]},{id:`kwj-can-we-go-back`,catalogNo:`05`,title:`Can We Go Back Where We Began?`,ensemble:`The Karl Walters Jr Trio`,role:`Leader · Composer · Trombone, Melodica, Electronics`,year:`Oct 2009`,categories:[`albums`,`ensembles`],formatLabel:`Studio Album`,summary:`Debut studio album of original compositions balancing indie-jazz honesty with wide-open improvisation. Featured on NPR affiliate WGLT’s Jazz Next Podcast and The Independent Music Awards Spotlight.`,linerNotes:`Recorded at The Buddy Project Studio with engineer Zach McNees and mastered by Ricardo Gutierrez. WGLT’s Jon Norton called the trio an artist “you need to know about” who have “crafted a sound all [their] own.”`,personnel:`Westbrook Johnson (trombone, melodica, electronics) · Keegan Schelling (bass) · Matthew Ferry (drums, percussion, laptop)`,artwork:{src:`https://kwjtrio.com/canwegobackwherewebegan.jpg`,alt:`Album cover for The Karl Walters Jr Trio — Can We Go Back Where We Began?`,tone:`color`},bandcamp:{albumId:`2497348196`,title:`Can We Go Back Where We Began? by The Karl Walters Jr Trio`,href:`https://music.kwjtrio.com/album/can-we-go-back-where-we-began`},tracks:[`Fluxura`,`Believe`,`Cait’s Park - Urisaglo`,`Precipice of a Moment`,`Eternal Wait for What’s Next`,`Forget About`,`Wait Till You See`,`Thoughts On the End of Winter`,`Someday I’ll Travel`],links:[{label:`Stream / Download (music.kwjtrio.com)`,href:`https://music.kwjtrio.com`},{label:`KWJ Trio Archive (kwjtrio.com)`,href:`https://kwjtrio.com/`}]},{id:`big-fatt-belly-full-of-brains`,catalogNo:`06`,title:`Belly Full of Brains`,ensemble:`The Big Fatt`,role:`Trombone`,year:`Sep 2009`,categories:[`albums`,`ensembles`],formatLabel:`Album`,summary:`Horn-driven collaborative release with Jesse Alejandro and The Big Fatt — raw groove, brass grit, and Brooklyn ensemble interplay.`,linerNotes:`Westbrook’s trombone work alongside Jesse Alejandro and The Big Fatt, bringing muted textures and bold brass voicings to the band’s eclectic Brooklyn sound.`,artwork:{src:`https://f4.bcbits.com/img/a3860718405_10.jpg`,alt:`Album cover for The Big Fatt — Belly Full of Brains`,tone:`color`},bandcamp:{albumId:`2312099851`,title:`Belly Full of Brains by The Big Fatt`,href:`https://thebigfatt.bandcamp.com/album/belly-full-of-brains`},tracks:[`Subway Man`,`Birthday Wishes and Goodbye Kisses`,`Ivy’s Lullaby`,`Pretty Promises (#74-104)`,`Got Nothin`,`Baby Bird`,`11 Non Believers`,`One Plus One`,`Chicken Crazy`,`Wiretap That Ass`,`Baby Goodbye`,`To Love a Killer`],links:[{label:`Listen on Bandcamp`,href:`https://thebigfatt.bandcamp.com/album/belly-full-of-brains`}]},{id:`solo-trombone-2009`,catalogNo:`07`,title:`Solo Trombone — July 21, 2009`,ensemble:`Westbrook Johnson (Solo)`,role:`Solo Trombone · Melodica · Composer`,year:`Jul 2009`,categories:[`solo`,`live`],formatLabel:`Solo Live Recording`,summary:`Debut solo trombone performance at Freddy’s Backroom in Brooklyn, featuring free improvisation, Trio standards, and the premiere preview of “Three Roads Diverged.”`,linerNotes:`Recorded live at Freddy’s Backroom, Brooklyn, NY. Highlights the premiere of “Three Roads Diverged,” conceptualized using Westbrook’s custom notation system that places equal weight on composition and improvisation in every note.`,artwork:{src:`https://kwjtrio.com/wj_400.jpg`,alt:`Portrait of trombonist Westbrook Johnson`,tone:`mono`},tracks:[`They Were a Strange People`,`Three Roads`,`Melodica in Cm`,`No Tuplets into Free`,`Tantrumplets`,`Urisaglo`,`Them Notes`,`In Search of Something New`],links:[{label:`Full Show ZIP (kwjtrio.com)`,href:`https://kwjtrio.com/SoloTrombone.zip`},{label:`Archive & Notes (kwjtrio.com)`,href:`https://kwjtrio.com/`}]},{id:`kwj-live-freddys-backroom`,catalogNo:`08`,title:`Live at Freddy’s Backroom`,ensemble:`The Karl Walters Jr Trio`,role:`Leader · Composer · Trombone`,year:`2009`,categories:[`live`,`ensembles`],formatLabel:`Bandcamp Live Release`,summary:`Brooklyn club set captured live at Freddy’s Backroom, featured on music.kwjtrio.com — stretching the Trio’s compositions into freewheeling room interplay.`,linerNotes:`Recorded live at Freddy’s Backroom in Brooklyn, NY and released via The Karl Walters Jr Trio’s Bandcamp catalog (music.kwjtrio.com).`,bandcamp:{albumId:`1331161635`,title:`Live at Freddy’s Backroom by The Karl Walters Jr Trio`,href:`https://music.kwjtrio.com/album/live-at-freddys-backroom`},links:[{label:`Stream on music.kwjtrio.com`,href:`https://music.kwjtrio.com/album/live-at-freddys-backroom`}]},{id:`kwj-live-trash-bar`,catalogNo:`09`,title:`Live at the Trash Bar (7-11-08)`,ensemble:`The Karl Walters Jr Trio`,role:`Leader · Composer · Trombone`,year:`Jul 2008`,categories:[`live`,`ensembles`],formatLabel:`Bandcamp Live Release`,summary:`High-energy Williamsburg live set from July 11, 2008 at the Trash Bar, featured on music.kwjtrio.com.`,linerNotes:`Recorded live at the Trash Bar in Williamsburg, Brooklyn on July 11, 2008 — part of The Karl Walters Jr Trio’s Bandcamp live series.`,bandcamp:{albumId:`1857676475`,title:`Live at the Trash Bar (7-11-08) by The Karl Walters Jr Trio`,href:`https://music.kwjtrio.com/album/live-at-the-trash-bar-7-11-08`},links:[{label:`Stream on music.kwjtrio.com`,href:`https://music.kwjtrio.com/album/live-at-the-trash-bar-7-11-08`}]},{id:`kwj-live-parkside-lounge`,catalogNo:`10`,title:`Live at the Parkside Lounge`,ensemble:`The Karl Walters Jr Trio`,role:`Leader · Composer · Trombone`,year:`2008`,categories:[`live`,`ensembles`],formatLabel:`Bandcamp Live Release`,summary:`Lower East Side live recording from the Parkside Lounge, featured on music.kwjtrio.com.`,linerNotes:`Captured live at the Parkside Lounge in Manhattan, showcasing the Trio’s tight compositional twists and spontaneous ensemble detours.`,bandcamp:{albumId:`804011742`,title:`Live at the Parkside Lounge by The Karl Walters Jr Trio`,href:`https://music.kwjtrio.com/album/live-at-the-parkside-lounge`},links:[{label:`Stream on music.kwjtrio.com`,href:`https://music.kwjtrio.com/album/live-at-the-parkside-lounge`}]},{id:`kwj-super-happy-fun-land`,catalogNo:`11`,title:`Live at Super Happy Fun Land (2-16-07)`,ensemble:`The Karl Walters Jr Trio`,role:`Leader · Composer · Trombone`,year:`Feb 2007`,categories:[`live`,`ensembles`],formatLabel:`Live Archive`,summary:`Early 11-track live set capturing the Trio’s raw energy and evolving original repertoire shortly after Westbrook’s move to Brooklyn — playable directly track by track.`,linerNotes:`An archival February 16, 2007 live recording featuring early versions of Can We Go Back Where We Began? pieces alongside unreleased originals, streamed directly from the kwjtrio.com archive.`,audioClips:[{id:`shfl-01`,title:`01 · Fluxura`,ensemble:`The Karl Walters Jr Trio`,date:`Feb 16, 2007`,venue:`Super Happy Fun Land`,src:`${$}/01%20Fluxura.mp3`},{id:`shfl-02`,title:`02 · Believe`,ensemble:`The Karl Walters Jr Trio`,date:`Feb 16, 2007`,venue:`Super Happy Fun Land`,src:`${$}/02%20Believe.mp3`},{id:`shfl-03`,title:`03 · Thoughts on the End of Winter`,ensemble:`The Karl Walters Jr Trio`,date:`Feb 16, 2007`,venue:`Super Happy Fun Land`,src:`${$}/03%20Thoughts%20on%20the%20End%20of%20Winter.mp3`},{id:`shfl-04`,title:`04 · Man in the Raindrop`,ensemble:`The Karl Walters Jr Trio`,date:`Feb 16, 2007`,venue:`Super Happy Fun Land`,src:`${$}/04%20Man%20in%20the%20Raindrop.mp3`},{id:`shfl-05`,title:`05 · Precipice of a Moment`,ensemble:`The Karl Walters Jr Trio`,date:`Feb 16, 2007`,venue:`Super Happy Fun Land`,src:`${$}/05%20Precipice%20of%20a%20Moment.mp3`},{id:`shfl-06`,title:`06 · Forget About`,ensemble:`The Karl Walters Jr Trio`,date:`Feb 16, 2007`,venue:`Super Happy Fun Land`,src:`${$}/06%20Forget%20About.mp3`},{id:`shfl-07`,title:`07 · Cait’s Park`,ensemble:`The Karl Walters Jr Trio`,date:`Feb 16, 2007`,venue:`Super Happy Fun Land`,src:`${$}/07%20Cait's%20Park.mp3`},{id:`shfl-08`,title:`08 · Physical Science / Off Balance`,ensemble:`The Karl Walters Jr Trio`,date:`Feb 16, 2007`,venue:`Super Happy Fun Land`,src:`${$}/08%20Physical%20Science_Off%20Balance.mp3`},{id:`shfl-09`,title:`09 · In Search of Something New`,ensemble:`The Karl Walters Jr Trio`,date:`Feb 16, 2007`,venue:`Super Happy Fun Land`,src:`${$}/09%20In%20Search%20of%20Something%20New.mp3`},{id:`shfl-10`,title:`10 · Someday I’ll Travel`,ensemble:`The Karl Walters Jr Trio`,date:`Feb 16, 2007`,venue:`Super Happy Fun Land`,src:`${$}/10%20Someday%20I'll%20Travel.mp3`},{id:`shfl-11`,title:`11 · Late at Night I Lay Awake`,ensemble:`The Karl Walters Jr Trio`,date:`Feb 16, 2007`,venue:`Super Happy Fun Land`,src:`${$}/11%20Late%20at%20Night%20I%20Lay%20Awake.mp3`}],links:[{label:`Live Archive (kwjtrio.com)`,href:`https://kwjtrio.com/`}]},{id:`dance-and-bennington`,catalogNo:`12`,title:`Dance Improvisation & Bennington Archives`,ensemble:`Ava Heller & Matthew Ferry · Bennington Ensembles`,role:`Trombone · Compositional Improvisation`,year:`2005–2016`,categories:[`solo`,`ensembles`],formatLabel:`Interdisciplinary & Archival`,summary:`Compositional improvisation for dance and percussion with choreographer Ava Heller and Matthew Ferry, alongside Bennington College archival ensemble recordings including “Cartoon Music.”`,linerNotes:`At Bennington College (class of 2006), Westbrook served as Music SEPC co-organizer and performed trombone on multi-section chamber/jazz works like the 11-section “Cartoon Music” suite before bringing his collaborative practice to Brooklyn’s improvised music and dance communities.`,links:[{label:`KWJ Trio Background`,href:`https://kwjtrio.com/`}]}],Va=Ba.flatMap(e=>e.audioClips??[]),Ha=[{label:`music.kwjtrio.com`,href:`https://music.kwjtrio.com`},{label:`kwjtrio.com`,href:`https://kwjtrio.com/`},{label:`The Big Fatt — Belly Full of Brains`,href:`https://thebigfatt.bandcamp.com/album/belly-full-of-brains`},{label:`transparency kestra`,href:`https://www.transparencykestra.org/performances/`},{label:`SOUNDWRDS (Arteidolia)`,href:`https://www.arteidolia.com/soundwrds/`},{label:`Creative Music Studio`,href:`https://creativemusic.org/programs/improvisers-orchestra/`}],Ua=class extends k{constructor(...e){super(...e),this.mute=`open-bell`,this.pedal=`bypass`,this.slidePosition=1,this.slideNoteLabel=`1st · B♭2 (116.5 Hz)`,this.synthPlaying=!1,this.slideFocused=!1}static{this.properties={mute:{type:String,reflect:!0},pedal:{type:String,reflect:!0},slidePosition:{type:Number,attribute:`slide-position`},slideNoteLabel:{type:String,attribute:`slide-note-label`},synthPlaying:{type:Boolean,attribute:`synth-playing`},slideFocused:{type:Boolean,state:!0}}}static{this.styles=D`
     :host {
       display: block;
     }
@@ -2543,7 +2543,7 @@
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
       gap: var(--en-space-4, 1rem);
-      align-items: end;
+      align-items: center;
     }
 
     @media (max-width: 640px) {
@@ -2553,13 +2553,245 @@
       }
     }
 
+    .trombone-control {
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    .slide-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .slide-heading {
+      font-family: var(--en-font-heading-small-family);
+      font-size: 0.875rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--en-color-text);
+    }
+
     .slide-meta {
       font-family: var(--en-font-code-family, ui-monospace, monospace);
-      font-size: 0.75rem;
-      color: var(--en-color-text-muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--en-color-action-text);
       font-variant-numeric: tabular-nums;
     }
-  `}get activeMute(){return Ra.find(e=>e.id===this.mute)??Ra[0]}get activePedal(){return za.find(e=>e.id===this.pedal)??za[0]}handleMuteChange(e){let t=e,n=t.detail?.proposed??t.detail?.value??e.target.value;n&&n!==this.mute&&(this.mute=n,this.dispatchEvent(new CustomEvent(`wj-mute-change`,{detail:{mute:n},bubbles:!0,composed:!0})))}handlePedalChange(e){let t=e,n=t.detail?.proposed??t.detail?.value??e.target.value;n&&n!==this.pedal&&(this.pedal=n,this.dispatchEvent(new CustomEvent(`wj-pedal-change`,{detail:{pedal:n},bubbles:!0,composed:!0})))}handleSlideInput(e){let t=e.target,n=e,r=Number(n.detail?.proposed??n.detail?.value??t.value??this.slidePosition);Number.isNaN(r)||(this.slidePosition=r,this.dispatchEvent(new CustomEvent(`wj-slide-change`,{detail:{position:r},bubbles:!0,composed:!0})))}handleTestTone(){this.dispatchEvent(new CustomEvent(`wj-play-synth`,{detail:{mute:this.mute,pedal:this.pedal,slidePosition:this.slidePosition},bubbles:!0,composed:!0}))}renderWavePath(e,t){if(t===`particle-1`)return{main:`M 4 28 L 22 10 L 30 46 L 44 28 L 66 12 L 74 44 L 96 28 L 122 10 L 130 46 L 154 28 L 180 12 L 194 44 L 222 28 L 248 10 L 260 46 L 288 28 L 316 12 L 332 44 L 364 28 L 396 28`,echo:`M 16 28 L 34 15 L 42 41 L 56 28 L 78 16 L 86 40 L 108 28 L 134 15 L 142 41 L 166 28 L 192 16 L 206 40 L 234 28 L 260 15 L 272 41 L 300 28 L 328 16 L 344 40 L 376 28 L 396 28`};if(t===`boss-me-50`)return{main:`M 4 28 L 20 10 L 54 10 L 62 46 L 96 46 L 104 10 L 142 10 L 150 46 L 188 46 L 196 10 L 234 10 L 242 46 L 280 46 L 288 10 L 326 10 L 334 46 L 372 46 L 382 28 L 396 28`,echo:`M 18 28 L 34 14 L 68 14 L 76 42 L 110 42 L 118 14 L 156 14 L 164 42 L 202 42 L 210 14 L 248 14 L 256 42 L 294 42 L 302 14 L 340 14 L 348 42 L 386 42 L 396 28`};switch(e){case`harmon`:return{main:`M 4 28 L 28 24 L 44 33 L 64 14 L 82 40 L 102 18 L 122 36 L 144 12 L 166 42 L 188 20 L 210 35 L 232 15 L 254 39 L 276 22 L 298 32 L 320 19 L 344 34 L 368 24 L 396 28`};case`plunger`:return{main:`M 4 28 C 28 6, 48 6, 72 28 C 96 50, 118 48, 144 28 C 170 8, 196 10, 224 28 C 252 46, 278 46, 308 28 C 336 12, 364 14, 396 28`,echo:`M 4 28 C 34 14, 54 14, 78 28 C 102 42, 124 42, 150 28 C 176 14, 202 16, 230 28 C 258 40, 284 40, 314 28 C 342 18, 368 20, 396 28`};case`cd-r`:return{main:`M 4 28 Q 20 12, 36 28 T 68 28 Q 84 44, 100 28 T 132 28 Q 148 10, 164 28 T 196 28 Q 212 46, 228 28 T 260 28 Q 276 12, 292 28 T 324 28 Q 340 44, 356 28 T 396 28`,echo:`M 10 28 Q 26 18, 42 28 T 74 28 Q 90 38, 106 28 T 138 28 Q 154 18, 170 28 T 202 28 Q 218 38, 234 28 T 266 28 Q 282 18, 298 28 T 330 28 Q 346 38, 362 28 T 396 28`};case`chicago-stinger`:return{main:`M 4 28 L 34 12 L 50 44 L 84 12 L 100 44 L 134 12 L 150 44 L 184 12 L 200 44 L 234 12 L 250 44 L 284 12 L 300 44 L 334 12 L 350 44 L 384 18 L 396 28`};default:return{main:`M 4 28 Q 36 8, 68 28 T 132 28 T 196 28 T 260 28 T 324 28 T 396 28`}}}render(){let e=this.activeMute,t=this.activePedal,n=this.renderWavePath(e.id,t.id);return _`
+
+    .trombone-stage {
+      position: relative;
+      background: var(--en-color-surface-subtle);
+      border: 1px solid var(--en-color-line);
+      padding: 0.4rem 0.5rem 0.35rem;
+      overflow: hidden;
+    }
+
+    .trombone-svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      overflow: visible;
+    }
+
+    .tb-tube {
+      fill: none;
+      stroke: var(--en-color-text);
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .tb-inner-stocking {
+      fill: none;
+      stroke: var(--en-color-text-muted);
+      stroke-width: 2.5;
+      stroke-linecap: round;
+      opacity: 0.65;
+    }
+
+    .tb-bell {
+      fill: var(--en-color-text);
+      stroke: var(--en-color-text);
+      stroke-width: 1.5;
+      stroke-linejoin: round;
+    }
+
+    .tb-bell-rim {
+      stroke: var(--en-color-action);
+      stroke-width: 3;
+      stroke-linecap: round;
+    }
+
+    .tb-counterweight {
+      fill: var(--en-color-surface);
+      stroke: var(--en-color-text);
+      stroke-width: 2;
+    }
+
+    .tb-counterweight-dot {
+      fill: var(--en-color-action);
+    }
+
+    .tb-mute {
+      fill: var(--en-color-action);
+      stroke: var(--en-color-text);
+      stroke-width: 1.5;
+      stroke-linejoin: round;
+    }
+
+    .tb-mute-accent {
+      fill: var(--en-color-surface);
+    }
+
+    .tb-sound-arc {
+      fill: none;
+      stroke: var(--en-color-action);
+      stroke-width: 2;
+      stroke-linecap: round;
+      opacity: 0.85;
+    }
+
+    .tb-outer-slide {
+      will-change: transform;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .tb-outer-slide {
+        transition: transform 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+    }
+
+    .tb-brace-handle {
+      fill: var(--en-color-action);
+      stroke: var(--en-color-text);
+      stroke-width: 1.75;
+    }
+
+    .tb-brace-grip {
+      stroke: var(--en-color-on-action);
+      stroke-width: 1.5;
+      stroke-linecap: round;
+    }
+
+    .tb-brace-focus {
+      fill: none;
+      stroke: var(--en-color-action);
+      stroke-width: 2.25;
+      stroke-dasharray: 4 3;
+    }
+
+    .tb-water-key {
+      fill: none;
+      stroke: var(--en-color-text);
+      stroke-width: 1.75;
+      stroke-linecap: round;
+    }
+
+    .tb-tick {
+      stroke: var(--en-color-line);
+      stroke-width: 1.5;
+    }
+
+    .tb-tick[data-active='true'] {
+      stroke: var(--en-color-action);
+      stroke-width: 2.5;
+    }
+
+    .tb-pos-label {
+      font-family: var(--en-font-code-family, ui-monospace, monospace);
+      font-size: 10px;
+      font-weight: 700;
+      fill: var(--en-color-text-muted);
+      text-anchor: middle;
+    }
+
+    .tb-pos-label[data-active='true'] {
+      fill: var(--en-color-action-text);
+      font-size: 11px;
+    }
+
+    .trombone-slider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 20%;
+      width: 45%;
+      z-index: 2;
+    }
+
+    .trombone-slider::part(field) {
+      display: block;
+      height: 100%;
+      width: 100%;
+      gap: 0;
+      margin: 0;
+      padding: 0;
+    }
+
+    .trombone-slider::part(label),
+    .trombone-slider .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .trombone-slider::part(row) {
+      display: block;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    .trombone-slider::part(control) {
+      display: block;
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+      opacity: 0;
+      cursor: ew-resize;
+    }
+
+    .trombone-slider::part(control):active {
+      cursor: grabbing;
+    }
+  `}get activeMute(){return Ra.find(e=>e.id===this.mute)??Ra[0]}get activePedal(){return za.find(e=>e.id===this.pedal)??za[0]}handleMuteChange(e){let t=e,n=t.detail?.proposed??t.detail?.value??e.target.value;n&&n!==this.mute&&(this.mute=n,this.dispatchEvent(new CustomEvent(`wj-mute-change`,{detail:{mute:n},bubbles:!0,composed:!0})))}handlePedalChange(e){let t=e,n=t.detail?.proposed??t.detail?.value??e.target.value;n&&n!==this.pedal&&(this.pedal=n,this.dispatchEvent(new CustomEvent(`wj-pedal-change`,{detail:{pedal:n},bubbles:!0,composed:!0})))}handleSlideInput(e){let t=e.target,n=e,r=Number(n.detail?.proposed??n.detail?.value??t.value??this.slidePosition);Number.isNaN(r)||(this.slidePosition=r,this.dispatchEvent(new CustomEvent(`wj-slide-change`,{detail:{position:r},bubbles:!0,composed:!0})))}handleTestTone(){this.dispatchEvent(new CustomEvent(`wj-play-synth`,{detail:{mute:this.mute,pedal:this.pedal,slidePosition:this.slidePosition},bubbles:!0,composed:!0}))}renderWavePath(e,t){if(t===`particle-1`)return{main:`M 4 28 L 22 10 L 30 46 L 44 28 L 66 12 L 74 44 L 96 28 L 122 10 L 130 46 L 154 28 L 180 12 L 194 44 L 222 28 L 248 10 L 260 46 L 288 28 L 316 12 L 332 44 L 364 28 L 396 28`,echo:`M 16 28 L 34 15 L 42 41 L 56 28 L 78 16 L 86 40 L 108 28 L 134 15 L 142 41 L 166 28 L 192 16 L 206 40 L 234 28 L 260 15 L 272 41 L 300 28 L 328 16 L 344 40 L 376 28 L 396 28`};if(t===`boss-me-50`)return{main:`M 4 28 L 20 10 L 54 10 L 62 46 L 96 46 L 104 10 L 142 10 L 150 46 L 188 46 L 196 10 L 234 10 L 242 46 L 280 46 L 288 10 L 326 10 L 334 46 L 372 46 L 382 28 L 396 28`,echo:`M 18 28 L 34 14 L 68 14 L 76 42 L 110 42 L 118 14 L 156 14 L 164 42 L 202 42 L 210 14 L 248 14 L 256 42 L 294 42 L 302 14 L 340 14 L 348 42 L 386 42 L 396 28`};switch(e){case`harmon`:return{main:`M 4 28 L 28 24 L 44 33 L 64 14 L 82 40 L 102 18 L 122 36 L 144 12 L 166 42 L 188 20 L 210 35 L 232 15 L 254 39 L 276 22 L 298 32 L 320 19 L 344 34 L 368 24 L 396 28`};case`plunger`:return{main:`M 4 28 C 28 6, 48 6, 72 28 C 96 50, 118 48, 144 28 C 170 8, 196 10, 224 28 C 252 46, 278 46, 308 28 C 336 12, 364 14, 396 28`,echo:`M 4 28 C 34 14, 54 14, 78 28 C 102 42, 124 42, 150 28 C 176 14, 202 16, 230 28 C 258 40, 284 40, 314 28 C 342 18, 368 20, 396 28`};case`cd-r`:return{main:`M 4 28 Q 20 12, 36 28 T 68 28 Q 84 44, 100 28 T 132 28 Q 148 10, 164 28 T 196 28 Q 212 46, 228 28 T 260 28 Q 276 12, 292 28 T 324 28 Q 340 44, 356 28 T 396 28`,echo:`M 10 28 Q 26 18, 42 28 T 74 28 Q 90 38, 106 28 T 138 28 Q 154 18, 170 28 T 202 28 Q 218 38, 234 28 T 266 28 Q 282 18, 298 28 T 330 28 Q 346 38, 362 28 T 396 28`};case`chicago-stinger`:return{main:`M 4 28 L 34 12 L 50 44 L 84 12 L 100 44 L 134 12 L 150 44 L 184 12 L 200 44 L 234 12 L 250 44 L 284 12 L 300 44 L 334 12 L 350 44 L 384 18 L 396 28`};default:return{main:`M 4 28 Q 36 8, 68 28 T 132 28 T 196 28 T 260 28 T 324 28 T 396 28`}}}renderBellMute(e){switch(e){case`harmon`:return v`
+          <g class="tb-bell-mute" data-mute="harmon">
+            <path class="tb-mute" d="M 196 24 C 210 18, 226 20, 232 28 L 232 36 C 226 44, 210 46, 196 40 Z"></path>
+            <rect class="tb-mute" x="232" y="29" width="12" height="6"></rect>
+          </g>
+        `;case`plunger`:return v`
+          <g class="tb-bell-mute" data-mute="plunger">
+            <path class="tb-mute" d="M 213 12 C 228 12, 235 20, 235 32 C 235 44, 228 52, 213 52 Z"></path>
+            <line class="tb-tube" x1="213" y1="12" x2="213" y2="52" stroke-width="2.5"></line>
+          </g>
+        `;case`cd-r`:return v`
+          <g class="tb-bell-mute" data-mute="cd-r" transform="rotate(-11 218 32)">
+            <ellipse class="tb-mute" cx="218" cy="32" rx="6.5" ry="22"></ellipse>
+            <ellipse class="tb-mute-accent" cx="218" cy="32" rx="2.2" ry="6"></ellipse>
+          </g>
+        `;case`chicago-stinger`:return v`
+          <g class="tb-bell-mute" data-mute="chicago-stinger">
+            <path class="tb-mute" d="M 192 21 L 244 27 L 244 37 L 192 43 Z"></path>
+            <line class="tb-tube" x1="204" y1="22.5" x2="204" y2="41.5" stroke-width="2"></line>
+          </g>
+        `;default:return this.synthPlaying?v`
+              <g class="tb-bell-mute" data-mute="open-bell">
+                <path class="tb-sound-arc" d="M 216 20 A 16 16 0 0 1 216 44"></path>
+                <path class="tb-sound-arc" d="M 224 14 A 24 24 0 0 1 224 50"></path>
+              </g>
+            `:v``}}render(){let e=this.activeMute,t=this.activePedal,n=this.renderWavePath(e.id,t.id),r=Math.min(7,Math.max(1,Math.round(this.slidePosition))),i=(r-1)*45;return _`
       <section
         class="chassis"
         aria-label="Interactive King 2B mute and pedal signal chain"
@@ -2607,7 +2839,7 @@
 
         <div class="scope" data-playing=${this.synthPlaying?`true`:`false`}>
           <svg viewBox="0 0 400 56" preserveAspectRatio="none" aria-hidden="true">
-            ${n.echo?_`<path class="wave-echo" d=${n.echo}></path>`:``}
+            ${n.echo?v`<path class="wave-echo" d=${n.echo}></path>`:``}
             <path class="wave-main" d=${n.main}></path>
           </svg>
           <div class="readout">
@@ -2617,20 +2849,111 @@
         </div>
 
         <div class="controls-row">
-          <div>
-            <en-slider
-              label="Slide Position"
-              min="1"
-              max="7"
-              step="1"
-              .value=${this.slidePosition}
-              value-text=${this.slideNoteLabel}
-              @en-input=${this.handleSlideInput}
-              @en-change=${this.handleSlideInput}
-            >
-              <span slot="label">Slide Position</span>
-              <span slot="description" class="slide-meta">${this.slideNoteLabel}</span>
-            </en-slider>
+          <div class="trombone-control">
+            <div class="slide-header" aria-hidden="true">
+              <span class="slide-heading">Slide Position</span>
+              <span class="slide-meta">${this.slideNoteLabel}</span>
+            </div>
+
+            <div class="trombone-stage" data-position=${r}>
+              <svg class="trombone-svg" viewBox="0 0 600 116" aria-hidden="true">
+                <!-- Tuning slide U-bow & King 2B counterweight -->
+                <path
+                  class="tb-tube"
+                  stroke-width="4.5"
+                  d="M 136 32 L 32 32 A 11 11 0 0 0 32 54 L 115 54 L 115 68"
+                ></path>
+                <circle class="tb-counterweight" cx="46" cy="43" r="9.5"></circle>
+                <circle class="tb-counterweight-dot" cx="46" cy="43" r="3"></circle>
+                <!-- Bell section brace -->
+                <line class="tb-tube" stroke-width="3" x1="102" y1="32" x2="102" y2="54"></line>
+
+                <!-- Flared King 2B Bell -->
+                <path
+                  class="tb-bell"
+                  d="M 134 28 C 166 28, 188 18, 205 8 L 208 8 L 208 56 L 205 56 C 188 46, 166 36, 134 36 Z"
+                ></path>
+                <line class="tb-bell-rim" x1="208" y1="7" x2="208" y2="57"></line>
+
+                <!-- Active Bell Mute -->
+                ${this.renderBellMute(e.id)}
+
+                <!-- Mouthpiece (Giddings Chubasco) -->
+                <path
+                  class="tb-tube"
+                  stroke-width="3.5"
+                  d="M 115 84 L 78 84"
+                ></path>
+                <path
+                  class="tb-bell"
+                  d="M 78 80 L 68 76 L 68 92 L 78 88 Z"
+                ></path>
+
+                <!-- Stationary inner slide stockings -->
+                <line class="tb-inner-stocking" x1="115" y1="68" x2="398" y2="68"></line>
+                <line class="tb-inner-stocking" x1="115" y1="84" x2="398" y2="84"></line>
+                <line class="tb-tube" stroke-width="3.5" x1="115" y1="64" x2="115" y2="88"></line>
+
+                <!-- Telescoping outer handslide -->
+                <g
+                  class="tb-outer-slide"
+                  data-offset=${i}
+                  style=${`transform: translateX(${i}px);`}
+                >
+                  <path
+                    class="tb-tube"
+                    stroke-width="5.5"
+                    d="M 120 68 L 306 68 A 8 8 0 0 1 306 84 L 120 84"
+                  ></path>
+                  <!-- Water key (spit valve) -->
+                  <path class="tb-water-key" d="M 302 87 L 316 92"></path>
+                  <!-- Interactive outer slide hand-brace -->
+                  ${this.slideFocused?v`<rect class="tb-brace-focus" x="108" y="55" width="24" height="42"></rect>`:``}
+                  <rect class="tb-brace-handle" x="113" y="60" width="14" height="32"></rect>
+                  <line class="tb-brace-grip" x1="117.5" y1="66" x2="117.5" y2="86"></line>
+                  <line class="tb-brace-grip" x1="122.5" y1="66" x2="122.5" y2="86"></line>
+                </g>
+
+                <!-- 1-7 Slide Position Ticks (3rd position aligns directly with the bell rim) -->
+                <g class="tb-ticks">
+                  ${[1,2,3,4,5,6,7].map(e=>{let t=120+(e-1)*45,n=e===r;return v`
+                      <line
+                        class="tb-tick"
+                        data-active=${n?`true`:`false`}
+                        x1=${t}
+                        y1="95"
+                        x2=${t}
+                        y2="100"
+                      ></line>
+                      <text
+                        class="tb-pos-label"
+                        data-active=${n?`true`:`false`}
+                        x=${t}
+                        y="112"
+                      >
+                        ${e}
+                      </text>
+                    `})}
+                </g>
+              </svg>
+
+              <en-slider
+                class="trombone-slider"
+                label="Slide Position"
+                min="1"
+                max="7"
+                step="1"
+                .value=${this.slidePosition}
+                value-text=${this.slideNoteLabel}
+                @en-input=${this.handleSlideInput}
+                @en-change=${this.handleSlideInput}
+                @focusin=${()=>{this.slideFocused=!0}}
+                @focusout=${()=>{this.slideFocused=!1}}
+              >
+                <span slot="label">Slide Position</span>
+                <span slot="description" class="sr-only">${this.slideNoteLabel}</span>
+              </en-slider>
+            </div>
           </div>
           <en-button
             variant=${t.overdrive?`danger`:`primary`}
