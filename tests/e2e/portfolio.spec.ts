@@ -80,8 +80,10 @@ test.describe('Westbrook Johnson Blue Note artist portfolio', () => {
     const darkResults = await new AxeBuilder({ page }).analyze();
     expect(darkResults.violations).toEqual([]);
 
-    // Mobile viewport check: wj-now-playing stays compact at 70px height
+    // Mobile viewport check: .site-header <= 120px and wj-now-playing === 70px
     await page.setViewportSize({ width: 375, height: 812 });
+    const headerBox = await page.locator('header.site-header').boundingBox();
+    expect(headerBox?.height).toBeLessThanOrEqual(120);
     const barBox = await page.locator('wj-now-playing aside.bar').boundingBox();
     expect(barBox?.height).toBeCloseTo(70, 0);
   });

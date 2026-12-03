@@ -7,6 +7,7 @@ export class WjLinerSheet extends LitElement {
     works: { attribute: false },
     selectedWork: { attribute: false },
     audioSnap: { attribute: false },
+    colorScheme: { type: String },
     activeBandcampAlbumId: { type: String, state: true },
   };
 
@@ -19,6 +20,7 @@ export class WjLinerSheet extends LitElement {
     duration: 0,
     error: '',
   };
+  public colorScheme: 'light' | 'dark' = 'light';
 
   private activeBandcampAlbumId = '';
 
@@ -502,7 +504,7 @@ export class WjLinerSheet extends LitElement {
                               <iframe
                                 class="bandcamp-frame"
                                 title=${work.bandcamp.title}
-                                src="https://bandcamp.com/EmbeddedPlayer/album=${work.bandcamp.albumId}/size=large/bgcol=f7f3ea/linkcol=bc2209/tracklist=false/artwork=small/transparent=true/"
+                                src="https://bandcamp.com/EmbeddedPlayer/album=${work.bandcamp.albumId}/size=large/bgcol=${this.colorScheme === 'dark' ? '15171c' : 'fcf9f3'}/linkcol=${this.colorScheme === 'dark' ? 'ff6347' : 'bc2209'}/tracklist=false/artwork=small/transparent=true/"
                                 seamless
                                 loading="lazy"
                               >

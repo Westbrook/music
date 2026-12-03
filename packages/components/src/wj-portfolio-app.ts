@@ -114,6 +114,33 @@ export class WjPortfolioApp extends LitElement {
       gap: var(--en-space-4, 1rem);
     }
 
+    @media (max-width: 720px) {
+      .header-inner {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        align-items: center;
+        column-gap: 0.75rem;
+        row-gap: 0.45rem;
+        padding-block: 0.5rem 0.45rem;
+      }
+
+      .nav-links {
+        grid-column: 1 / -1;
+        order: 3;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        white-space: nowrap;
+        gap: 1rem;
+        padding-top: 0.45rem;
+        border-top: 1px solid var(--en-color-line);
+      }
+
+      .nav-links::-webkit-scrollbar {
+        display: none;
+      }
+    }
+
     .appearance-control {
       position: relative;
     }
@@ -1033,6 +1060,12 @@ export class WjPortfolioApp extends LitElement {
             .works=${filteredWorks}
             .selectedWork=${selectedWork}
             .audioSnap=${audioSnap}
+            .colorScheme=${appearance === 'dark' ||
+            (appearance === 'auto' &&
+              typeof window !== 'undefined' &&
+              window.matchMedia('(prefers-color-scheme: dark)').matches)
+              ? 'dark'
+              : 'light'}
             @wj-select-work=${this.handleSelectWork}
             @wj-play-clip=${this.handlePlayClip}
             @wj-bandcamp-activate=${() => this.audio.stop()}
