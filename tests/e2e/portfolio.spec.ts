@@ -2,12 +2,14 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 
 test.describe('Westbrook Johnson Blue Note artist portfolio', () => {
-  test('renders hardware rig, soundcheck bench, liner sheet with Bandcamp & direct MP3s, and anchor navigation', async ({
+  test('renders hardware rig, soundcheck bench, chronological liner sheet with Three Roads Band, Bandcamp & direct MP3s', async ({
     page,
   }) => {
     await page.goto('/');
 
     await expect(page.getByRole('heading', { level: 1, name: /Westbrook\s+Johnson/i })).toBeVisible();
+    await expect(page.getByText('TONE BY TONE!', { exact: true })).toBeVisible();
+
     const rig = page.locator('#rig');
     await expect(rig.getByText('King 2B', { exact: true })).toBeVisible();
     await expect(rig.getByText('Giddings Chubasco Small Bore with Dragon’s Breath')).toBeVisible();
@@ -32,11 +34,22 @@ test.describe('Westbrook Johnson Blue Note artist portfolio', () => {
     const nowPlaying = page.locator('wj-now-playing');
     await expect(nowPlaying.getByText('King 2B Test Tone')).toBeVisible();
 
-    // LP Back-Cover Split Sheet: starts on 01 KWJ Trio with origin album art & Bandcamp embed trigger
+    // Chronological LP Back-Cover Split Sheet: starts on 01 SOUNDWRDS (2026)
     const linerSheet = page.locator('wj-liner-sheet');
     await expect(
-      linerSheet.getByRole('heading', { level: 3, name: 'Can We Go Back Where We Began?' }),
+      linerSheet.getByRole('heading', { level: 3, name: 'SOUNDWRDS' }),
     ).toBeVisible();
+
+    // 04 NYSWU Ibeam Trombone Festival 2010 — The Three Roads Band with full personnel
+    await linerSheet.getByRole('button', { name: /NYSWU Ibeam Trombone Festival 2010/i }).click();
+    await expect(linerSheet.getByText('The Three Roads Band').first()).toBeVisible();
+    const personnel = linerSheet.locator('.personnel-bar');
+    await expect(personnel).toContainText('Alex Vallejo');
+    await expect(personnel).toContainText('Jesse Bartlett-Webber');
+    await expect(personnel).toContainText('John Welsh');
+
+    // 05 Can We Go Back Where We Began? -> origin album art & Bandcamp embed trigger
+    await linerSheet.getByRole('button', { name: /Can We Go Back Where We Began/i }).click();
     await expect(linerSheet.locator('img').first()).toHaveAttribute(
       'src',
       'https://kwjtrio.com/canwegobackwherewebegan.jpg',
@@ -44,19 +57,13 @@ test.describe('Westbrook Johnson Blue Note artist portfolio', () => {
     await linerSheet.getByRole('button', { name: /Load Bandcamp Player/i }).click();
     await expect(linerSheet.locator('iframe.bandcamp-frame')).toBeVisible();
 
-    // Switch to 07 Super Happy Fun Land -> typographic plate (no img) + 11 direct playable kwjtrio.com MP3s
+    // 11 Super Happy Fun Land -> typographic plate + 11 direct playable kwjtrio.com MP3s
     await linerSheet.getByRole('button', { name: /Live at Super Happy Fun Land/i }).click();
     await expect(linerSheet.locator('.typo-plate')).toBeVisible();
     await expect(linerSheet.locator('wj-audio-clip')).toHaveCount(11);
-
-    // Switch to 08 Live at Freddy's Backroom (from music.kwjtrio.com)
-    await linerSheet.getByRole('button', { name: /Live at Freddy’s Backroom/i }).click();
-    await expect(
-      linerSheet.getByRole('heading', { level: 3, name: 'Live at Freddy’s Backroom' }),
-    ).toBeVisible();
   });
 
-  test('toggles appearance behind header button, stays 70px on mobile now-playing, and passes axe audit', async ({
+  test('toggles appearance behind header button, full-width mobile nav-links, 70px mobile player, and passes axe audit', async ({
     page,
   }) => {
     await page.goto('/');
@@ -80,10 +87,12 @@ test.describe('Westbrook Johnson Blue Note artist portfolio', () => {
     const darkResults = await new AxeBuilder({ page }).analyze();
     expect(darkResults.violations).toEqual([]);
 
-    // Mobile viewport check: .site-header <= 120px and wj-now-playing === 70px
+    // Mobile viewport check: .site-header <= 120px, .nav-links full 375px width, wj-now-playing === 70px
     await page.setViewportSize({ width: 375, height: 812 });
     const headerBox = await page.locator('header.site-header').boundingBox();
     expect(headerBox?.height).toBeLessThanOrEqual(120);
+    const navBox = await page.locator('header nav.nav-links').boundingBox();
+    expect(navBox?.width).toBeCloseTo(375, 0);
     const barBox = await page.locator('wj-now-playing aside.bar').boundingBox();
     expect(barBox?.height).toBeCloseTo(70, 0);
   });

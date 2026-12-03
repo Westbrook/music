@@ -8,7 +8,6 @@ import {
   type AudioClipRef,
   type MuteId,
   type PedalId,
-  type WorkCategory,
 } from './data/catalog.js';
 import {
   createAudioManager,
@@ -22,14 +21,6 @@ import {
 } from './state/portfolio-state.js';
 
 const STORAGE_KEY = 'color-scheme';
-
-const CATEGORY_OPTIONS: readonly { value: WorkCategory; label: string }[] = [
-  { value: 'all', label: 'All Works' },
-  { value: 'albums', label: 'Albums' },
-  { value: 'solo', label: 'Solo & Notation' },
-  { value: 'ensembles', label: 'Ensembles' },
-  { value: 'live', label: 'Live Audio' },
-];
 
 export class WjPortfolioApp extends LitElement {
   private readonly store: PortfolioStore = createPortfolioStore();
@@ -112,6 +103,7 @@ export class WjPortfolioApp extends LitElement {
       flex-wrap: wrap;
       align-items: center;
       gap: var(--en-space-4, 1rem);
+      margin-inline-start: auto;
     }
 
     @media (max-width: 720px) {
@@ -127,6 +119,9 @@ export class WjPortfolioApp extends LitElement {
       .nav-links {
         grid-column: 1 / -1;
         order: 3;
+        margin-inline-start: calc(-1 * clamp(1rem, 3vw, 2.25rem));
+        margin-inline-end: calc(-1 * clamp(1rem, 3vw, 2.25rem));
+        padding-inline: clamp(1rem, 3vw, 2.25rem);
         flex-wrap: nowrap;
         overflow-x: auto;
         scrollbar-width: none;
@@ -349,7 +344,11 @@ export class WjPortfolioApp extends LitElement {
     }
 
     .wide-motto {
-      margin: 0;
+      width: min-content;
+      transform: rotate(-11deg);
+      transform-origin: center;
+      text-align: center;
+      margin: 0 auto;
       font-family: 'Syne', var(--en-font-heading-large-family);
       font-weight: 800;
       font-size: clamp(1.75rem, 4vw, 3rem);
@@ -776,13 +775,6 @@ export class WjPortfolioApp extends LitElement {
     this.requestUpdate();
   }
 
-  private handleCategoryChange(event: Event): void {
-    const raw = this.readChangeValue(event);
-    if (!raw) return;
-    this.store.activeCategory.set(raw as WorkCategory);
-    this.requestUpdate();
-  }
-
   private handleSelectWork(event: CustomEvent<{ workId: string }>): void {
     this.store.selectedWorkId.set(event.detail.workId);
     this.requestUpdate();
@@ -999,7 +991,7 @@ export class WjPortfolioApp extends LitElement {
           </div>
 
           <div class="hero-bottom-band">
-            <p class="wide-motto">‘TONE BY TONE!’</p>
+            <p class="wide-motto">TONE BY TONE!</p>
             <div class="hero-cta-col">
               <p class="hero-lead">
                 Deconstructing the trombone with traditional &amp; improvised mutes, guitar
@@ -1039,21 +1031,6 @@ export class WjPortfolioApp extends LitElement {
         <section id="listen" aria-labelledby="listen-heading">
           <div class="section-head">
             <h2 id="listen-heading">Recorded &amp; Live Works</h2>
-
-            <en-segmented-control
-              size="small"
-              label="Filter musical works"
-              .value=${this.store.activeCategory.get()}
-              @en-change=${this.handleCategoryChange}
-            >
-              ${CATEGORY_OPTIONS.map(
-                (opt) => html`
-                  <en-segmented-item value=${opt.value} label=${opt.label}>
-                    ${opt.label}
-                  </en-segmented-item>
-                `,
-              )}
-            </en-segmented-control>
           </div>
 
           <wj-liner-sheet

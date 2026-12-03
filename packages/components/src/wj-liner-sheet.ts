@@ -217,12 +217,14 @@ export class WjLinerSheet extends LitElement {
     .typo-plate {
       width: 100%;
       height: 100%;
-      background: var(--en-color-text);
-      color: var(--en-color-canvas);
+      background: var(--en-color-surface-subtle);
+      color: var(--en-color-text);
+      border-top: 6px solid var(--en-color-action);
       padding: 0.875rem;
       display: grid;
       align-content: space-between;
       position: relative;
+      box-sizing: border-box;
     }
 
     .typo-plate-num {
@@ -230,7 +232,7 @@ export class WjLinerSheet extends LitElement {
       font-weight: 800;
       font-size: 4.5rem;
       line-height: 0.82;
-      color: var(--en-color-action);
+      color: var(--en-color-action-text);
     }
 
     .typo-plate-label {

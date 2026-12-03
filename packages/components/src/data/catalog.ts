@@ -93,7 +93,7 @@ export const BIO_SIGNAL_BLOCKS = [
   {
     label: 'Ensembles',
     value:
-      'The Karl Walters Jr Trio · Patrick Brennan’s transparency kestra & SOUNDWRDS · Karl Berger’s CMS Improvisers Orchestra · The Big Fatt',
+      'The Karl Walters Jr Trio · The Three Roads Band · Patrick Brennan’s transparency kestra & SOUNDWRDS · Karl Berger’s CMS Improvisers Orchestra · The Big Fatt',
   },
 ] as const;
 
@@ -219,128 +219,28 @@ export const PEDAL_SPECS: readonly PedalSpec[] = [
 
 const SHFL_BASE = 'https://kwjtrio.com/music/Live%20at%20Super%20Happy%20Fun%20Land';
 
+// Ordered chronologically (newest to oldest)
 export const MUSICAL_WORKS: readonly MusicalWork[] = [
   {
-    id: 'kwj-can-we-go-back',
+    id: 'soundwrds-2026',
     catalogNo: '01',
-    title: 'Can We Go Back Where We Began?',
-    ensemble: 'The Karl Walters Jr Trio',
-    role: 'Leader · Composer · Trombone, Melodica, Electronics',
-    year: '2009',
-    categories: ['albums', 'ensembles'],
-    formatLabel: 'Studio Album',
-    summary:
-      'Debut studio album of original compositions balancing indie-jazz honesty with wide-open improvisation. Featured on NPR affiliate WGLT’s Jazz Next Podcast and The Independent Music Awards Spotlight.',
-    linerNotes:
-      'Recorded at The Buddy Project Studio with engineer Zach McNees and mastered by Ricardo Gutierrez. WGLT’s Jon Norton called the trio an artist “you need to know about” who have “crafted a sound all [their] own.”',
-    personnel:
-      'Westbrook Johnson (trombone, melodica, electronics) · Keegan Schelling (bass) · Matthew Ferry (drums, percussion, laptop)',
-    artwork: {
-      src: 'https://kwjtrio.com/canwegobackwherewebegan.jpg',
-      alt: 'Album cover for The Karl Walters Jr Trio — Can We Go Back Where We Began?',
-      tone: 'color',
-    },
-    bandcamp: {
-      albumId: '2497348196',
-      title: 'Can We Go Back Where We Began? by The Karl Walters Jr Trio',
-      href: 'https://music.kwjtrio.com/album/can-we-go-back-where-we-began',
-    },
-    tracks: [
-      'Fluxura',
-      'Believe',
-      'Cait’s Park - Urisaglo',
-      'Precipice of a Moment',
-      'Eternal Wait for What’s Next',
-      'Forget About',
-      'Wait Till You See',
-      'Thoughts On the End of Winter',
-      'Someday I’ll Travel',
-    ],
-    links: [
-      { label: 'Stream / Download (music.kwjtrio.com)', href: 'https://music.kwjtrio.com' },
-      { label: 'KWJ Trio Archive (kwjtrio.com)', href: 'https://kwjtrio.com/' },
-    ],
-  },
-  {
-    id: 'big-fatt-belly-full-of-brains',
-    catalogNo: '02',
-    title: 'Belly Full of Brains',
-    ensemble: 'The Big Fatt',
+    title: 'SOUNDWRDS',
+    ensemble: 'Patrick Brennan & Arteidolia Press',
     role: 'Trombone',
-    year: '2009',
-    categories: ['albums', 'ensembles'],
-    formatLabel: 'Album',
+    year: '2026',
+    categories: ['ensembles', 'live'],
+    formatLabel: 'Ensemble Performance',
     summary:
-      'Horn-driven collaborative release with Jesse Alejandro and The Big Fatt — raw groove, brass grit, and Brooklyn ensemble interplay.',
+      'Ensemble interfacing voice, musical sound, political essay, and poetry — performing “The Thing They Cannot Imagine is Us” and Randee Silv’s wordslab “Disarray.”',
     linerNotes:
-      'Westbrook’s trombone work alongside Jesse Alejandro and The Big Fatt, bringing muted textures and bold brass voicings to the band’s eclectic Brooklyn sound.',
-    artwork: {
-      src: 'https://f4.bcbits.com/img/a3860718405_10.jpg',
-      alt: 'Album cover for The Big Fatt — Belly Full of Brains',
-      tone: 'color',
-    },
-    bandcamp: {
-      albumId: '2312099851',
-      title: 'Belly Full of Brains by The Big Fatt',
-      href: 'https://thebigfatt.bandcamp.com/album/belly-full-of-brains',
-    },
-    tracks: [
-      'Subway Man',
-      'Birthday Wishes and Goodbye Kisses',
-      'Ivy’s Lullaby',
-      'Pretty Promises (#74-104)',
-      'Got Nothin',
-      'Baby Bird',
-      '11 Non Believers',
-      'One Plus One',
-      'Chicken Crazy',
-      'Wiretap That Ass',
-      'Baby Goodbye',
-      'To Love a Killer',
-    ],
-    links: [
-      {
-        label: 'Listen on Bandcamp',
-        href: 'https://thebigfatt.bandcamp.com/album/belly-full-of-brains',
-      },
-    ],
-  },
-  {
-    id: 'solo-trombone-2009',
-    catalogNo: '03',
-    title: 'Solo Trombone — July 21, 2009',
-    ensemble: 'Westbrook Johnson (Solo)',
-    role: 'Solo Trombone · Melodica · Composer',
-    year: '2009',
-    categories: ['solo', 'live'],
-    formatLabel: 'Solo Live Recording',
-    summary:
-      'Debut solo trombone performance at Freddy’s Backroom in Brooklyn, featuring free improvisation, Trio standards, and the premiere preview of “Three Roads Diverged.”',
-    linerNotes:
-      'Recorded live at Freddy’s Backroom, Brooklyn, NY. Highlights the premiere of “Three Roads Diverged,” conceptualized using Westbrook’s custom notation system that places equal weight on composition and improvisation in every note.',
-    artwork: {
-      src: 'https://kwjtrio.com/wj_400.jpg',
-      alt: 'Portrait of trombonist Westbrook Johnson',
-      tone: 'mono',
-    },
-    tracks: [
-      'They Were a Strange People',
-      'Three Roads',
-      'Melodica in Cm',
-      'No Tuplets into Free',
-      'Tantrumplets',
-      'Urisaglo',
-      'Them Notes',
-      'In Search of Something New',
-    ],
-    links: [
-      { label: 'Full Show ZIP (kwjtrio.com)', href: 'https://kwjtrio.com/SoloTrombone.zip' },
-      { label: 'Archive & Notes (kwjtrio.com)', href: 'https://kwjtrio.com/' },
-    ],
+      'Presented by Arteidolia Press at DADA in Ridgewood, Queens (June 2 & November 10, 2026), weaving trombone with voice, electronics, bassoon, guitar, and percussion.',
+    personnel:
+      'Westbrook Johnson (trombone) · Patrick Brennan (composition, conducting, sax, voice) · On Ka’a Davis (guitar) · Claire de Brunner (bassoon, voice) · Susan Hwang (voice) · Dafna Naphtali (voice, electronics) · Michael T.A. Thompson (percussion)',
+    links: [{ label: 'SOUNDWRDS at Arteidolia', href: 'https://www.arteidolia.com/soundwrds/' }],
   },
   {
     id: 'transparency-kestra',
-    catalogNo: '04',
+    catalogNo: '02',
     title: 'transparency kestra',
     ensemble: 'Patrick Brennan’s transparency kestra',
     role: 'Trombone',
@@ -396,25 +296,8 @@ export const MUSICAL_WORKS: readonly MusicalWork[] = [
     ],
   },
   {
-    id: 'soundwrds-2026',
-    catalogNo: '05',
-    title: 'SOUNDWRDS',
-    ensemble: 'Patrick Brennan & Arteidolia Press',
-    role: 'Trombone',
-    year: '2026',
-    categories: ['ensembles', 'live'],
-    formatLabel: 'Ensemble Performance',
-    summary:
-      'Ensemble interfacing voice, musical sound, political essay, and poetry — performing “The Thing They Cannot Imagine is Us” and Randee Silv’s wordslab “Disarray.”',
-    linerNotes:
-      'Presented by Arteidolia Press at DADA in Ridgewood, Queens (June 2 & November 10, 2026), weaving trombone with voice, electronics, bassoon, guitar, and percussion.',
-    personnel:
-      'Westbrook Johnson (trombone) · Patrick Brennan (composition, conducting, sax, voice) · On Ka’a Davis (guitar) · Claire de Brunner (bassoon, voice) · Susan Hwang (voice) · Dafna Naphtali (voice, electronics) · Michael T.A. Thompson (percussion)',
-    links: [{ label: 'SOUNDWRDS at Arteidolia', href: 'https://www.arteidolia.com/soundwrds/' }],
-  },
-  {
     id: 'cms-improvisers-orchestra',
-    catalogNo: '06',
+    catalogNo: '03',
     title: 'Improvisers Orchestra',
     ensemble: 'Karl Berger’s Creative Music Studio',
     role: 'Trombone',
@@ -438,12 +321,227 @@ export const MUSICAL_WORKS: readonly MusicalWork[] = [
     ],
   },
   {
-    id: 'kwj-super-happy-fun-land',
+    id: 'three-roads-nyswu-ibeam-2010',
+    catalogNo: '04',
+    title: 'NYSWU Ibeam Trombone Festival 2010',
+    ensemble: 'The Three Roads Band',
+    role: 'Trombone · Composition',
+    year: '2010',
+    categories: ['live', 'ensembles'],
+    formatLabel: 'Live Festival Recording',
+    summary:
+      'Live quartet performance by The Three Roads Band at the 2010 NYSWU Ibeam Trombone Festival in Brooklyn, presenting Westbrook’s compositions at the intersection of written structure and group improvisation.',
+    linerNotes:
+      'Recorded live at Ibeam Brooklyn for the 2010 NYSWU Trombone Festival, bringing together Westbrook Johnson’s trombone and compositions with John Welsh, Alex Vallejo, and Jesse Bartlett-Webber.',
+    personnel:
+      'Westbrook Johnson (trombone, composition) · John Welsh (guitar) · Alex Vallejo (bass) · Jesse Bartlett-Webber (drums)',
+    links: [
+      {
+        label: 'Listen on Bandcamp',
+        href: 'https://thekarlwaltersjrtrio.bandcamp.com/album/nyswu-ibeam-trombone-festival-2010',
+      },
+    ],
+  },
+  {
+    id: 'kwj-can-we-go-back',
+    catalogNo: '05',
+    title: 'Can We Go Back Where We Began?',
+    ensemble: 'The Karl Walters Jr Trio',
+    role: 'Leader · Composer · Trombone, Melodica, Electronics',
+    year: 'Oct 2009',
+    categories: ['albums', 'ensembles'],
+    formatLabel: 'Studio Album',
+    summary:
+      'Debut studio album of original compositions balancing indie-jazz honesty with wide-open improvisation. Featured on NPR affiliate WGLT’s Jazz Next Podcast and The Independent Music Awards Spotlight.',
+    linerNotes:
+      'Recorded at The Buddy Project Studio with engineer Zach McNees and mastered by Ricardo Gutierrez. WGLT’s Jon Norton called the trio an artist “you need to know about” who have “crafted a sound all [their] own.”',
+    personnel:
+      'Westbrook Johnson (trombone, melodica, electronics) · Keegan Schelling (bass) · Matthew Ferry (drums, percussion, laptop)',
+    artwork: {
+      src: 'https://kwjtrio.com/canwegobackwherewebegan.jpg',
+      alt: 'Album cover for The Karl Walters Jr Trio — Can We Go Back Where We Began?',
+      tone: 'color',
+    },
+    bandcamp: {
+      albumId: '2497348196',
+      title: 'Can We Go Back Where We Began? by The Karl Walters Jr Trio',
+      href: 'https://music.kwjtrio.com/album/can-we-go-back-where-we-began',
+    },
+    tracks: [
+      'Fluxura',
+      'Believe',
+      'Cait’s Park - Urisaglo',
+      'Precipice of a Moment',
+      'Eternal Wait for What’s Next',
+      'Forget About',
+      'Wait Till You See',
+      'Thoughts On the End of Winter',
+      'Someday I’ll Travel',
+    ],
+    links: [
+      { label: 'Stream / Download (music.kwjtrio.com)', href: 'https://music.kwjtrio.com' },
+      { label: 'KWJ Trio Archive (kwjtrio.com)', href: 'https://kwjtrio.com/' },
+    ],
+  },
+  {
+    id: 'big-fatt-belly-full-of-brains',
+    catalogNo: '06',
+    title: 'Belly Full of Brains',
+    ensemble: 'The Big Fatt',
+    role: 'Trombone',
+    year: 'Sep 2009',
+    categories: ['albums', 'ensembles'],
+    formatLabel: 'Album',
+    summary:
+      'Horn-driven collaborative release with Jesse Alejandro and The Big Fatt — raw groove, brass grit, and Brooklyn ensemble interplay.',
+    linerNotes:
+      'Westbrook’s trombone work alongside Jesse Alejandro and The Big Fatt, bringing muted textures and bold brass voicings to the band’s eclectic Brooklyn sound.',
+    artwork: {
+      src: 'https://f4.bcbits.com/img/a3860718405_10.jpg',
+      alt: 'Album cover for The Big Fatt — Belly Full of Brains',
+      tone: 'color',
+    },
+    bandcamp: {
+      albumId: '2312099851',
+      title: 'Belly Full of Brains by The Big Fatt',
+      href: 'https://thebigfatt.bandcamp.com/album/belly-full-of-brains',
+    },
+    tracks: [
+      'Subway Man',
+      'Birthday Wishes and Goodbye Kisses',
+      'Ivy’s Lullaby',
+      'Pretty Promises (#74-104)',
+      'Got Nothin',
+      'Baby Bird',
+      '11 Non Believers',
+      'One Plus One',
+      'Chicken Crazy',
+      'Wiretap That Ass',
+      'Baby Goodbye',
+      'To Love a Killer',
+    ],
+    links: [
+      {
+        label: 'Listen on Bandcamp',
+        href: 'https://thebigfatt.bandcamp.com/album/belly-full-of-brains',
+      },
+    ],
+  },
+  {
+    id: 'solo-trombone-2009',
     catalogNo: '07',
+    title: 'Solo Trombone — July 21, 2009',
+    ensemble: 'Westbrook Johnson (Solo)',
+    role: 'Solo Trombone · Melodica · Composer',
+    year: 'Jul 2009',
+    categories: ['solo', 'live'],
+    formatLabel: 'Solo Live Recording',
+    summary:
+      'Debut solo trombone performance at Freddy’s Backroom in Brooklyn, featuring free improvisation, Trio standards, and the premiere preview of “Three Roads Diverged.”',
+    linerNotes:
+      'Recorded live at Freddy’s Backroom, Brooklyn, NY. Highlights the premiere of “Three Roads Diverged,” conceptualized using Westbrook’s custom notation system that places equal weight on composition and improvisation in every note.',
+    artwork: {
+      src: 'https://kwjtrio.com/wj_400.jpg',
+      alt: 'Portrait of trombonist Westbrook Johnson',
+      tone: 'mono',
+    },
+    tracks: [
+      'They Were a Strange People',
+      'Three Roads',
+      'Melodica in Cm',
+      'No Tuplets into Free',
+      'Tantrumplets',
+      'Urisaglo',
+      'Them Notes',
+      'In Search of Something New',
+    ],
+    links: [
+      { label: 'Full Show ZIP (kwjtrio.com)', href: 'https://kwjtrio.com/SoloTrombone.zip' },
+      { label: 'Archive & Notes (kwjtrio.com)', href: 'https://kwjtrio.com/' },
+    ],
+  },
+  {
+    id: 'kwj-live-freddys-backroom',
+    catalogNo: '08',
+    title: 'Live at Freddy’s Backroom',
+    ensemble: 'The Karl Walters Jr Trio',
+    role: 'Leader · Composer · Trombone',
+    year: '2009',
+    categories: ['live', 'ensembles'],
+    formatLabel: 'Bandcamp Live Release',
+    summary:
+      'Brooklyn club set captured live at Freddy’s Backroom, featured on music.kwjtrio.com — stretching the Trio’s compositions into freewheeling room interplay.',
+    linerNotes:
+      'Recorded live at Freddy’s Backroom in Brooklyn, NY and released via The Karl Walters Jr Trio’s Bandcamp catalog (music.kwjtrio.com).',
+    bandcamp: {
+      albumId: '1331161635',
+      title: 'Live at Freddy’s Backroom by The Karl Walters Jr Trio',
+      href: 'https://music.kwjtrio.com/album/live-at-freddys-backroom',
+    },
+    links: [
+      {
+        label: 'Stream on music.kwjtrio.com',
+        href: 'https://music.kwjtrio.com/album/live-at-freddys-backroom',
+      },
+    ],
+  },
+  {
+    id: 'kwj-live-trash-bar',
+    catalogNo: '09',
+    title: 'Live at the Trash Bar (7-11-08)',
+    ensemble: 'The Karl Walters Jr Trio',
+    role: 'Leader · Composer · Trombone',
+    year: 'Jul 2008',
+    categories: ['live', 'ensembles'],
+    formatLabel: 'Bandcamp Live Release',
+    summary:
+      'High-energy Williamsburg live set from July 11, 2008 at the Trash Bar, featured on music.kwjtrio.com.',
+    linerNotes:
+      'Recorded live at the Trash Bar in Williamsburg, Brooklyn on July 11, 2008 — part of The Karl Walters Jr Trio’s Bandcamp live series.',
+    bandcamp: {
+      albumId: '1857676475',
+      title: 'Live at the Trash Bar (7-11-08) by The Karl Walters Jr Trio',
+      href: 'https://music.kwjtrio.com/album/live-at-the-trash-bar-7-11-08',
+    },
+    links: [
+      {
+        label: 'Stream on music.kwjtrio.com',
+        href: 'https://music.kwjtrio.com/album/live-at-the-trash-bar-7-11-08',
+      },
+    ],
+  },
+  {
+    id: 'kwj-live-parkside-lounge',
+    catalogNo: '10',
+    title: 'Live at the Parkside Lounge',
+    ensemble: 'The Karl Walters Jr Trio',
+    role: 'Leader · Composer · Trombone',
+    year: '2008',
+    categories: ['live', 'ensembles'],
+    formatLabel: 'Bandcamp Live Release',
+    summary:
+      'Lower East Side live recording from the Parkside Lounge, featured on music.kwjtrio.com.',
+    linerNotes:
+      'Captured live at the Parkside Lounge in Manhattan, showcasing the Trio’s tight compositional twists and spontaneous ensemble detours.',
+    bandcamp: {
+      albumId: '804011742',
+      title: 'Live at the Parkside Lounge by The Karl Walters Jr Trio',
+      href: 'https://music.kwjtrio.com/album/live-at-the-parkside-lounge',
+    },
+    links: [
+      {
+        label: 'Stream on music.kwjtrio.com',
+        href: 'https://music.kwjtrio.com/album/live-at-the-parkside-lounge',
+      },
+    ],
+  },
+  {
+    id: 'kwj-super-happy-fun-land',
+    catalogNo: '11',
     title: 'Live at Super Happy Fun Land (2-16-07)',
     ensemble: 'The Karl Walters Jr Trio',
     role: 'Leader · Composer · Trombone',
-    year: '2007',
+    year: 'Feb 2007',
     categories: ['live', 'ensembles'],
     formatLabel: 'Live Archive',
     summary:
@@ -543,83 +641,8 @@ export const MUSICAL_WORKS: readonly MusicalWork[] = [
     links: [{ label: 'Live Archive (kwjtrio.com)', href: 'https://kwjtrio.com/' }],
   },
   {
-    id: 'kwj-live-freddys-backroom',
-    catalogNo: '08',
-    title: 'Live at Freddy’s Backroom',
-    ensemble: 'The Karl Walters Jr Trio',
-    role: 'Leader · Composer · Trombone',
-    year: 'Live LP',
-    categories: ['live', 'ensembles'],
-    formatLabel: 'Bandcamp Live Release',
-    summary:
-      'Brooklyn club set captured live at Freddy’s Backroom, featured on music.kwjtrio.com — stretching the Trio’s compositions into freewheeling room interplay.',
-    linerNotes:
-      'Recorded live at Freddy’s Backroom in Brooklyn, NY and released via The Karl Walters Jr Trio’s Bandcamp catalog (music.kwjtrio.com).',
-    bandcamp: {
-      albumId: '1331161635',
-      title: 'Live at Freddy’s Backroom by The Karl Walters Jr Trio',
-      href: 'https://music.kwjtrio.com/album/live-at-freddys-backroom',
-    },
-    links: [
-      {
-        label: 'Stream on music.kwjtrio.com',
-        href: 'https://music.kwjtrio.com/album/live-at-freddys-backroom',
-      },
-    ],
-  },
-  {
-    id: 'kwj-live-parkside-lounge',
-    catalogNo: '09',
-    title: 'Live at the Parkside Lounge',
-    ensemble: 'The Karl Walters Jr Trio',
-    role: 'Leader · Composer · Trombone',
-    year: 'Live LP',
-    categories: ['live', 'ensembles'],
-    formatLabel: 'Bandcamp Live Release',
-    summary:
-      'Lower East Side live recording from the Parkside Lounge, featured on music.kwjtrio.com.',
-    linerNotes:
-      'Captured live at the Parkside Lounge in Manhattan, showcasing the Trio’s tight compositional twists and spontaneous ensemble detours.',
-    bandcamp: {
-      albumId: '804011742',
-      title: 'Live at the Parkside Lounge by The Karl Walters Jr Trio',
-      href: 'https://music.kwjtrio.com/album/live-at-the-parkside-lounge',
-    },
-    links: [
-      {
-        label: 'Stream on music.kwjtrio.com',
-        href: 'https://music.kwjtrio.com/album/live-at-the-parkside-lounge',
-      },
-    ],
-  },
-  {
-    id: 'kwj-live-trash-bar',
-    catalogNo: '10',
-    title: 'Live at the Trash Bar (7-11-08)',
-    ensemble: 'The Karl Walters Jr Trio',
-    role: 'Leader · Composer · Trombone',
-    year: '2008',
-    categories: ['live', 'ensembles'],
-    formatLabel: 'Bandcamp Live Release',
-    summary:
-      'High-energy Williamsburg live set from July 11, 2008 at the Trash Bar, featured on music.kwjtrio.com.',
-    linerNotes:
-      'Recorded live at the Trash Bar in Williamsburg, Brooklyn on July 11, 2008 — part of The Karl Walters Jr Trio’s Bandcamp live series.',
-    bandcamp: {
-      albumId: '1857676475',
-      title: 'Live at the Trash Bar (7-11-08) by The Karl Walters Jr Trio',
-      href: 'https://music.kwjtrio.com/album/live-at-the-trash-bar-7-11-08',
-    },
-    links: [
-      {
-        label: 'Stream on music.kwjtrio.com',
-        href: 'https://music.kwjtrio.com/album/live-at-the-trash-bar-7-11-08',
-      },
-    ],
-  },
-  {
     id: 'dance-and-bennington',
-    catalogNo: '11',
+    catalogNo: '12',
     title: 'Dance Improvisation & Bennington Archives',
     ensemble: 'Ava Heller & Matthew Ferry · Bennington Ensembles',
     role: 'Trombone · Compositional Improvisation',

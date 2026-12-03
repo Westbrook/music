@@ -69,7 +69,51 @@ export class WjSignalChain extends LitElement {
 
     .selectors {
       display: grid;
-      gap: var(--en-space-3, 0.75rem);
+      gap: var(--en-space-4, 1rem);
+    }
+
+    .selectors en-segmented-control::part(options) {
+      background: transparent;
+      border: none;
+      padding: 0.35rem 0.15rem;
+      gap: 0.5rem;
+      overflow: visible;
+    }
+
+    .selectors en-segmented-control::part(option) {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid var(--en-color-line);
+      color: var(--en-color-text);
+      font-family: var(--en-font-heading-small-family);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      transition:
+        background-color 150ms ease,
+        color 150ms ease,
+        border-color 150ms ease;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .selectors en-segmented-control::part(option) {
+        transition:
+          background-color 150ms ease,
+          color 150ms ease,
+          border-color 150ms ease,
+          rotate 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+          scale 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+    }
+
+    .selectors en-segmented-control::part(option-selected) {
+      background: var(--en-color-action);
+      color: var(--en-color-on-action);
+      border-bottom-color: var(--en-color-action);
+      rotate: -3deg;
+      scale: 1.05;
+      z-index: 1;
+      box-shadow: 3px 3px 0 var(--en-color-text);
     }
 
     .scope {
