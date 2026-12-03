@@ -21,6 +21,9 @@ export class TromboneSynth {
   private ctx: AudioContext | null = null;
   private activeStopTimer: number | null = null;
   private activeNodes: AudioNode[] = [];
+  private activeOsc1: OscillatorNode | null = null;
+  private activeOsc2: OscillatorNode | null = null;
+  private sustaining = false;
 
   private ensureContext(): AudioContext | null {
     if (typeof window === 'undefined') return null;
@@ -53,12 +56,51 @@ export class TromboneSynth {
       }
     }
     this.activeNodes = [];
+    this.activeOsc1 = null;
+    this.activeOsc2 = null;
+    this.sustaining = false;
+  }
+
+  public setSlidePosition(slidePosition: number): void {
+    if (!this.sustaining || !this.ctx || !this.activeOsc1 || !this.activeOsc2) return;
+    const idx = Math.min(7, Math.max(1, Math.round(slidePosition))) - 1;
+    const targetFreq = POSITION_FREQUENCIES[idx];
+    const now = this.ctx.currentTime;
+    try {
+      this.activeOsc1.frequency.cancelScheduledValues(now);
+      this.activeOsc1.frequency.setValueAtTime(this.activeOsc1.frequency.value, now);
+      this.activeOsc1.frequency.exponentialRampToValueAtTime(targetFreq, now + 0.065);
+
+      this.activeOsc2.frequency.cancelScheduledValues(now);
+      this.activeOsc2.frequency.setValueAtTime(this.activeOsc2.frequency.value, now);
+      this.activeOsc2.frequency.exponentialRampToValueAtTime(targetFreq * 2, now + 0.065);
+    } catch {
+      // Ignore scheduling race if oscillator stopped concurrently.
+    }
   }
 
   public playTestTone(
     mute: MuteId,
     pedal: PedalId,
     slidePosition: number,
+    onDone?: () => void,
+  ): boolean {
+    return this.startTone(mute, pedal, slidePosition, false, onDone);
+  }
+
+  public startSustainedTone(
+    mute: MuteId,
+    pedal: PedalId,
+    slidePosition: number,
+  ): boolean {
+    return this.startTone(mute, pedal, slidePosition, true);
+  }
+
+  private startTone(
+    mute: MuteId,
+    pedal: PedalId,
+    slidePosition: number,
+    sustain: boolean,
     onDone?: () => void,
   ): boolean {
     const ctx = this.ensureContext();
@@ -75,14 +117,18 @@ export class TromboneSynth {
     osc1.type = 'sawtooth';
     osc1.frequency.setValueAtTime(baseFreq * 0.96, now);
     osc1.frequency.exponentialRampToValueAtTime(baseFreq, now + 0.08);
-    osc1.frequency.setValueAtTime(baseFreq, now + 0.55);
-    osc1.frequency.exponentialRampToValueAtTime(baseFreq * 1.122, now + 0.78);
+    if (!sustain) {
+      osc1.frequency.setValueAtTime(baseFreq, now + 0.55);
+      osc1.frequency.exponentialRampToValueAtTime(baseFreq * 1.122, now + 0.78);
+    }
 
     const osc2 = ctx.createOscillator();
     osc2.type = 'triangle';
     osc2.frequency.setValueAtTime(baseFreq * 2, now);
-    osc2.frequency.setValueAtTime(baseFreq * 2, now + 0.55);
-    osc2.frequency.exponentialRampToValueAtTime(baseFreq * 2 * 1.122, now + 0.78);
+    if (!sustain) {
+      osc2.frequency.setValueAtTime(baseFreq * 2, now + 0.55);
+      osc2.frequency.exponentialRampToValueAtTime(baseFreq * 2 * 1.122, now + 0.78);
+    }
 
     const osc2Gain = ctx.createGain();
     osc2Gain.gain.setValueAtTime(0.35, now);
@@ -91,14 +137,20 @@ export class TromboneSynth {
     brassFilter.type = 'lowpass';
     brassFilter.frequency.setValueAtTime(340, now);
     brassFilter.frequency.exponentialRampToValueAtTime(1500, now + 0.14);
-    brassFilter.frequency.exponentialRampToValueAtTime(980, now + duration);
+    if (!sustain) {
+      brassFilter.frequency.exponentialRampToValueAtTime(980, now + duration);
+    } else {
+      brassFilter.frequency.exponentialRampToValueAtTime(1150, now + 0.35);
+    }
     brassFilter.Q.setValueAtTime(2.2, now);
 
     const env = ctx.createGain();
     env.gain.setValueAtTime(0.0001, now);
-    env.gain.linearRampToValueAtTime(0.26, now + 0.06);
-    env.gain.setValueAtTime(0.22, now + 0.65);
-    env.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+    env.gain.linearRampToValueAtTime(0.24, now + 0.06);
+    if (!sustain) {
+      env.gain.setValueAtTime(0.22, now + 0.65);
+      env.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+    }
 
     osc1.connect(brassFilter);
     osc2.connect(osc2Gain);
@@ -128,16 +180,28 @@ export class TromboneSynth {
       const wah = ctx.createBiquadFilter();
       wah.type = 'bandpass';
       wah.Q.setValueAtTime(3.2, now);
-      wah.frequency.setValueAtTime(380, now);
-      wah.frequency.exponentialRampToValueAtTime(1550, now + 0.24);
-      wah.frequency.exponentialRampToValueAtTime(420, now + 0.52);
-      wah.frequency.exponentialRampToValueAtTime(1400, now + 0.78);
+      if (sustain) {
+        wah.frequency.setValueAtTime(900, now);
+        const wahLfo = ctx.createOscillator();
+        wahLfo.type = 'sine';
+        wahLfo.frequency.setValueAtTime(1.4, now);
+        const wahDepth = ctx.createGain();
+        wahDepth.gain.setValueAtTime(480, now);
+        wahLfo.connect(wahDepth);
+        wahDepth.connect(wah.frequency);
+        wahLfo.start(now);
+        nodes.push(wahLfo, wahDepth);
+      } else {
+        wah.frequency.setValueAtTime(380, now);
+        wah.frequency.exponentialRampToValueAtTime(1550, now + 0.24);
+        wah.frequency.exponentialRampToValueAtTime(420, now + 0.52);
+        wah.frequency.exponentialRampToValueAtTime(1400, now + 0.78);
+      }
 
       tail.connect(wah);
       tail = wah;
       nodes.push(wah);
     } else if (mute === 'cd-r') {
-      // Short glassy comb-filter reflection mimicking a CD-R held at the bell
       const combDelay = ctx.createDelay(0.05);
       combDelay.delayTime.setValueAtTime(0.0045, now);
       const combGain = ctx.createGain();
@@ -203,7 +267,6 @@ export class TromboneSynth {
       tail = mix;
       nodes.push(shaper, postTone, delay, feedback, wet, mix);
     } else if (pedal === 'particle-1') {
-      // Granular stutter + rhythmic chop feel
       const chopGain = ctx.createGain();
       const lfo = ctx.createOscillator();
       lfo.type = 'square';
@@ -232,7 +295,9 @@ export class TromboneSynth {
       wet.connect(mix);
 
       lfo.start(now);
-      lfo.stop(now + duration + 0.05);
+      if (!sustain) {
+        lfo.stop(now + duration + 0.05);
+      }
       tail = mix;
       nodes.push(chopGain, lfo, lfoDepth, delay, feedback, wet, mix);
     }
@@ -245,12 +310,17 @@ export class TromboneSynth {
 
     osc1.start(now);
     osc2.start(now);
-    osc1.stop(now + duration + 0.05);
-    osc2.stop(now + duration + 0.05);
+    if (!sustain) {
+      osc1.stop(now + duration + 0.05);
+      osc2.stop(now + duration + 0.05);
+    }
 
     this.activeNodes = nodes;
+    this.activeOsc1 = osc1;
+    this.activeOsc2 = osc2;
+    this.sustaining = sustain;
 
-    if (typeof window !== 'undefined') {
+    if (!sustain && typeof window !== 'undefined') {
       this.activeStopTimer = window.setTimeout(() => {
         this.stop();
         onDone?.();

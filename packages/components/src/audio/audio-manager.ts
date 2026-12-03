@@ -13,9 +13,18 @@ export interface ActiveTrack {
 export interface AudioSnapshot {
   readonly activeTrack: ActiveTrack | null;
   readonly isPlaying: boolean;
+  readonly synthSustained: boolean;
   readonly currentTime: number;
   readonly duration: number;
   readonly error: string;
+}
+
+interface SynthParams {
+  mute: MuteId;
+  pedal: PedalId;
+  slidePosition: number;
+  subtitle: string;
+  sustained: boolean;
 }
 
 type Listener = () => void;
@@ -27,6 +36,7 @@ type Listener = () => void;
 export class CentralAudioManager {
   public readonly activeTrack = new Signal.State<ActiveTrack | null>(null);
   public readonly isPlaying = new Signal.State<boolean>(false);
+  public readonly synthSustained = new Signal.State<boolean>(false);
   public readonly currentTime = new Signal.State<number>(0);
   public readonly duration = new Signal.State<number>(0);
   public readonly error = new Signal.State<string>('');
@@ -34,6 +44,7 @@ export class CentralAudioManager {
   public readonly snapshot = new Signal.Computed<AudioSnapshot>(() => ({
     activeTrack: this.activeTrack.get(),
     isPlaying: this.isPlaying.get(),
+    synthSustained: this.synthSustained.get(),
     currentTime: this.currentTime.get(),
     duration: this.duration.get(),
     error: this.error.get(),
@@ -41,6 +52,7 @@ export class CentralAudioManager {
 
   private audioEl: HTMLAudioElement | null = null;
   private synth: TromboneSynth | null = null;
+  private lastSynthParams: SynthParams | null = null;
   private readonly listeners = new Set<Listener>();
 
   public subscribe(listener: Listener): () => void {
@@ -172,7 +184,7 @@ export class CentralAudioManager {
     subtitle: string,
   ): boolean {
     const current = this.activeTrack.get();
-    if (current?.kind === 'synth' && this.isPlaying.get()) {
+    if (current?.kind === 'synth' && this.isPlaying.get() && !this.synthSustained.get()) {
       this.stop();
       return false;
     }
@@ -185,6 +197,8 @@ export class CentralAudioManager {
       this.synth = new TromboneSynth();
     }
 
+    this.lastSynthParams = { mute, pedal, slidePosition, subtitle, sustained: false };
+    this.synthSustained.set(false);
     this.activeTrack.set({
       id: `synth-${mute}-${pedal}-${slidePosition}`,
       title: 'King 2B Test Tone',
@@ -195,7 +209,7 @@ export class CentralAudioManager {
     this.duration.set(0);
 
     const started = this.synth.playTestTone(mute, pedal, slidePosition, () => {
-      if (this.activeTrack.get()?.kind === 'synth') {
+      if (this.activeTrack.get()?.kind === 'synth' && !this.synthSustained.get()) {
         this.isPlaying.set(false);
         this.notify();
       }
@@ -205,11 +219,92 @@ export class CentralAudioManager {
     return started;
   }
 
+  public toggleHoldSynth(
+    mute: MuteId,
+    pedal: PedalId,
+    slidePosition: number,
+    subtitle: string,
+  ): boolean {
+    const current = this.activeTrack.get();
+    if (current?.kind === 'synth' && this.isPlaying.get() && this.synthSustained.get()) {
+      this.stop();
+      return false;
+    }
+
+    this.pauseClipOnly();
+    this.error.set('');
+
+    if (!this.synth) {
+      this.synth = new TromboneSynth();
+    }
+
+    this.lastSynthParams = { mute, pedal, slidePosition, subtitle, sustained: true };
+    this.activeTrack.set({
+      id: `synth-hold-${mute}-${pedal}-${slidePosition}`,
+      title: 'King 2B Held Tone',
+      subtitle,
+      kind: 'synth',
+    });
+    this.currentTime.set(0);
+    this.duration.set(0);
+
+    const started = this.synth.startSustainedTone(mute, pedal, slidePosition);
+    this.synthSustained.set(started);
+    this.isPlaying.set(started);
+    this.notify();
+    return started;
+  }
+
+  public updateSynthSlide(slidePosition: number, subtitle: string): void {
+    if (!this.synthSustained.get() || !this.isPlaying.get()) return;
+    this.synth?.setSlidePosition(slidePosition);
+    if (this.lastSynthParams) {
+      this.lastSynthParams = { ...this.lastSynthParams, slidePosition, subtitle };
+    }
+    const current = this.activeTrack.get();
+    if (current?.kind === 'synth') {
+      this.activeTrack.set({ ...current, subtitle });
+      this.notify();
+    }
+  }
+
+  public refreshHeldSynth(
+    mute: MuteId,
+    pedal: PedalId,
+    slidePosition: number,
+    subtitle: string,
+  ): void {
+    if (!this.synthSustained.get() || !this.isPlaying.get()) return;
+    if (!this.synth) {
+      this.synth = new TromboneSynth();
+    }
+    this.lastSynthParams = { mute, pedal, slidePosition, subtitle, sustained: true };
+    this.activeTrack.set({
+      id: `synth-hold-${mute}-${pedal}-${slidePosition}`,
+      title: 'King 2B Held Tone',
+      subtitle,
+      kind: 'synth',
+    });
+    const started = this.synth.startSustainedTone(mute, pedal, slidePosition);
+    this.synthSustained.set(started);
+    this.isPlaying.set(started);
+    this.notify();
+  }
+
   public async togglePlayPause(): Promise<void> {
     const current = this.activeTrack.get();
     if (!current) return;
     if (current.kind === 'synth') {
-      this.stop();
+      if (this.isPlaying.get()) {
+        this.stop();
+      } else if (this.lastSynthParams) {
+        const { mute, pedal, slidePosition, subtitle, sustained } = this.lastSynthParams;
+        if (sustained) {
+          this.toggleHoldSynth(mute, pedal, slidePosition, subtitle);
+        } else {
+          this.playSynth(mute, pedal, slidePosition, subtitle);
+        }
+      }
       return;
     }
     const el = this.ensureAudioEl();
@@ -246,6 +341,7 @@ export class CentralAudioManager {
       this.audioEl.pause();
       this.audioEl.currentTime = 0;
     }
+    this.synthSustained.set(false);
     this.isPlaying.set(false);
     this.currentTime.set(0);
     this.notify();

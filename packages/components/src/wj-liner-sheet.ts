@@ -16,6 +16,7 @@ export class WjLinerSheet extends LitElement {
   public audioSnap: AudioSnapshot = {
     activeTrack: null,
     isPlaying: false,
+    synthSustained: false,
     currentTime: 0,
     duration: 0,
     error: '',
@@ -111,12 +112,30 @@ export class WjLinerSheet extends LitElement {
       font-size: 1.25rem;
       font-variant-numeric: tabular-nums;
       color: var(--en-color-text);
-      transition: background-color 140ms ease, color 140ms ease;
+      transition:
+        background-color 140ms ease,
+        color 140ms ease;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .index-num {
+        transition:
+          background-color 140ms ease,
+          color 140ms ease,
+          rotate 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+          scale 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
     }
 
     .index-btn[aria-pressed='true'] .index-num {
       background: var(--en-color-action);
       color: var(--en-color-on-action);
+      border-inline-end-color: var(--en-color-action);
+      position: relative;
+      z-index: 1;
+      rotate: -3deg;
+      scale: 1.06;
+      box-shadow: 3px 3px 0 var(--en-color-text);
     }
 
     .index-text {

@@ -18,6 +18,7 @@ export class WjNowPlaying extends LitElement {
   public snapshot: AudioSnapshot = {
     activeTrack: null,
     isPlaying: false,
+    synthSustained: false,
     currentTime: 0,
     duration: 0,
     error: '',
@@ -45,7 +46,7 @@ export class WjNowPlaying extends LitElement {
       margin-inline: auto;
       padding: 0.65rem clamp(1rem, 3vw, 2.25rem);
       display: grid;
-      grid-template-columns: auto minmax(0, 1fr) auto;
+      grid-template-columns: auto minmax(0, 1fr) auto auto;
       align-items: center;
       gap: 0.75rem;
     }

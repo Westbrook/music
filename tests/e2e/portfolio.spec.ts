@@ -26,22 +26,45 @@ test.describe('Westbrook Johnson Blue Note artist portfolio', () => {
     await page.locator('label', { has: page.getByRole('radio', { name: 'CD-R' }) }).click();
     await page.locator('label', { has: page.getByRole('radio', { name: 'Particle 1' }) }).click();
     const bench = page.locator('wj-signal-chain section.chassis');
-    await expect(bench).toHaveAttribute('data-en-theme', 'blue-note-cyan');
+    await expect(bench).toHaveAttribute('data-overdrive', 'true');
     await expect(bench.getByText('GRANULAR DELAY')).toBeVisible();
     await expect(bench.locator('.tb-bell-mute')).toHaveAttribute('data-mute', 'cd-r');
 
-    // Extend the trombone slide to 3rd position via keyboard and verify outer slide telescopes
+    // Verify Play Test Tone / Stop Tone button keeps a stable width (no layout shift)
+    const playToneBtn = page.getByRole('button', { name: /Play Test Tone|Stop Tone/i });
+    const widthBefore = (await playToneBtn.boundingBox())?.width ?? 0;
+    await playToneBtn.click();
+    const widthAfter = (await playToneBtn.boundingBox())?.width ?? 0;
+    expect(Math.abs(widthAfter - widthBefore)).toBeLessThanOrEqual(1);
+
+    const nowPlaying = page.locator('wj-now-playing');
+    await expect(nowPlaying.getByText('King 2B Test Tone')).toBeVisible();
+
+    // Verify Play and Stop stay on the same single row on desktop (no orphaned Stop on row 2)
+    const npPlayBox = await nowPlaying.getByRole('button', { name: /Play|Pause/i }).boundingBox();
+    const npStopBox = await nowPlaying.getByRole('button', { name: 'Stop' }).boundingBox();
+    expect(Math.abs((npPlayBox?.y ?? 0) - (npStopBox?.y ?? 0))).toBeLessThanOrEqual(4);
+
+    // Hold Tone plays until toggled off and updates pitch in realtime via the trombone slide
+    const holdToneBtn = page.getByRole('button', { name: /Hold Tone|Release Tone/i });
+    await holdToneBtn.click();
+    await expect(holdToneBtn).toHaveAttribute('aria-pressed', 'true');
+    await expect(nowPlaying.getByText('King 2B Held Tone')).toBeVisible();
+
     const slideInput = bench.getByRole('slider', { name: 'Slide Position' });
     await slideInput.focus();
     await page.keyboard.press('ArrowRight');
     await page.keyboard.press('ArrowRight');
     await expect(bench.locator('.trombone-stage')).toHaveAttribute('data-position', '3');
     await expect(bench.locator('.tb-outer-slide')).toHaveAttribute('data-offset', '90');
+    await expect(nowPlaying.getByText(/3rd · A♭3/)).toBeVisible();
 
-    // Play Test Tone updates the persistent Now Playing turntable bar
-    await page.getByRole('button', { name: /Play Test Tone/i }).click();
-    const nowPlaying = page.locator('wj-now-playing');
-    await expect(nowPlaying.getByText('King 2B Test Tone')).toBeVisible();
+    // Release Tone stops held playback; clicking Play in Now Playing replays it
+    await holdToneBtn.click();
+    await expect(holdToneBtn).toHaveAttribute('aria-pressed', 'false');
+    await nowPlaying.getByRole('button', { name: 'Play' }).click();
+    await expect(nowPlaying.getByRole('button', { name: 'Pause' })).toBeVisible();
+    await nowPlaying.getByRole('button', { name: 'Stop' }).click();
 
     // Chronological LP Back-Cover Split Sheet: starts on 01 SOUNDWRDS (2026)
     const linerSheet = page.locator('wj-liner-sheet');
@@ -72,7 +95,7 @@ test.describe('Westbrook Johnson Blue Note artist portfolio', () => {
     await expect(linerSheet.locator('wj-audio-clip')).toHaveCount(11);
   });
 
-  test('toggles appearance behind header button, full-width mobile nav-links, 70px mobile player, and passes axe audit', async ({
+  test('toggles appearance & mood picker behind header button, full-width mobile nav-links, 70px mobile player, and passes axe audit', async ({
     page,
   }) => {
     await page.goto('/');
@@ -84,14 +107,23 @@ test.describe('Westbrook Johnson Blue Note artist portfolio', () => {
     await expect(page.locator('html')).toHaveAttribute('data-en-appearance', 'light');
     await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute('content', 'light');
 
+    // Pick Emerald mood and verify theme updates
+    await page.locator('#appearance-panel').getByRole('button', { name: 'Emerald' }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-en-theme', 'blue-note-emerald');
+
     const lightResults = await new AxeBuilder({ page }).analyze();
     expect(lightResults.violations).toEqual([]);
 
-    // Switch to Midnight (dark) via the toggle
-    await page.getByRole('button', { name: 'Appearance' }).click();
+    // Switch to Midnight (dark) + Plum mood while panel is open
     await page.locator('#appearance-panel en-segmented-item', { hasText: 'Midnight' }).click();
     await expect(page.locator('html')).toHaveAttribute('data-en-appearance', 'dark');
     await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute('content', 'dark');
+    await page.locator('#appearance-panel').getByRole('button', { name: 'Plum' }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-en-theme', 'blue-note-plum');
+
+    // Close appearance menu before audit & mobile check
+    await page.getByRole('button', { name: 'Appearance' }).click();
+    await expect(page.locator('#appearance-panel')).toHaveCount(0);
 
     const darkResults = await new AxeBuilder({ page }).analyze();
     expect(darkResults.violations).toEqual([]);

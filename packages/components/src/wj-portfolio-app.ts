@@ -14,13 +14,16 @@ import {
   type CentralAudioManager,
 } from './audio/audio-manager.js';
 import {
+  MOOD_OPTIONS,
   createPortfolioStore,
   type AppearanceMode,
   type BioViewMode,
+  type MoodId,
   type PortfolioStore,
 } from './state/portfolio-state.js';
 
 const STORAGE_KEY = 'color-scheme';
+const MOOD_STORAGE_KEY = 'wj-mood';
 
 export class WjPortfolioApp extends LitElement {
   private readonly store: PortfolioStore = createPortfolioStore();
@@ -147,8 +150,139 @@ export class WjPortfolioApp extends LitElement {
       z-index: 40;
       background: var(--en-color-surface);
       border: 1px solid var(--en-color-line);
-      padding: 0.75rem;
+      padding: 0.85rem;
+      display: grid;
+      gap: 0.85rem;
+      min-width: 15.5rem;
       box-shadow: 0 12px 28px color-mix(in srgb, #000000 18%, transparent);
+    }
+
+    .mood-picker {
+      display: grid;
+      gap: 0.5rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--en-color-line);
+    }
+
+    .mood-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+    }
+
+    .mood-label {
+      font-family: var(--en-font-heading-small-family);
+      font-size: 0.8125rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--en-color-text);
+    }
+
+    .mood-swatches {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 0.45rem;
+    }
+
+    .mood-swatch {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.35rem 0.45rem;
+      background: transparent;
+      border: 1px solid var(--en-color-line);
+      color: var(--en-color-text);
+      font-family: var(--en-font-code-family, ui-monospace, monospace);
+      font-size: 0.7rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition:
+        background-color 140ms ease,
+        color 140ms ease,
+        border-color 140ms ease;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .mood-swatch {
+        transition:
+          background-color 140ms ease,
+          color 140ms ease,
+          border-color 140ms ease,
+          rotate 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+          scale 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+    }
+
+    .mood-swatch:focus-visible {
+      outline: 2px solid var(--en-color-focus);
+      outline-offset: 2px;
+    }
+
+    .mood-swatch[aria-pressed='true'] {
+      background: var(--en-color-action);
+      color: var(--en-color-on-action);
+      border-color: var(--en-color-action);
+      rotate: -3deg;
+      scale: 1.05;
+      box-shadow: 2px 2px 0 var(--en-color-text);
+    }
+
+    .mood-chip {
+      width: 0.7rem;
+      height: 0.7rem;
+      flex: none;
+      border: 1px solid color-mix(in srgb, var(--en-color-text) 45%, transparent);
+    }
+
+    .mood-swatch[aria-pressed='true'] .mood-chip {
+      border-color: var(--en-color-on-action);
+    }
+
+    #about en-segmented-control::part(options) {
+      background: transparent;
+      border: none;
+      padding: 0.3rem 0.15rem;
+      gap: 0.5rem;
+      overflow: visible;
+    }
+
+    #about en-segmented-control::part(option) {
+      background: transparent;
+      border: none;
+      border-bottom: 2px solid var(--en-color-line);
+      color: var(--en-color-text);
+      font-family: var(--en-font-heading-small-family);
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      transition:
+        background-color 150ms ease,
+        color 150ms ease,
+        border-color 150ms ease;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      #about en-segmented-control::part(option) {
+        transition:
+          background-color 150ms ease,
+          color 150ms ease,
+          border-color 150ms ease,
+          rotate 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
+          scale 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+      }
+    }
+
+    #about en-segmented-control::part(option-selected) {
+      background: var(--en-color-action);
+      color: var(--en-color-on-action);
+      border-bottom-color: var(--en-color-action);
+      rotate: -3deg;
+      scale: 1.05;
+      z-index: 1;
+      box-shadow: 3px 3px 0 var(--en-color-text);
     }
 
     main {
@@ -685,15 +819,25 @@ export class WjPortfolioApp extends LitElement {
 
   private syncInitialAppearance(): void {
     let stored: string | null = null;
+    let storedMood: string | null = null;
     try {
       stored = window.localStorage.getItem(STORAGE_KEY);
+      storedMood = window.localStorage.getItem(MOOD_STORAGE_KEY);
     } catch {
       stored = null;
+      storedMood = null;
     }
     const next: AppearanceMode =
       stored === 'light' || stored === 'dark' ? stored : 'auto';
     this.store.appearance.set(next);
     this.applyDocumentAppearance(next);
+
+    const matchedMood = MOOD_OPTIONS.find((m) => m.id === storedMood);
+    const chosenMood: MoodId = matchedMood
+      ? matchedMood.id
+      : MOOD_OPTIONS[Math.floor(Math.random() * MOOD_OPTIONS.length)].id;
+    this.store.mood.set(chosenMood);
+    this.applyDocumentMood(chosenMood);
     this.requestUpdate();
   }
 
@@ -705,6 +849,37 @@ export class WjPortfolioApp extends LitElement {
     if (meta) {
       meta.content = mode === 'auto' ? 'light dark' : mode;
     }
+  }
+
+  private applyDocumentMood(moodId: MoodId): void {
+    if (typeof document === 'undefined') return;
+    const option = MOOD_OPTIONS.find((m) => m.id === moodId) ?? MOOD_OPTIONS[0];
+    document.documentElement.setAttribute('data-en-theme', option.themeName);
+  }
+
+  private handleSelectMood(moodId: MoodId): void {
+    this.store.mood.set(moodId);
+    this.applyDocumentMood(moodId);
+    try {
+      window.localStorage.setItem(MOOD_STORAGE_KEY, moodId);
+    } catch {
+      // Storage unavailable; mood still applied in-session.
+    }
+    this.requestUpdate();
+  }
+
+  private handleRandomMood(): void {
+    const current = this.store.mood.get();
+    const candidates = MOOD_OPTIONS.filter((m) => m.id !== current);
+    const pick = candidates[Math.floor(Math.random() * candidates.length)] ?? MOOD_OPTIONS[0];
+    this.store.mood.set(pick.id);
+    this.applyDocumentMood(pick.id);
+    try {
+      window.localStorage.removeItem(MOOD_STORAGE_KEY);
+    } catch {
+      // Storage unavailable.
+    }
+    this.requestUpdate();
   }
 
   private readChangeValue(event: Event): string | undefined {
@@ -733,28 +908,60 @@ export class WjPortfolioApp extends LitElement {
     this.requestUpdate();
   }
 
+  private buildSynthSubtitle(): string {
+    const mute = this.store.currentMute.get();
+    const pedal = this.store.currentPedal.get();
+    return `${mute.label} → ${pedal.label} · ${this.store.slideNoteLabel.get()}`;
+  }
+
   private handleMuteChange(event: CustomEvent<{ mute: MuteId }>): void {
     this.store.muteId.set(event.detail.mute);
+    this.audio.refreshHeldSynth(
+      event.detail.mute,
+      this.store.pedalId.get(),
+      this.store.slidePosition.get(),
+      this.buildSynthSubtitle(),
+    );
     this.requestUpdate();
   }
 
   private handlePedalChange(event: CustomEvent<{ pedal: PedalId }>): void {
     this.store.pedalId.set(event.detail.pedal);
+    this.audio.refreshHeldSynth(
+      this.store.muteId.get(),
+      event.detail.pedal,
+      this.store.slidePosition.get(),
+      this.buildSynthSubtitle(),
+    );
     this.requestUpdate();
   }
 
   private handleSlideChange(event: CustomEvent<{ position: number }>): void {
     this.store.slidePosition.set(event.detail.position);
+    this.audio.updateSynthSlide(event.detail.position, this.buildSynthSubtitle());
     this.requestUpdate();
   }
 
   private handlePlaySynth(
     event: CustomEvent<{ mute: MuteId; pedal: PedalId; slidePosition: number }>,
   ): void {
-    const mute = this.store.currentMute.get();
-    const pedal = this.store.currentPedal.get();
-    const subtitle = `${mute.label} → ${pedal.label} · ${this.store.slideNoteLabel.get()}`;
-    this.audio.playSynth(event.detail.mute, event.detail.pedal, event.detail.slidePosition, subtitle);
+    this.audio.playSynth(
+      event.detail.mute,
+      event.detail.pedal,
+      event.detail.slidePosition,
+      this.buildSynthSubtitle(),
+    );
+  }
+
+  private handleHoldSynth(
+    event: CustomEvent<{ mute: MuteId; pedal: PedalId; slidePosition: number }>,
+  ): void {
+    this.audio.toggleHoldSynth(
+      event.detail.mute,
+      event.detail.pedal,
+      event.detail.slidePosition,
+      this.buildSynthSubtitle(),
+    );
   }
 
   private handlePlayClip(event: CustomEvent<{ clip: AudioClipRef }>): void {
@@ -852,8 +1059,11 @@ export class WjPortfolioApp extends LitElement {
     const selectedWork = this.store.selectedWork.get();
     const bioView = this.store.bioView.get();
     const appearance = this.store.appearance.get();
+    const mood = this.store.mood.get();
+    const moodThemeName = this.store.moodThemeName.get();
     const audioSnap = this.audio.snapshot.get();
     const synthPlaying = audioSnap.activeTrack?.kind === 'synth' && audioSnap.isPlaying;
+    const synthHeld = synthPlaying && audioSnap.synthSustained;
 
     return html`
       <header class="site-header">
@@ -931,13 +1141,44 @@ export class WjPortfolioApp extends LitElement {
                       .value=${appearance}
                       @en-change=${(e: Event) => {
                         this.handleAppearanceChange(e);
-                        this.appearanceMenuOpen = false;
                       }}
                     >
                       <en-segmented-item value="auto" label="Auto">Auto</en-segmented-item>
                       <en-segmented-item value="light" label="Daylight">Daylight</en-segmented-item>
                       <en-segmented-item value="dark" label="Midnight">Midnight</en-segmented-item>
                     </en-segmented-control>
+
+                    <div class="mood-picker" role="group" aria-label="Mood picker">
+                      <div class="mood-header">
+                        <span class="mood-label">Mood</span>
+                        <en-button
+                          size="small"
+                          variant="secondary"
+                          @click=${this.handleRandomMood}
+                        >
+                          Random
+                        </en-button>
+                      </div>
+                      <div class="mood-swatches">
+                        ${MOOD_OPTIONS.map(
+                          (option) => html`
+                            <button
+                              type="button"
+                              class="mood-swatch"
+                              aria-pressed=${mood === option.id ? 'true' : 'false'}
+                              @click=${() => this.handleSelectMood(option.id)}
+                            >
+                              <span
+                                class="mood-chip"
+                                style=${`background: ${option.swatchHex};`}
+                                aria-hidden="true"
+                              ></span>
+                              <span>${option.label}</span>
+                            </button>
+                          `,
+                        )}
+                      </div>
+                    </div>
                   </div>
                 `
               : ''}
@@ -1021,10 +1262,13 @@ export class WjPortfolioApp extends LitElement {
             .slidePosition=${this.store.slidePosition.get()}
             .slideNoteLabel=${this.store.slideNoteLabel.get()}
             .synthPlaying=${synthPlaying}
+            .synthHeld=${synthHeld}
+            .pageTheme=${moodThemeName}
             @wj-mute-change=${this.handleMuteChange}
             @wj-pedal-change=${this.handlePedalChange}
             @wj-slide-change=${this.handleSlideChange}
             @wj-play-synth=${this.handlePlaySynth}
+            @wj-hold-synth=${this.handleHoldSynth}
           ></wj-signal-chain>
         </section>
 

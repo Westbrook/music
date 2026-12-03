@@ -15,6 +15,8 @@ export class WjSignalChain extends LitElement {
     slidePosition: { type: Number, attribute: 'slide-position' },
     slideNoteLabel: { type: String, attribute: 'slide-note-label' },
     synthPlaying: { type: Boolean, attribute: 'synth-playing' },
+    synthHeld: { type: Boolean, attribute: 'synth-held' },
+    pageTheme: { type: String, attribute: 'page-theme' },
     slideFocused: { type: Boolean, state: true },
   };
 
@@ -23,6 +25,8 @@ export class WjSignalChain extends LitElement {
   public slidePosition = 1;
   public slideNoteLabel = '1st · B♭3 (233.1 Hz)';
   public synthPlaying = false;
+  public synthHeld = false;
+  public pageTheme = 'blue-note-sleeve';
   private slideFocused = false;
 
   static styles = css`
@@ -192,15 +196,34 @@ export class WjSignalChain extends LitElement {
 
     .controls-row {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) auto;
+      grid-template-columns: minmax(0, 1fr) 10.5rem;
       gap: var(--en-space-4, 1rem);
       align-items: center;
+    }
+
+    .tone-actions {
+      display: grid;
+      gap: 0.5rem;
+      width: 100%;
+    }
+
+    .tone-actions en-button {
+      width: 100%;
+    }
+
+    .tone-actions en-button::part(control) {
+      width: 100%;
+      justify-content: center;
     }
 
     @media (max-width: 640px) {
       .controls-row {
         grid-template-columns: 1fr;
         align-items: stretch;
+      }
+
+      .tone-actions {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
     }
 
@@ -490,6 +513,20 @@ export class WjSignalChain extends LitElement {
     );
   }
 
+  private handleHoldTone(): void {
+    this.dispatchEvent(
+      new CustomEvent('wj-hold-synth', {
+        detail: {
+          mute: this.mute,
+          pedal: this.pedal,
+          slidePosition: this.slidePosition,
+        },
+        bubbles: true,
+        composed: true,
+      }),
+    );
+  }
+
   private renderWavePath(mute: MuteId, pedal: PedalId): { main: string; echo?: string } {
     if (pedal === 'particle-1') {
       return {
@@ -581,11 +618,15 @@ export class WjSignalChain extends LitElement {
     const slideOffset = (clampedPosition - 1) * 45;
     const positions = [1, 2, 3, 4, 5, 6, 7];
 
+    const overdriveTheme =
+      this.pageTheme === 'blue-note-cyan' ? 'blue-note-sleeve' : 'blue-note-cyan';
+    const chassisTheme = pedal.overdrive ? overdriveTheme : this.pageTheme;
+
     return html`
       <section
         class="chassis"
         aria-label="Interactive King 2B mute and pedal signal chain"
-        data-en-theme=${pedal.overdrive ? 'blue-note-cyan' : 'blue-note-sleeve'}
+        data-en-theme=${chassisTheme}
         data-overdrive=${pedal.overdrive ? 'true' : 'false'}
       >
         <div class="top-bar">
@@ -759,12 +800,21 @@ export class WjSignalChain extends LitElement {
               </en-slider>
             </div>
           </div>
-          <en-button
-            variant=${pedal.overdrive ? 'danger' : 'primary'}
-            @click=${this.handleTestTone}
-          >
-            ${this.synthPlaying ? 'Stop Tone' : 'Play Test Tone'}
-          </en-button>
+          <div class="tone-actions">
+            <en-button
+              variant=${pedal.overdrive ? 'danger' : 'primary'}
+              @click=${this.handleTestTone}
+            >
+              ${this.synthPlaying && !this.synthHeld ? 'Stop Tone' : 'Play Test Tone'}
+            </en-button>
+            <en-button
+              variant=${this.synthHeld ? 'primary' : 'secondary'}
+              aria-pressed=${this.synthHeld ? 'true' : 'false'}
+              @click=${this.handleHoldTone}
+            >
+              ${this.synthHeld ? 'Release Tone' : 'Hold Tone'}
+            </en-button>
+          </div>
         </div>
       </section>
     `;

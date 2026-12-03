@@ -13,6 +13,23 @@ import {
 
 export type AppearanceMode = 'auto' | 'light' | 'dark';
 export type BioViewMode = 'full' | 'deconstructed';
+export type MoodId = 'vermilion' | 'cyan' | 'cobalt' | 'ochre' | 'emerald' | 'plum';
+
+export interface MoodOption {
+  readonly id: MoodId;
+  readonly themeName: string;
+  readonly label: string;
+  readonly swatchHex: string;
+}
+
+export const MOOD_OPTIONS: readonly MoodOption[] = [
+  { id: 'vermilion', themeName: 'blue-note-sleeve', label: 'Vermilion', swatchHex: '#BC2209' },
+  { id: 'cyan', themeName: 'blue-note-cyan', label: 'Cyan', swatchHex: '#006B9F' },
+  { id: 'cobalt', themeName: 'blue-note-cobalt', label: 'Cobalt', swatchHex: '#1E4DB7' },
+  { id: 'ochre', themeName: 'blue-note-ochre', label: 'Ochre', swatchHex: '#9A5200' },
+  { id: 'emerald', themeName: 'blue-note-emerald', label: 'Emerald', swatchHex: '#0F6B4E' },
+  { id: 'plum', themeName: 'blue-note-plum', label: 'Plum', swatchHex: '#7B24B5' },
+] as const;
 
 export interface PortfolioStore {
   readonly muteId: Signal.State<MuteId>;
@@ -21,10 +38,12 @@ export interface PortfolioStore {
   readonly activeCategory: Signal.State<WorkCategory>;
   readonly bioView: Signal.State<BioViewMode>;
   readonly appearance: Signal.State<AppearanceMode>;
+  readonly mood: Signal.State<MoodId>;
   readonly selectedWorkId: Signal.State<string | null>;
   readonly contactOpen: Signal.State<boolean>;
   readonly currentMute: Signal.Computed<MuteSpec>;
   readonly currentPedal: Signal.Computed<PedalSpec>;
+  readonly moodThemeName: Signal.Computed<string>;
   readonly themeName: Signal.Computed<'blue-note-sleeve' | 'blue-note-cyan'>;
   readonly filteredWorks: Signal.Computed<readonly MusicalWork[]>;
   readonly selectedWork: Signal.Computed<MusicalWork | null>;
@@ -48,6 +67,7 @@ export function createPortfolioStore(): PortfolioStore {
   const activeCategory = new Signal.State<WorkCategory>('all');
   const bioView = new Signal.State<BioViewMode>('full');
   const appearance = new Signal.State<AppearanceMode>('auto');
+  const mood = new Signal.State<MoodId>('vermilion');
   const selectedWorkId = new Signal.State<string | null>(MUSICAL_WORKS[0]?.id ?? null);
   const contactOpen = new Signal.State<boolean>(false);
 
@@ -59,6 +79,11 @@ export function createPortfolioStore(): PortfolioStore {
   const currentPedal = new Signal.Computed<PedalSpec>(() => {
     const id = pedalId.get();
     return PEDAL_SPECS.find((p) => p.id === id) ?? PEDAL_SPECS[0];
+  });
+
+  const moodThemeName = new Signal.Computed<string>(() => {
+    const id = mood.get();
+    return MOOD_OPTIONS.find((m) => m.id === id)?.themeName ?? 'blue-note-sleeve';
   });
 
   const themeName = new Signal.Computed<'blue-note-sleeve' | 'blue-note-cyan'>(() =>
@@ -92,10 +117,12 @@ export function createPortfolioStore(): PortfolioStore {
     activeCategory,
     bioView,
     appearance,
+    mood,
     selectedWorkId,
     contactOpen,
     currentMute,
     currentPedal,
+    moodThemeName,
     themeName,
     filteredWorks,
     selectedWork,

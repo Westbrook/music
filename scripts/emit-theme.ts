@@ -2,8 +2,7 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  blueNoteCyanPair,
-  blueNoteSleevePair,
+  blueNoteMoodPairs,
   emitPortfolioThemesCSS,
 } from '../packages/theme/src/blue-note-sleeve.ts';
 
@@ -11,12 +10,10 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(__dirname, '..');
 const outFile = join(repoRoot, 'src', 'styles', 'generated', 'blue-note-sleeve.css');
 
-const diagnostics = [
-  ...blueNoteSleevePair.light.diagnostics,
-  ...blueNoteSleevePair.dark.diagnostics,
-  ...blueNoteCyanPair.light.diagnostics,
-  ...blueNoteCyanPair.dark.diagnostics,
-];
+const diagnostics = blueNoteMoodPairs.flatMap((pair) => [
+  ...pair.light.diagnostics,
+  ...pair.dark.diagnostics,
+]);
 
 if (diagnostics.length > 0) {
   console.error('Theme diagnostics detected:');

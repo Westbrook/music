@@ -1,16 +1,18 @@
 import { describe, expect, it } from 'vitest';
 import {
   blueNoteCyanPair,
+  blueNoteMoodPairs,
   blueNoteSleevePair,
   emitPortfolioThemesCSS,
 } from '../../packages/theme/src/blue-note-sleeve.js';
 
 describe('Blue Note Sleeve custom En Reve themes', () => {
-  it('resolves light and dark branches with zero contrast diagnostics', () => {
-    expect(blueNoteSleevePair.light.diagnostics).toEqual([]);
-    expect(blueNoteSleevePair.dark.diagnostics).toEqual([]);
-    expect(blueNoteCyanPair.light.diagnostics).toEqual([]);
-    expect(blueNoteCyanPair.dark.diagnostics).toEqual([]);
+  it('resolves light and dark branches for all mood themes with zero contrast diagnostics', () => {
+    expect(blueNoteMoodPairs.length).toBeGreaterThanOrEqual(6);
+    for (const pair of blueNoteMoodPairs) {
+      expect(pair.light.diagnostics).toEqual([]);
+      expect(pair.dark.diagnostics).toEqual([]);
+    }
   });
 
   it('defines distinct light and dark canvas and action tokens', () => {
