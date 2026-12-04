@@ -168,6 +168,32 @@ export class WjLinerSheet extends LitElement {
       display: grid;
       align-content: start;
       gap: 1.5rem;
+      scroll-margin-top: 7.5rem;
+    }
+
+    .index-col {
+      scroll-margin-top: 7.5rem;
+    }
+
+    .back-to-list-row {
+      display: none;
+    }
+
+    @media (max-width: 860px) {
+      .back-to-list-row {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+      }
+    }
+
+    .reading-title:focus {
+      outline: none;
+    }
+
+    .reading-title:focus-visible {
+      outline: 2px solid var(--en-color-focus);
+      outline-offset: 4px;
     }
 
     .reading-top {
@@ -408,6 +434,20 @@ export class WjLinerSheet extends LitElement {
     }
   `;
 
+  private isCompactLayout(): boolean {
+    return typeof window !== 'undefined' && window.matchMedia('(max-width: 860px)').matches;
+  }
+
+  private getScrollBehavior(): ScrollBehavior {
+    if (
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return 'auto';
+    }
+    return 'smooth';
+  }
+
   private handleSelect(workId: string): void {
     this.dispatchEvent(
       new CustomEvent('wj-select-work', {
@@ -416,6 +456,26 @@ export class WjLinerSheet extends LitElement {
         composed: true,
       }),
     );
+
+    if (this.isCompactLayout()) {
+      void this.updateComplete.then(() => {
+        requestAnimationFrame(() => {
+          const reading = this.renderRoot.querySelector<HTMLElement>('.reading-col');
+          const heading = this.renderRoot.querySelector<HTMLElement>('.reading-title');
+          reading?.scrollIntoView({ behavior: this.getScrollBehavior(), block: 'start' });
+          heading?.focus({ preventScroll: true });
+        });
+      });
+    }
+  }
+
+  private handleBackToList(): void {
+    const indexCol = this.renderRoot.querySelector<HTMLElement>('.index-col');
+    const selectedBtn = this.renderRoot.querySelector<HTMLButtonElement>(
+      ".index-btn[aria-pressed='true']",
+    );
+    indexCol?.scrollIntoView({ behavior: this.getScrollBehavior(), block: 'start' });
+    selectedBtn?.focus({ preventScroll: true });
   }
 
   private handleActivateBandcamp(albumId: string): void {
@@ -469,6 +529,12 @@ export class WjLinerSheet extends LitElement {
         ${work
           ? html`
               <article class="reading-col" aria-live="polite" aria-label="Liner notes for ${work.title}">
+                <div class="back-to-list-row">
+                  <en-button size="small" variant="secondary" @click=${this.handleBackToList}>
+                    ↑ Back to List
+                  </en-button>
+                </div>
+
                 <div class="reading-top">
                   <div class="art-frame" data-tone=${work.artwork?.tone ?? 'plate'}>
                     ${work.artwork
@@ -491,7 +557,7 @@ export class WjLinerSheet extends LitElement {
                   </div>
 
                   <div class="reading-head">
-                    <h3 class="reading-title">${work.title}</h3>
+                    <h3 class="reading-title" tabindex="-1">${work.title}</h3>
                     <p class="reading-ensemble">${work.ensemble}</p>
                     <p class="reading-role">
                       ${work.formatLabel} · ${work.year} · ${work.role}

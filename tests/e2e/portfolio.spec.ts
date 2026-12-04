@@ -162,5 +162,18 @@ test.describe('Westbrook Johnson Blue Note artist portfolio', () => {
     expect(navBox?.width).toBeCloseTo(375, 0);
     const barBox = await page.locator('wj-now-playing aside.bar').boundingBox();
     expect(barBox?.height).toBeCloseTo(70, 0);
+
+    // Mobile recorded works: selecting a work focuses its heading & shows Back to List
+    const linerSheet = page.locator('wj-liner-sheet');
+    const targetWorkBtn = linerSheet.getByRole('button', { name: /Belly Full of Brains/i });
+    await targetWorkBtn.click();
+    const readingTitle = linerSheet.locator('h3.reading-title');
+    await expect(readingTitle).toHaveText('Belly Full of Brains');
+    await expect(readingTitle).toBeFocused();
+
+    const backToListBtn = linerSheet.getByRole('button', { name: /Back to List/i });
+    await expect(backToListBtn).toBeVisible();
+    await backToListBtn.click();
+    await expect(targetWorkBtn).toBeFocused();
   });
 });
