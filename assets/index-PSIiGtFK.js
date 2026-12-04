@@ -1748,6 +1748,32 @@
       display: grid;
       align-content: start;
       gap: 1.5rem;
+      scroll-margin-top: 7.5rem;
+    }
+
+    .index-col {
+      scroll-margin-top: 7.5rem;
+    }
+
+    .back-to-list-row {
+      display: none;
+    }
+
+    @media (max-width: 860px) {
+      .back-to-list-row {
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+      }
+    }
+
+    .reading-title:focus {
+      outline: none;
+    }
+
+    .reading-title:focus-visible {
+      outline: 2px solid var(--en-color-focus);
+      outline-offset: 4px;
     }
 
     .reading-top {
@@ -1986,7 +2012,7 @@
       align-items: center;
       gap: 0.75rem 1.25rem;
     }
-  `}handleSelect(e){this.dispatchEvent(new CustomEvent(`wj-select-work`,{detail:{workId:e},bubbles:!0,composed:!0}))}handleActivateBandcamp(e){let t=this.activeBandcampAlbumId===e?``:e;this.activeBandcampAlbumId=t,t&&this.dispatchEvent(new CustomEvent(`wj-bandcamp-activate`,{detail:{albumId:t},bubbles:!0,composed:!0}))}render(){let e=this.selectedWork??this.works[0]??null,t=!!(e?.bandcamp&&this.activeBandcampAlbumId===e.bandcamp.albumId);return v`
+  `}isCompactLayout(){return typeof window<`u`&&window.matchMedia(`(max-width: 860px)`).matches}getScrollBehavior(){return typeof window<`u`&&window.matchMedia(`(prefers-reduced-motion: reduce)`).matches?`auto`:`smooth`}handleSelect(e){this.dispatchEvent(new CustomEvent(`wj-select-work`,{detail:{workId:e},bubbles:!0,composed:!0})),this.isCompactLayout()&&this.updateComplete.then(()=>{requestAnimationFrame(()=>{let e=this.renderRoot.querySelector(`.reading-col`),t=this.renderRoot.querySelector(`.reading-title`);e?.scrollIntoView({behavior:this.getScrollBehavior(),block:`start`}),t?.focus({preventScroll:!0})})})}handleBackToList(){let e=this.renderRoot.querySelector(`.index-col`),t=this.renderRoot.querySelector(`.index-btn[aria-pressed='true']`);e?.scrollIntoView({behavior:this.getScrollBehavior(),block:`start`}),t?.focus({preventScroll:!0})}handleActivateBandcamp(e){let t=this.activeBandcampAlbumId===e?``:e;this.activeBandcampAlbumId=t,t&&this.dispatchEvent(new CustomEvent(`wj-bandcamp-activate`,{detail:{albumId:t},bubbles:!0,composed:!0}))}render(){let e=this.selectedWork??this.works[0]??null,t=!!(e?.bandcamp&&this.activeBandcampAlbumId===e.bandcamp.albumId);return v`
       <div class="sheet">
         <div class="index-col">
           <div class="accent-bar" aria-hidden="true"></div>
@@ -2012,6 +2038,12 @@
 
         ${e?v`
               <article class="reading-col" aria-live="polite" aria-label="Liner notes for ${e.title}">
+                <div class="back-to-list-row">
+                  <en-button size="small" variant="secondary" @click=${this.handleBackToList}>
+                    ↑ Back to List
+                  </en-button>
+                </div>
+
                 <div class="reading-top">
                   <div class="art-frame" data-tone=${e.artwork?.tone??`plate`}>
                     ${e.artwork?v`
@@ -2032,7 +2064,7 @@
                   </div>
 
                   <div class="reading-head">
-                    <h3 class="reading-title">${e.title}</h3>
+                    <h3 class="reading-title" tabindex="-1">${e.title}</h3>
                     <p class="reading-ensemble">${e.ensemble}</p>
                     <p class="reading-role">
                       ${e.formatLabel} · ${e.year} · ${e.role}
