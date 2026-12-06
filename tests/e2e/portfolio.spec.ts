@@ -10,6 +10,20 @@ test.describe('Westbrook Johnson Blue Note artist portfolio', () => {
     await expect(page.getByRole('heading', { level: 1, name: /Westbrook\s+Johnson/i })).toBeVisible();
     await expect(page.getByText('TONE BY TONE!', { exact: true })).toBeVisible();
 
+    // Verify Unity dots are positioned inside .poster-upper and pause/play toggle works
+    const firstDot = page.locator('.unity-dot').first();
+    await expect(firstDot).toBeVisible();
+    const initialTransform = await firstDot.evaluate((el) => getComputedStyle(el).transform);
+    await page.waitForTimeout(180);
+    const movedTransform = await firstDot.evaluate((el) => getComputedStyle(el).transform);
+    expect(movedTransform).not.toBe(initialTransform);
+
+    const motionBtn = page.getByRole('button', { name: 'Pause Dots' });
+    await motionBtn.click();
+    await expect(page.getByRole('button', { name: 'Play Dots' })).toBeVisible();
+    await page.getByRole('button', { name: 'Play Dots' }).click();
+    await expect(page.getByRole('button', { name: 'Pause Dots' })).toBeVisible();
+
     const rig = page.locator('#rig');
     await expect(rig.getByText('King 2B', { exact: true })).toBeVisible();
     await expect(rig.getByText('Giddings Chubasco Small Bore with Dragon’s Breath')).toBeVisible();

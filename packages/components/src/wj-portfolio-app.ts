@@ -21,6 +21,7 @@ import {
   type MoodId,
   type PortfolioStore,
 } from './state/portfolio-state.js';
+import { UnityDotsController } from './motion/unity-dots-controller.js';
 
 const STORAGE_KEY = 'color-scheme';
 const MOOD_STORAGE_KEY = 'wj-mood';
@@ -29,16 +30,19 @@ const CONTACT_EMAIL = 'kwjtrio@gmail.com';
 export class WjPortfolioApp extends LitElement {
   private readonly store: PortfolioStore = createPortfolioStore();
   private readonly audio: CentralAudioManager = createAudioManager();
+  private readonly unityDots = new UnityDotsController();
   private unsubscribeAudio: (() => void) | null = null;
   private storageListener: ((e: StorageEvent) => void) | null = null;
   private contactSubmitted = false;
   private contactMailtoHref = '';
   private appearanceMenuOpen = false;
+  private dotsPaused = false;
 
   static properties = {
     contactSubmitted: { type: Boolean, state: true },
     contactMailtoHref: { type: String, state: true },
     appearanceMenuOpen: { type: Boolean, state: true },
+    dotsPaused: { type: Boolean, state: true },
   };
 
   static styles = css`
@@ -311,6 +315,8 @@ export class WjPortfolioApp extends LitElement {
     }
 
     .poster-upper {
+      position: relative;
+      overflow: hidden;
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
       align-items: start;
@@ -325,12 +331,14 @@ export class WjPortfolioApp extends LitElement {
     }
 
     .poster-stamps {
+      position: relative;
+      z-index: 1;
       display: flex;
       flex-direction: column;
       align-items: flex-end;
       align-self: end;
       justify-self: end;
-      gap: 1rem;
+      gap: 0.55rem;
     }
 
     /* Delicate Out to Lunch! / Unity catalog badge */
@@ -363,17 +371,39 @@ export class WjPortfolioApp extends LitElement {
       font-weight: 600;
     }
 
-    /* Unity + Cafe Bohemia + Destination... Out! monumental stacked typography */
-    .monumental-lockup {
-      display: grid;
-      gap: 0.15rem;
+    .dots-motion-btn {
+      appearance: none;
+      background: var(--en-color-canvas);
+      border: 1px solid var(--en-color-boundary);
+      color: var(--en-color-text-muted);
+      font-family: var(--en-font-code-family, ui-monospace, monospace);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.5rem;
+      cursor: pointer;
     }
 
-    .word-row {
-      display: flex;
-      align-items: center;
-      gap: clamp(0.75rem, 2vw, 1.75rem);
-      flex-wrap: wrap;
+    .dots-motion-btn:focus-visible {
+      outline: 2px solid var(--en-color-focus);
+      outline-offset: 2px;
+    }
+
+    @media (hover: hover) {
+      .dots-motion-btn:hover {
+        color: var(--en-color-text);
+        border-color: var(--en-color-text);
+      }
+    }
+
+    /* Unity + Cafe Bohemia + Destination... Out! monumental stacked typography */
+    .monumental-lockup {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 0.15rem;
+      pointer-events: none;
     }
 
     .poster-hero h1 {
@@ -385,64 +415,36 @@ export class WjPortfolioApp extends LitElement {
       letter-spacing: -0.03em;
       text-transform: uppercase;
       color: var(--en-color-text);
+      pointer-events: auto;
+    }
+
+    .poster-first,
+    .poster-surname {
+      display: block;
+      width: fit-content;
     }
 
     .poster-surname {
-      display: block;
       color: var(--en-color-action);
     }
 
-    /* Unity's 4 tumbling vermilion circles */
+    /* Unity's 4 kinetic circles bouncing within .poster-upper whitespace */
     .unity-dots {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.35rem;
-      align-self: center;
-      padding-block: 0.25rem;
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
     }
 
     .unity-dot {
-      width: clamp(1.25rem, 2.8vw, 2.35rem);
-      height: clamp(1.25rem, 2.8vw, 2.35rem);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: clamp(1.15rem, 2.6vw, 2.25rem);
+      height: clamp(1.15rem, 2.6vw, 2.25rem);
       border-radius: 9999px;
       background: var(--en-color-action);
-    }
-
-    .unity-dot:nth-child(2) {
-      transform: translateX(22%);
-    }
-
-    .unity-dot:nth-child(3) {
-      transform: translateX(-18%);
-    }
-
-    .unity-dots[data-playing='true'] .unity-dot {
-      @media (prefers-reduced-motion: no-preference) {
-        animation: unity-pulse 1.1s ease-in-out infinite alternate;
-      }
-    }
-
-    .unity-dots[data-playing='true'] .unity-dot:nth-child(2) {
-      animation-delay: 0.18s;
-    }
-
-    .unity-dots[data-playing='true'] .unity-dot:nth-child(3) {
-      animation-delay: 0.36s;
-    }
-
-    .unity-dots[data-playing='true'] .unity-dot:nth-child(4) {
-      animation-delay: 0.54s;
-    }
-
-    @keyframes unity-pulse {
-      from {
-        transform: scale(0.88);
-        opacity: 0.85;
-      }
-      to {
-        transform: scale(1.06);
-        opacity: 1;
-      }
+      will-change: transform;
     }
 
     /* Out to Lunch! pipe-separated condensed credit strip */
@@ -884,6 +886,7 @@ export class WjPortfolioApp extends LitElement {
   override connectedCallback(): void {
     super.connectedCallback();
     this.unsubscribeAudio = this.audio.subscribe(() => {
+      this.unityDots.setPlaying(this.audio.snapshot.get().isPlaying);
       this.requestUpdate();
     });
     if (typeof window !== 'undefined') {
@@ -897,8 +900,28 @@ export class WjPortfolioApp extends LitElement {
     }
   }
 
+  override firstUpdated(): void {
+    if (typeof window === 'undefined') return;
+    const posterUpper = this.renderRoot.querySelector<HTMLElement>('.poster-upper');
+    const dots = Array.from(this.renderRoot.querySelectorAll<HTMLElement>('.unity-dot'));
+    const obstacles = Array.from(
+      this.renderRoot.querySelectorAll<HTMLElement>(
+        '.poster-first, .poster-surname, .poster-stamps',
+      ),
+    );
+    if (posterUpper && dots.length > 0) {
+      this.unityDots.attach(posterUpper, dots, obstacles);
+      if (typeof document !== 'undefined' && document.fonts?.ready) {
+        void document.fonts.ready.then(() => {
+          this.unityDots.measure(false);
+        });
+      }
+    }
+  }
+
   override disconnectedCallback(): void {
     super.disconnectedCallback();
+    this.unityDots.detach();
     this.unsubscribeAudio?.();
     this.unsubscribeAudio = null;
     this.audio.dispose();
@@ -906,6 +929,11 @@ export class WjPortfolioApp extends LitElement {
       window.removeEventListener('storage', this.storageListener);
       this.storageListener = null;
     }
+  }
+
+  private toggleDotsMotion(): void {
+    this.dotsPaused = !this.dotsPaused;
+    this.unityDots.setPaused(this.dotsPaused);
   }
 
   private syncInitialAppearance(): void {
@@ -1325,33 +1353,40 @@ export class WjPortfolioApp extends LitElement {
       <main id="main-content" class="shell">
         <section id="top" class="poster-hero" aria-labelledby="hero-heading">
           <div class="poster-upper">
+            <div
+              class="unity-dots"
+              data-playing=${audioSnap.isPlaying ? 'true' : 'false'}
+              data-paused=${this.dotsPaused ? 'true' : 'false'}
+              aria-hidden="true"
+            >
+              <span class="unity-dot"></span>
+              <span class="unity-dot"></span>
+              <span class="unity-dot"></span>
+              <span class="unity-dot"></span>
+            </div>
+
             <div class="monumental-lockup">
               <h1 id="hero-heading">
-                <span class="word-row">
-                  <span>WESTBROOK</span>
-                  <span
-                    class="unity-dots"
-                    data-playing=${audioSnap.isPlaying ? 'true' : 'false'}
-                    aria-hidden="true"
-                  >
-                    <span class="unity-dot"></span>
-                    <span class="unity-dot"></span>
-                    <span class="unity-dot"></span>
-                    <span class="unity-dot"></span>
-                  </span>
-                </span>
+                <span class="poster-first">WESTBROOK</span>
                 <span class="poster-surname">JOHNSON</span>
               </h1>
             </div>
 
-            <div class="poster-stamps" aria-hidden="true">
-              <div class="bn-emblem">
+            <div class="poster-stamps">
+              <div class="bn-emblem" aria-hidden="true">
                 <span class="bn-stereo-box">STEREO · BROOKLYN</span>
                 <div class="bn-oval-row">
                   <span class="bn-oval">2006</span>
                   <span>TROMBONE</span>
                 </div>
               </div>
+              <button
+                type="button"
+                class="dots-motion-btn"
+                @click=${this.toggleDotsMotion}
+              >
+                ${this.dotsPaused ? 'Play Dots' : 'Pause Dots'}
+              </button>
             </div>
           </div>
 

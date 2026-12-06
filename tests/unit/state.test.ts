@@ -76,4 +76,19 @@ describe('Portfolio signal state & central audio manager', () => {
     store.slidePosition.set(7);
     expect(store.slideNoteLabel.get()).toBe('7th · E3 (164.8 Hz)');
   });
+
+  it('spawns Unity dots in open whitespace and bounces them off typography obstacles', async () => {
+    const { findOpenSpawnPosition, resolveCircleRectCollision } = await import(
+      '../../packages/components/src/motion/unity-dots-controller.js'
+    );
+    const obstacle = { left: 0, top: 0, right: 320, bottom: 200 };
+    const spawn = findOpenSpawnPosition(640, 220, 16, [obstacle], [], 0);
+    expect(spawn.x).toBeGreaterThan(obstacle.right);
+
+    const dot = { x: 330, y: 100, vx: -40, vy: 10, r: 16 };
+    const hit = resolveCircleRectCollision(dot, obstacle);
+    expect(hit).toBe(true);
+    expect(dot.x).toBeGreaterThanOrEqual(obstacle.right + dot.r - 0.01);
+    expect(dot.vx).toBeGreaterThan(0);
+  });
 });
