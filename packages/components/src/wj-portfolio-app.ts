@@ -328,6 +328,7 @@ export class WjPortfolioApp extends LitElement {
     @media (max-width: 720px) {
       .poster-upper {
         grid-template-columns: 1fr;
+        row-gap: clamp(2.5rem, 7vw, 3.5rem);
       }
     }
 
@@ -423,10 +424,12 @@ export class WjPortfolioApp extends LitElement {
     .poster-surname {
       display: block;
       width: fit-content;
+      text-box: trim-both cap alphabetic;
     }
 
     .poster-surname {
       color: var(--en-color-action);
+      margin-top: 0.08em;
     }
 
     /* Unity's 4 kinetic circles bouncing within .poster-upper whitespace */
@@ -1381,11 +1384,11 @@ export class WjPortfolioApp extends LitElement {
                 ${this.dotsPaused ? 'Play Dots' : 'Pause Dots'}
               </button>
               <div class="bn-emblem" aria-hidden="true">
-                <span class="bn-stereo-box">STEREO · BROOKLYN</span>
                 <div class="bn-oval-row">
                   <span class="bn-oval">2006</span>
                   <span>TROMBONE</span>
                 </div>
+                <span class="bn-stereo-box">STEREO · BROOKLYN</span>
               </div>
             </div>
           </div>

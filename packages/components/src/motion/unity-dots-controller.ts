@@ -232,7 +232,7 @@ export class UnityDotsController {
     this.width = containerRect.width;
     this.height = containerRect.height;
 
-    const margin = 4;
+    const margin = 0;
     this.obstacleRects = this.obstacles
       .map((el) => el.getBoundingClientRect())
       .filter((r) => r.width > 0 && r.height > 0)
