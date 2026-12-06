@@ -299,7 +299,7 @@ export class WjPortfolioApp extends LitElement {
     main {
       display: grid;
       gap: clamp(3.5rem, 7vw, 5.5rem);
-      padding-block: clamp(1.5rem, 3vw, 2.75rem) clamp(4rem, 7vw, 6rem);
+      padding-block: 0 clamp(4rem, 7vw, 6rem);
     }
 
     main > section {
@@ -321,7 +321,8 @@ export class WjPortfolioApp extends LitElement {
       grid-template-columns: minmax(0, 1fr) auto;
       align-items: start;
       gap: 1.5rem;
-      padding-top: clamp(0.5rem, 2vw, 1.5rem);
+      padding-top: clamp(2rem, 5vw, 4.25rem);
+      padding-bottom: clamp(1.25rem, 2.5vw, 2rem);
     }
 
     @media (max-width: 720px) {
@@ -449,7 +450,6 @@ export class WjPortfolioApp extends LitElement {
 
     /* Out to Lunch! pipe-separated condensed credit strip */
     .credit-strip {
-      margin-top: clamp(1.25rem, 2.5vw, 2rem);
       padding-block: 0.6rem;
       border-top: 1px solid var(--en-color-text);
       border-bottom: 1px solid var(--en-color-text);
