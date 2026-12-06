@@ -906,7 +906,7 @@ export class WjPortfolioApp extends LitElement {
     const dots = Array.from(this.renderRoot.querySelectorAll<HTMLElement>('.unity-dot'));
     const obstacles = Array.from(
       this.renderRoot.querySelectorAll<HTMLElement>(
-        '.poster-first, .poster-surname, .poster-stamps',
+        '.poster-first, .poster-surname, .dots-motion-btn, .bn-stereo-box, .bn-oval-row',
       ),
     );
     if (posterUpper && dots.length > 0) {
