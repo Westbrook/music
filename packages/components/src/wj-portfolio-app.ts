@@ -1373,13 +1373,6 @@ export class WjPortfolioApp extends LitElement {
             </div>
 
             <div class="poster-stamps">
-              <div class="bn-emblem" aria-hidden="true">
-                <span class="bn-stereo-box">STEREO · BROOKLYN</span>
-                <div class="bn-oval-row">
-                  <span class="bn-oval">2006</span>
-                  <span>TROMBONE</span>
-                </div>
-              </div>
               <button
                 type="button"
                 class="dots-motion-btn"
@@ -1387,6 +1380,13 @@ export class WjPortfolioApp extends LitElement {
               >
                 ${this.dotsPaused ? 'Play Dots' : 'Pause Dots'}
               </button>
+              <div class="bn-emblem" aria-hidden="true">
+                <span class="bn-stereo-box">STEREO · BROOKLYN</span>
+                <div class="bn-oval-row">
+                  <span class="bn-oval">2006</span>
+                  <span>TROMBONE</span>
+                </div>
+              </div>
             </div>
           </div>
 
