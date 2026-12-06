@@ -24,7 +24,7 @@
       rel="stylesheet"
       href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Syne:wght@700;800&display=swap"
     />
-    <script type="module" crossorigin src="./assets/index-PSIiGtFK.js"></script>
+    <script type="module" crossorigin src="./assets/index-DXd6Bbux.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-DVkxx7XO.css">
   </head>
   <body>
@@ -305,6 +305,8 @@
     }
 
     .poster-upper {
+      position: relative;
+      overflow: hidden;
       display: grid;
       grid-template-columns: minmax(0, 1fr) auto;
       align-items: start;
@@ -319,12 +321,14 @@
     }
 
     .poster-stamps {
+      position: relative;
+      z-index: 1;
       display: flex;
       flex-direction: column;
       align-items: flex-end;
       align-self: end;
       justify-self: end;
-      gap: 1rem;
+      gap: 0.55rem;
     }
 
     /* Delicate Out to Lunch! / Unity catalog badge */
@@ -357,17 +361,39 @@
       font-weight: 600;
     }
 
-    /* Unity + Cafe Bohemia + Destination... Out! monumental stacked typography */
-    .monumental-lockup {
-      display: grid;
-      gap: 0.15rem;
+    .dots-motion-btn {
+      appearance: none;
+      background: var(--en-color-canvas);
+      border: 1px solid var(--en-color-boundary);
+      color: var(--en-color-text-muted);
+      font-family: var(--en-font-code-family, ui-monospace, monospace);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.5rem;
+      cursor: pointer;
     }
 
-    .word-row {
-      display: flex;
-      align-items: center;
-      gap: clamp(0.75rem, 2vw, 1.75rem);
-      flex-wrap: wrap;
+    .dots-motion-btn:focus-visible {
+      outline: 2px solid var(--en-color-focus);
+      outline-offset: 2px;
+    }
+
+    @media (hover: hover) {
+      .dots-motion-btn:hover {
+        color: var(--en-color-text);
+        border-color: var(--en-color-text);
+      }
+    }
+
+    /* Unity + Cafe Bohemia + Destination... Out! monumental stacked typography */
+    .monumental-lockup {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      gap: 0.15rem;
+      pointer-events: none;
     }
 
     .poster-hero h1 {
@@ -379,64 +405,36 @@
       letter-spacing: -0.03em;
       text-transform: uppercase;
       color: var(--en-color-text);
+      pointer-events: auto;
+    }
+
+    .poster-first,
+    .poster-surname {
+      display: block;
+      width: fit-content;
     }
 
     .poster-surname {
-      display: block;
       color: var(--en-color-action);
     }
 
-    /* Unity's 4 tumbling vermilion circles */
+    /* Unity's 4 kinetic circles bouncing within .poster-upper whitespace */
     .unity-dots {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 0.35rem;
-      align-self: center;
-      padding-block: 0.25rem;
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
     }
 
     .unity-dot {
-      width: clamp(1.25rem, 2.8vw, 2.35rem);
-      height: clamp(1.25rem, 2.8vw, 2.35rem);
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: clamp(1.15rem, 2.6vw, 2.25rem);
+      height: clamp(1.15rem, 2.6vw, 2.25rem);
       border-radius: 9999px;
       background: var(--en-color-action);
-    }
-
-    .unity-dot:nth-child(2) {
-      transform: translateX(22%);
-    }
-
-    .unity-dot:nth-child(3) {
-      transform: translateX(-18%);
-    }
-
-    .unity-dots[data-playing='true'] .unity-dot {
-      @media (prefers-reduced-motion: no-preference) {
-        animation: unity-pulse 1.1s ease-in-out infinite alternate;
-      }
-    }
-
-    .unity-dots[data-playing='true'] .unity-dot:nth-child(2) {
-      animation-delay: 0.18s;
-    }
-
-    .unity-dots[data-playing='true'] .unity-dot:nth-child(3) {
-      animation-delay: 0.36s;
-    }
-
-    .unity-dots[data-playing='true'] .unity-dot:nth-child(4) {
-      animation-delay: 0.54s;
-    }
-
-    @keyframes unity-pulse {
-      from {
-        transform: scale(0.88);
-        opacity: 0.85;
-      }
-      to {
-        transform: scale(1.06);
-        opacity: 1;
-      }
+      will-change: transform;
     }
 
     /* Out to Lunch! pipe-separated condensed credit strip */
@@ -873,7 +871,7 @@
       display: grid;
       gap: var(--en-space-4, 1rem);
     }
-  </style><!--lit-part oLntvH+6S3E=-->
+  </style><!--lit-part R/+lgwwXvw8=-->
       <header class="site-header">
         <!--lit-node 1--><a
           class="skip-link"
@@ -2706,33 +2704,40 @@
       <main id="main-content" class="shell">
         <section id="top" class="poster-hero" aria-labelledby="hero-heading">
           <div class="poster-upper">
+            <!--lit-node 27--><div
+              class="unity-dots"
+              data-playing="false"
+              data-paused="false"
+              aria-hidden="true"
+            >
+              <span class="unity-dot"></span>
+              <span class="unity-dot"></span>
+              <span class="unity-dot"></span>
+              <span class="unity-dot"></span>
+            </div>
+
             <div class="monumental-lockup">
               <h1 id="hero-heading">
-                <span class="word-row">
-                  <span>WESTBROOK</span>
-                  <!--lit-node 31--><span
-                    class="unity-dots"
-                    data-playing="false"
-                    aria-hidden="true"
-                  >
-                    <span class="unity-dot"></span>
-                    <span class="unity-dot"></span>
-                    <span class="unity-dot"></span>
-                    <span class="unity-dot"></span>
-                  </span>
-                </span>
+                <span class="poster-first">WESTBROOK</span>
                 <span class="poster-surname">JOHNSON</span>
               </h1>
             </div>
 
-            <div class="poster-stamps" aria-hidden="true">
-              <div class="bn-emblem">
+            <div class="poster-stamps">
+              <div class="bn-emblem" aria-hidden="true">
                 <span class="bn-stereo-box">STEREO · BROOKLYN</span>
                 <div class="bn-oval-row">
                   <span class="bn-oval">2006</span>
                   <span>TROMBONE</span>
                 </div>
               </div>
+              <!--lit-node 42--><button
+                type="button"
+                class="dots-motion-btn"
+                
+              >
+                <!--lit-part-->Pause Dots<!--/lit-part-->
+              </button>
             </div>
           </div>
 
@@ -2756,7 +2761,7 @@
                 effects pedals, written scores, and unrepeatable Brooklyn ensemble improvisation.
               </p>
               <div class="hero-actions">
-                <!--lit-node 58--><en-button   variant="primary" defer-hydration><template shadowroot="open" shadowrootmode="open"><style data-en-static-styles="v1">:host, .en-foundation { --_en-sized-font-ui-size: calc(var(--en-font-ui-size-small, 1rem) * var(--_en-size-small, 0) + var(--en-font-ui-size-medium, 1rem) * var(--_en-size-medium, 1) + var(--en-font-ui-size-large, 1.125rem) * var(--_en-size-large, 0)); } 
+                <!--lit-node 59--><en-button   variant="primary" defer-hydration><template shadowroot="open" shadowrootmode="open"><style data-en-static-styles="v1">:host, .en-foundation { --_en-sized-font-ui-size: calc(var(--en-font-ui-size-small, 1rem) * var(--_en-size-small, 0) + var(--en-font-ui-size-medium, 1rem) * var(--_en-size-medium, 1) + var(--en-font-ui-size-large, 1.125rem) * var(--_en-size-large, 0)); } 
   
   :host, .en-foundation { --_en-size-small: 0; --_en-size-medium: 1; --_en-size-large: 0; }
   :host([size='inherit']), .en-foundation[data-size='inherit'] { --_en-size-small: inherit; --_en-size-medium: inherit; --_en-size-large: inherit; }
@@ -3071,7 +3076,7 @@
 <!--/lit-part--></template>
                   Spin Recordings
                 </en-button>
-                <!--lit-node 59--><en-button   variant="secondary" defer-hydration><template shadowroot="open" shadowrootmode="open"><style data-en-static-styles="v1">:host, .en-foundation { --_en-sized-font-ui-size: calc(var(--en-font-ui-size-small, 1rem) * var(--_en-size-small, 0) + var(--en-font-ui-size-medium, 1rem) * var(--_en-size-medium, 1) + var(--en-font-ui-size-large, 1.125rem) * var(--_en-size-large, 0)); } 
+                <!--lit-node 60--><en-button   variant="secondary" defer-hydration><template shadowroot="open" shadowrootmode="open"><style data-en-static-styles="v1">:host, .en-foundation { --_en-sized-font-ui-size: calc(var(--en-font-ui-size-small, 1rem) * var(--_en-size-small, 0) + var(--en-font-ui-size-medium, 1rem) * var(--_en-size-medium, 1) + var(--en-font-ui-size-large, 1.125rem) * var(--_en-size-large, 0)); } 
   
   :host, .en-foundation { --_en-size-small: 0; --_en-size-medium: 1; --_en-size-large: 0; }
   :host([size='inherit']), .en-foundation[data-size='inherit'] { --_en-size-small: inherit; --_en-size-medium: inherit; --_en-size-large: inherit; }
@@ -3394,7 +3399,7 @@
         <section id="bench" aria-labelledby="bench-heading">
           <div class="section-head">
             <h2 id="bench-heading">Soundcheck Bench</h2>
-            <!--lit-node 63--><en-badge  variant="accent" defer-hydration><template shadowroot="open" shadowrootmode="open"><style data-en-static-styles="v1">:host, .en-foundation { --_en-sized-font-ui-size: calc(var(--en-font-ui-size-small, 1rem) * var(--_en-size-small, 0) + var(--en-font-ui-size-medium, 1rem) * var(--_en-size-medium, 1) + var(--en-font-ui-size-large, 1.125rem) * var(--_en-size-large, 0)); } 
+            <!--lit-node 64--><en-badge  variant="accent" defer-hydration><template shadowroot="open" shadowrootmode="open"><style data-en-static-styles="v1">:host, .en-foundation { --_en-sized-font-ui-size: calc(var(--en-font-ui-size-small, 1rem) * var(--_en-size-small, 0) + var(--en-font-ui-size-medium, 1rem) * var(--_en-size-medium, 1) + var(--en-font-ui-size-large, 1.125rem) * var(--_en-size-large, 0)); } 
   
   :host, .en-foundation { --_en-size-small: 0; --_en-size-medium: 1; --_en-size-large: 0; }
   :host([size='inherit']), .en-foundation[data-size='inherit'] { --_en-size-small: inherit; --_en-size-medium: inherit; --_en-size-large: inherit; }
@@ -3517,7 +3522,7 @@
 <!--/lit-part--></template>King 2B · Live DSP</en-badge>
           </div>
 
-          <!--lit-node 64--><wj-signal-chain
+          <!--lit-node 65--><wj-signal-chain
             
             
             
@@ -7479,7 +7484,7 @@
             <h2 id="listen-heading">Recorded &amp; Live Works</h2>
           </div>
 
-          <!--lit-node 68--><wj-liner-sheet
+          <!--lit-node 69--><wj-liner-sheet
             
             
             
@@ -8550,7 +8555,7 @@
         <section id="rig" aria-labelledby="rig-heading">
           <div class="section-head">
             <h2 id="rig-heading">The Hardware</h2>
-            <!--lit-node 72--><en-button    size="small" variant="secondary" defer-hydration><template shadowroot="open" shadowrootmode="open"><style data-en-static-styles="v1">:host, .en-foundation { --_en-sized-font-ui-size: calc(var(--en-font-ui-size-small, 1rem) * var(--_en-size-small, 0) + var(--en-font-ui-size-medium, 1rem) * var(--_en-size-medium, 1) + var(--en-font-ui-size-large, 1.125rem) * var(--_en-size-large, 0)); } 
+            <!--lit-node 73--><en-button    size="small" variant="secondary" defer-hydration><template shadowroot="open" shadowrootmode="open"><style data-en-static-styles="v1">:host, .en-foundation { --_en-sized-font-ui-size: calc(var(--en-font-ui-size-small, 1rem) * var(--_en-size-small, 0) + var(--en-font-ui-size-medium, 1rem) * var(--_en-size-medium, 1) + var(--en-font-ui-size-large, 1.125rem) * var(--_en-size-large, 0)); } 
   
   :host, .en-foundation { --_en-size-small: 0; --_en-size-medium: 1; --_en-size-large: 0; }
   :host([size='inherit']), .en-foundation[data-size='inherit'] { --_en-size-small: inherit; --_en-size-medium: inherit; --_en-size-large: inherit; }
@@ -8946,7 +8951,7 @@
           <div class="section-head">
             <h2 id="about-heading">Tone by Tone</h2>
 
-            <!--lit-node 78--><en-segmented-control data-en-selection-children="{&quot;version&quot;:1,&quot;kind&quot;:&quot;segmented&quot;,&quot;value&quot;:&quot;full&quot;,&quot;items&quot;:[{&quot;key&quot;:&quot;ssr-0&quot;,&quot;value&quot;:&quot;full&quot;,&quot;label&quot;:&quot;&quot;,&quot;disabled&quot;:false,&quot;hidden&quot;:false},{&quot;key&quot;:&quot;ssr-1&quot;,&quot;value&quot;:&quot;deconstructed&quot;,&quot;label&quot;:&quot;&quot;,&quot;disabled&quot;:false,&quot;hidden&quot;:false}]}"
+            <!--lit-node 79--><en-segmented-control data-en-selection-children="{&quot;version&quot;:1,&quot;kind&quot;:&quot;segmented&quot;,&quot;value&quot;:&quot;full&quot;,&quot;items&quot;:[{&quot;key&quot;:&quot;ssr-0&quot;,&quot;value&quot;:&quot;full&quot;,&quot;label&quot;:&quot;&quot;,&quot;disabled&quot;:false,&quot;hidden&quot;:false},{&quot;key&quot;:&quot;ssr-1&quot;,&quot;value&quot;:&quot;deconstructed&quot;,&quot;label&quot;:&quot;&quot;,&quot;disabled&quot;:false,&quot;hidden&quot;:false}]}"
               
               
               
@@ -9485,8 +9490,8 @@
     <!--lit-part hDitykqN/S4=--><!--lit-node 0--><div id="description" part="description" class="en-description"><slot name="description"><span class="en-description-fallback"><!--lit-part--><!--/lit-part--></span></slot></div><!--/lit-part-->
     <!--lit-part--><!--/lit-part-->
   </fieldset><!--/lit-part--></template>
-              <!--lit-node 79--><en-segmented-item slot="en-selection-ssr-0"   value="full" label="Full Bio" defer-hydration><template shadowroot="open" shadowrootmode="open"><style data-en-static-styles="v1">:host { display: contents; } :host([hidden]) { display: none !important; }</style><!--lit-part Pz0gobCCM4E=--><slot><!--lit-part-->Full Bio<!--/lit-part--></slot><!--/lit-part--></template>Full Bio</en-segmented-item>
-              <!--lit-node 80--><en-segmented-item slot="en-selection-ssr-1"   value="deconstructed" label="Deconstructed" defer-hydration><template shadowroot="open" shadowrootmode="open"><style data-en-static-styles="v1">:host { display: contents; } :host([hidden]) { display: none !important; }</style><!--lit-part Pz0gobCCM4E=--><slot><!--lit-part-->Deconstructed<!--/lit-part--></slot><!--/lit-part--></template>
+              <!--lit-node 80--><en-segmented-item slot="en-selection-ssr-0"   value="full" label="Full Bio" defer-hydration><template shadowroot="open" shadowrootmode="open"><style data-en-static-styles="v1">:host { display: contents; } :host([hidden]) { display: none !important; }</style><!--lit-part Pz0gobCCM4E=--><slot><!--lit-part-->Full Bio<!--/lit-part--></slot><!--/lit-part--></template>Full Bio</en-segmented-item>
+              <!--lit-node 81--><en-segmented-item slot="en-selection-ssr-1"   value="deconstructed" label="Deconstructed" defer-hydration><template shadowroot="open" shadowrootmode="open"><style data-en-static-styles="v1">:host { display: contents; } :host([hidden]) { display: none !important; }</style><!--lit-part Pz0gobCCM4E=--><slot><!--lit-part-->Deconstructed<!--/lit-part--></slot><!--/lit-part--></template>
                 Deconstructed
               </en-segmented-item>
             </en-segmented-control>
@@ -9499,7 +9504,7 @@
               <div class="practice-accent-bar" aria-hidden="true"></div>
               <div class="practice-notes-head">
                 <span class="practice-notes-label">Practice &amp; Lineage · Liner Notes</span>
-                <!--lit-node 87--><en-badge  variant="accent" defer-hydration><template shadowroot="open" shadowrootmode="open"><style data-en-static-styles="v1">:host, .en-foundation { --_en-sized-font-ui-size: calc(var(--en-font-ui-size-small, 1rem) * var(--_en-size-small, 0) + var(--en-font-ui-size-medium, 1rem) * var(--_en-size-medium, 1) + var(--en-font-ui-size-large, 1.125rem) * var(--_en-size-large, 0)); } 
+                <!--lit-node 88--><en-badge  variant="accent" defer-hydration><template shadowroot="open" shadowrootmode="open"><style data-en-static-styles="v1">:host, .en-foundation { --_en-sized-font-ui-size: calc(var(--en-font-ui-size-small, 1rem) * var(--_en-size-small, 0) + var(--en-font-ui-size-medium, 1rem) * var(--_en-size-medium, 1) + var(--en-font-ui-size-large, 1.125rem) * var(--_en-size-large, 0)); } 
   
   :host, .en-foundation { --_en-size-small: 0; --_en-size-medium: 1; --_en-size-large: 0; }
   :host([size='inherit']), .en-foundation[data-size='inherit'] { --_en-size-small: inherit; --_en-size-medium: inherit; --_en-size-large: inherit; }
@@ -9622,7 +9627,7 @@
 <!--/lit-part--></template>Scores &amp; Method</en-badge>
               </div>
 
-              <!--lit-node 88--><en-accordion  multiple defer-hydration><template shadowroot="open" shadowrootmode="open"><style data-en-static-styles="v1">:host, .en-foundation { --_en-sized-font-ui-size: calc(var(--en-font-ui-size-small, 1rem) * var(--_en-size-small, 0) + var(--en-font-ui-size-medium, 1rem) * var(--_en-size-medium, 1) + var(--en-font-ui-size-large, 1.125rem) * var(--_en-size-large, 0)); } 
+              <!--lit-node 89--><en-accordion  multiple defer-hydration><template shadowroot="open" shadowrootmode="open"><style data-en-static-styles="v1">:host, .en-foundation { --_en-sized-font-ui-size: calc(var(--en-font-ui-size-small, 1rem) * var(--_en-size-small, 0) + var(--en-font-ui-size-medium, 1rem) * var(--_en-size-medium, 1) + var(--en-font-ui-size-large, 1.125rem) * var(--_en-size-large, 0)); } 
   
   :host, .en-foundation { --_en-size-small: 0; --_en-size-medium: 1; --_en-size-large: 0; }
   :host([size='inherit']), .en-foundation[data-size='inherit'] { --_en-size-small: inherit; --_en-size-medium: inherit; --_en-size-large: inherit; }
@@ -10078,7 +10083,7 @@
     .en-rating-item:has(:focus-visible), .en-rating-clear:has(:focus-visible), .en-segmented-item:has(:focus-visible) { outline-color: Highlight; }
   }
 </style><!--lit-part SyVmQ06dJQ0=--><div class="en-accordion" part="base"><!--lit-node 1--><slot ></slot></div><!--/lit-part--></template>
-                <!--lit-node 89--><en-accordion-item
+                <!--lit-node 90--><en-accordion-item
                   
                   
                   
@@ -10559,7 +10564,7 @@
                     reassembles it into live, unrepeatable textures.
                   </p>
                 </en-accordion-item>
-                <!--lit-node 91--><en-accordion-item
+                <!--lit-node 92--><en-accordion-item
                   
                   
                   
@@ -11040,7 +11045,7 @@
                     Kitty Brazelton, Allen Shawn, Milford Graves, and Bruce Williamson.
                   </p>
                 </en-accordion-item>
-                <!--lit-node 96--><en-accordion-item
+                <!--lit-node 97--><en-accordion-item
                   
                   
                   
@@ -11548,7 +11553,7 @@
         <div class="shell footer-inner">
           <div class="footer-top">
             <h2>Booking, Ensembles &amp; Collaborations</h2>
-            <!--lit-node 115--><en-button   variant="primary" defer-hydration><template shadowroot="open" shadowrootmode="open"><style data-en-static-styles="v1">:host, .en-foundation { --_en-sized-font-ui-size: calc(var(--en-font-ui-size-small, 1rem) * var(--_en-size-small, 0) + var(--en-font-ui-size-medium, 1rem) * var(--_en-size-medium, 1) + var(--en-font-ui-size-large, 1.125rem) * var(--_en-size-large, 0)); } 
+            <!--lit-node 116--><en-button   variant="primary" defer-hydration><template shadowroot="open" shadowrootmode="open"><style data-en-static-styles="v1">:host, .en-foundation { --_en-sized-font-ui-size: calc(var(--en-font-ui-size-small, 1rem) * var(--_en-size-small, 0) + var(--en-font-ui-size-medium, 1rem) * var(--_en-size-medium, 1) + var(--en-font-ui-size-large, 1.125rem) * var(--_en-size-large, 0)); } 
   
   :host, .en-foundation { --_en-size-small: 0; --_en-size-medium: 1; --_en-size-large: 0; }
   :host([size='inherit']), .en-foundation[data-size='inherit'] { --_en-size-small: inherit; --_en-size-medium: inherit; --_en-size-large: inherit; }
@@ -12529,7 +12534,7 @@
         </div>
       </footer>
 
-      <!--lit-node 119--><wj-now-playing
+      <!--lit-node 120--><wj-now-playing
         
         
         
@@ -13068,7 +13073,7 @@
         </aside>
       <!--/lit-part--></template></wj-now-playing>
 
-      <!--lit-node 120--><en-drawer
+      <!--lit-node 121--><en-drawer
         
         
         
