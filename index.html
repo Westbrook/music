@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en" data-en-theme="blue-note-sleeve" data-en-appearance="auto">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      try {
+        var saved = localStorage.getItem('color-scheme');
+        if (saved === 'light' || saved === 'dark') {
+          document.querySelector('meta[name="color-scheme"]').content = saved;
+          document.documentElement.setAttribute('data-en-appearance', saved);
+        }
+      } catch (e) {}
+    </script>
+    <title>Westbrook Johnson — Trombone, Mutes &amp; Pedals</title>
+    <meta
+      name="description"
+      content="Brooklyn-based trombonist, composer, and improviser Westbrook Johnson — deconstructing the trombone tone by tone with mutes, guitar effects pedals, and ensemble improvisation."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;700;800&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Syne:wght@700;800&display=swap"
+    />
+  </head>
+  <body>
+    <!-- Static form schema for Netlify Forms detection -->
+    <form name="booking" data-netlify="true" hidden>
+      <input type="text" name="name" />
+      <input type="email" name="email" />
+      <textarea name="message"></textarea>
+    </form>
+
+    <!--SSR_START--><wj-portfolio-app></wj-portfolio-app><!--SSR_END-->
+
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

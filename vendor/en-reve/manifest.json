@@ -1,0 +1,28 @@
+{
+  "source": "local",
+  "ref": "main",
+  "commit": "3204cb47cf37bf1c51216896507705d2fa3e8b52",
+  "updatedAt": "2026-12-03T00:27:43.431Z",
+  "packages": {
+    "@en-reve/tokens": {
+      "version": "0.1.0",
+      "tarball": "vendor/en-reve/en-reve-tokens.tgz"
+    },
+    "@en-reve/styles": {
+      "version": "0.1.0",
+      "tarball": "vendor/en-reve/en-reve-styles.tgz"
+    },
+    "@en-reve/primitives": {
+      "version": "0.1.0",
+      "tarball": "vendor/en-reve/en-reve-primitives.tgz"
+    },
+    "@en-reve/elements": {
+      "version": "0.1.0",
+      "tarball": "vendor/en-reve/en-reve-elements.tgz"
+    },
+    "@en-reve/ssr": {
+      "version": "0.1.0",
+      "tarball": "vendor/en-reve/en-reve-ssr.tgz"
+    }
+  }
+}
