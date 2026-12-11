@@ -174,8 +174,10 @@ test.describe('Westbrook Johnson Blue Note artist portfolio', () => {
     const darkResults = await new AxeBuilder({ page }).analyze();
     expect(darkResults.violations).toEqual([]);
 
-    // Mobile viewport check: .site-header <= 120px, .nav-links full 375px width, wj-now-playing === 70px
+    // Mobile viewport check: no horizontal overflow, .site-header <= 120px, .nav-links full 375px width, wj-now-playing === 70px
     await page.setViewportSize({ width: 375, height: 812 });
+    const scrollWidth = await page.evaluate(() => document.documentElement.scrollWidth);
+    expect(scrollWidth).toBeLessThanOrEqual(375);
     const headerBox = await page.locator('header.site-header').boundingBox();
     expect(headerBox?.height).toBeLessThanOrEqual(120);
     const navBox = await page.locator('header nav.nav-links').boundingBox();

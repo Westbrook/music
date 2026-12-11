@@ -301,11 +301,13 @@ export class WjPortfolioApp extends LitElement {
 
     main {
       display: grid;
+      grid-template-columns: minmax(0, 1fr);
       gap: clamp(3.5rem, 7vw, 5.5rem);
       padding-block: 0 clamp(4rem, 7vw, 6rem);
     }
 
     main > section {
+      min-width: 0;
       scroll-margin-top: 5rem;
     }
 
@@ -760,11 +762,12 @@ export class WjPortfolioApp extends LitElement {
 
     @media (max-width: 860px) {
       .practice-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
       }
     }
 
     .notation-col {
+      min-width: 0;
       display: flex;
       flex-direction: column;
       gap: 1rem;
@@ -1592,14 +1595,15 @@ export class WjPortfolioApp extends LitElement {
               </p>
               <div class="hero-actions">
                 <a
-                  class="cta-link cta-link-primary"
+                  class="cta-link"
+                  data-variant="primary"
                   href="#listen"
                   @click=${(e: Event) => this.handleAnchorClick(e, 'listen')}
                 >
                   Spin Recordings
                 </a>
                 <a
-                  class="cta-link cta-link-secondary"
+                  class="cta-link"
                   href="#bench"
                   @click=${(e: Event) => this.handleAnchorClick(e, 'bench')}
                 >
@@ -1655,7 +1659,8 @@ export class WjPortfolioApp extends LitElement {
           <div class="section-head">
             <h2 id="rig-heading">The Hardware</h2>
             <a
-              class="cta-link cta-link-secondary cta-link-sm"
+              class="cta-link"
+              data-size="small"
               href="#bench"
               @click=${(e: Event) => this.handleAnchorClick(e, 'bench')}
             >
