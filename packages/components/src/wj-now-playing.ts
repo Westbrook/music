@@ -1,5 +1,6 @@
 import { LitElement, css, html } from 'lit';
 import type { AudioSnapshot } from './audio/audio-manager.js';
+import { iconArrowUpRight, iconPause, iconPlay } from './icons.js';
 
 function formatTime(seconds: number): string {
   if (!Number.isFinite(seconds) || seconds < 0) return '0:00';
@@ -38,7 +39,7 @@ export class WjNowPlaying extends LitElement {
       box-sizing: border-box;
       background: var(--en-color-surface);
       border-top: 2px solid var(--en-color-action);
-      box-shadow: 0 -8px 24px color-mix(in srgb, #000000 12%, transparent);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
     }
 
     .inner {
@@ -138,12 +139,52 @@ export class WjNowPlaying extends LitElement {
     }
 
     .primary-play-btn {
-      min-inline-size: 4.75rem;
+      min-inline-size: 5.5rem;
     }
 
     .primary-play-btn::part(control) {
       width: 100%;
       justify-content: center;
+      transition: transform 120ms var(--wj-ease-out, ease-out);
+    }
+
+    .primary-play-btn::part(control):active {
+      transform: scale(0.97);
+    }
+
+    .btn-inner {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .icon-swap {
+      position: relative;
+      display: inline-grid;
+      place-items: center;
+      width: 14px;
+      height: 14px;
+    }
+
+    .icon-layer {
+      grid-area: 1 / 1;
+      display: inline-flex;
+      transition:
+        opacity 180ms var(--wj-ease-out, ease-out),
+        transform 180ms var(--wj-ease-out, ease-out),
+        filter 180ms var(--wj-ease-out, ease-out);
+    }
+
+    .icon-layer[data-shown='false'] {
+      opacity: 0;
+      transform: scale(0.35);
+      filter: blur(3px);
+    }
+
+    .ext-link-content {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
     }
 
     .secondary-controls {
@@ -189,7 +230,7 @@ export class WjNowPlaying extends LitElement {
     /* Compact 70px mobile bar with expandable drawer controls */
     @media (max-width: 720px) {
       .bar[data-expanded='false'] {
-        height: 70px;
+        height: calc(70px + env(safe-area-inset-bottom, 0px));
         overflow: hidden;
       }
 
@@ -218,10 +259,24 @@ export class WjNowPlaying extends LitElement {
         grid-column: 1 / -1;
         padding-top: 0.5rem;
         border-top: 1px solid var(--en-color-line);
+        @media (prefers-reduced-motion: no-preference) {
+          animation: drawer-reveal 200ms var(--wj-ease-drawer, cubic-bezier(0.32, 0.72, 0, 1));
+        }
       }
 
       .expand-toggle {
         display: inline-flex;
+      }
+    }
+
+    @keyframes drawer-reveal {
+      from {
+        opacity: 0;
+        transform: translateY(6px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
       }
     }
   `;
@@ -285,7 +340,7 @@ export class WjNowPlaying extends LitElement {
               <p class="title">${activeTrack.title}</p>
             </div>
             <p class="sub">${activeTrack.subtitle}</p>
-            ${error ? html`<p class="error">${error}</p>` : ''}
+            ${error ? html`<p class="error" role="alert">${error}</p>` : ''}
           </div>
 
           <div class="secondary-controls">
@@ -317,7 +372,7 @@ export class WjNowPlaying extends LitElement {
                     rel="noopener noreferrer"
                     size="small"
                   >
-                    MP3 ↗
+                    <span class="ext-link-content">MP3 ${iconArrowUpRight()}</span>
                   </en-link>
                 `
               : ''}
@@ -342,7 +397,13 @@ export class WjNowPlaying extends LitElement {
               variant="primary"
               @click=${() => this.emit('wj-audio-toggle')}
             >
-              ${isPlaying ? 'Pause' : 'Play'}
+              <span class="btn-inner">
+                <span class="icon-swap" aria-hidden="true">
+                  <span class="icon-layer" data-shown=${isPlaying ? 'false' : 'true'}>${iconPlay()}</span>
+                  <span class="icon-layer" data-shown=${isPlaying ? 'true' : 'false'}>${iconPause()}</span>
+                </span>
+                <span>${isPlaying ? 'Pause' : 'Play'}</span>
+              </span>
             </en-button>
             <en-button
               class="expand-toggle"

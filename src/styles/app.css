@@ -1,8 +1,20 @@
 @import '@en-reve/tokens/default.css';
 @import './generated/blue-note-sleeve.css';
 
+@font-face {
+  font-family: 'Barlow Condensed Fallback';
+  src: local('Arial Narrow'), local('Helvetica Neue'), local('Arial');
+  size-adjust: 80%;
+  ascent-override: 112%;
+  descent-override: 24%;
+  line-gap-override: 0%;
+}
+
 :root {
   color-scheme: light dark;
+  --wj-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --wj-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --wj-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 
   &:has(> head > meta[name='color-scheme'][content='dark']) {
     color-scheme: dark;
@@ -19,13 +31,29 @@
   box-sizing: border-box;
 }
 
+::selection {
+  background: var(--en-color-action);
+  color: var(--en-color-on-action);
+}
+
 html {
   margin: 0;
   padding: 0;
   background: var(--en-color-canvas);
   color: var(--en-color-text);
   font-family: var(--en-font-body-family, system-ui, sans-serif);
+  caret-color: var(--en-color-action);
+  text-underline-offset: 0.18em;
   -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: color-mix(in srgb, var(--en-color-action) 18%, transparent);
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  touch-action: manipulation;
 }
 
 @media (prefers-reduced-motion: no-preference) {

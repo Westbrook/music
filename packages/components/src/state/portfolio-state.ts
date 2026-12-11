@@ -13,7 +13,7 @@ import {
 
 export type AppearanceMode = 'auto' | 'light' | 'dark';
 export type BioViewMode = 'full' | 'deconstructed';
-export type MoodId = 'vermilion' | 'cyan' | 'cobalt' | 'ochre' | 'emerald' | 'plum';
+export type MoodId = 'vermilion' | 'cyan' | 'cobalt' | 'ochre' | 'emerald' | 'indigo';
 
 export interface MoodOption {
   readonly id: MoodId;
@@ -28,7 +28,7 @@ export const MOOD_OPTIONS: readonly MoodOption[] = [
   { id: 'cobalt', themeName: 'blue-note-cobalt', label: 'Cobalt', swatchHex: '#1E4DB7' },
   { id: 'ochre', themeName: 'blue-note-ochre', label: 'Ochre', swatchHex: '#9A5200' },
   { id: 'emerald', themeName: 'blue-note-emerald', label: 'Emerald', swatchHex: '#0F6B4E' },
-  { id: 'plum', themeName: 'blue-note-plum', label: 'Plum', swatchHex: '#7B24B5' },
+  { id: 'indigo', themeName: 'blue-note-indigo', label: 'Indigo', swatchHex: '#243B6B' },
 ] as const;
 
 export interface PortfolioStore {

@@ -7,6 +7,7 @@ import {
   type PedalId,
   type PedalSpec,
 } from './data/catalog.js';
+import { iconArrowRight } from './icons.js';
 
 export class WjSignalChain extends LitElement {
   static properties = {
@@ -17,6 +18,7 @@ export class WjSignalChain extends LitElement {
     synthPlaying: { type: Boolean, attribute: 'synth-playing' },
     synthHeld: { type: Boolean, attribute: 'synth-held' },
     pageTheme: { type: String, attribute: 'page-theme' },
+    readWaveform: { attribute: false },
     slideFocused: { type: Boolean, state: true },
   };
 
@@ -27,7 +29,10 @@ export class WjSignalChain extends LitElement {
   public synthPlaying = false;
   public synthHeld = false;
   public pageTheme = 'blue-note-sleeve';
+  public readWaveform: ((target: Uint8Array<ArrayBuffer>) => boolean) | null = null;
   private slideFocused = false;
+  private scopeRafId: number | null = null;
+  private readonly scopeBuffer = new Uint8Array(new ArrayBuffer(256));
 
   static styles = css`
     :host {
@@ -37,13 +42,13 @@ export class WjSignalChain extends LitElement {
     .chassis {
       background: var(--en-color-surface);
       border: 2px solid var(--en-color-line);
-      border-radius: var(--en-radius-container, 0.375rem);
+      border-radius: var(--en-radius-container, 0px);
       padding: var(--en-space-5, 1.25rem);
       display: grid;
       gap: var(--en-space-4, 1rem);
       transition:
-        background-color 180ms ease,
-        border-color 180ms ease;
+        background-color 180ms var(--wj-ease-out, ease-out),
+        border-color 180ms var(--wj-ease-out, ease-out);
     }
 
     .chassis[data-overdrive='true'] {
@@ -62,15 +67,16 @@ export class WjSignalChain extends LitElement {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.45rem;
       font-family: var(--en-font-code-family, ui-monospace, monospace);
       font-size: 0.8125rem;
       color: var(--en-color-text);
     }
 
     .route-arrow {
+      display: inline-flex;
+      align-items: center;
       color: var(--en-color-action-text);
-      font-weight: 700;
     }
 
     .selectors {
@@ -81,8 +87,8 @@ export class WjSignalChain extends LitElement {
     .selectors en-segmented-control::part(options) {
       background: transparent;
       border: none;
-      padding: 0.35rem 0.15rem;
-      gap: 0.5rem;
+      padding: 0.25rem 0;
+      gap: 0.45rem;
       overflow: visible;
     }
 
@@ -96,35 +102,25 @@ export class WjSignalChain extends LitElement {
       letter-spacing: 0.03em;
       text-transform: uppercase;
       transition:
-        background-color 150ms ease,
-        color 150ms ease,
-        border-color 150ms ease;
+        background-color 150ms var(--wj-ease-out, ease-out),
+        color 150ms var(--wj-ease-out, ease-out),
+        border-color 150ms var(--wj-ease-out, ease-out),
+        transform 120ms var(--wj-ease-out, ease-out);
     }
 
-    @media (prefers-reduced-motion: no-preference) {
-      .selectors en-segmented-control::part(option) {
-        transition:
-          background-color 150ms ease,
-          color 150ms ease,
-          border-color 150ms ease,
-          rotate 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
-          scale 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
-      }
+    .selectors en-segmented-control::part(option):active {
+      transform: scale(0.97);
     }
 
     .selectors en-segmented-control::part(option-selected) {
       background: var(--en-color-action);
       color: var(--en-color-on-action);
       border-bottom-color: var(--en-color-action);
-      rotate: -3deg;
-      scale: 1.05;
-      z-index: 1;
-      box-shadow: 3px 3px 0 var(--en-color-text);
     }
 
     .scope {
       position: relative;
-      border-radius: var(--en-radius-control, 0.25rem);
+      border-radius: var(--en-radius-control, 0px);
       background: var(--en-color-surface-subtle);
       border: 1px solid var(--en-color-line);
       padding: var(--en-space-3, 0.75rem) var(--en-space-4, 1rem);
@@ -143,6 +139,8 @@ export class WjSignalChain extends LitElement {
       stroke-width: 2.5;
       stroke-linecap: round;
       stroke-linejoin: round;
+      transform-box: fill-box;
+      transform-origin: center;
     }
 
     .wave-echo {
@@ -155,20 +153,22 @@ export class WjSignalChain extends LitElement {
 
     .scope[data-playing='true'] .wave-main {
       @media (prefers-reduced-motion: no-preference) {
-        animation: brass-pulse 0.7s ease-in-out infinite alternate;
+        animation: brass-pulse 0.7s var(--wj-ease-in-out, ease-in-out) infinite alternate;
       }
+    }
+
+    .scope[data-live='true'] .wave-main {
+      animation: none;
     }
 
     @keyframes brass-pulse {
       from {
         opacity: 0.72;
         transform: scaleY(0.92);
-        transform-origin: center;
       }
       to {
         opacity: 1;
         transform: scaleY(1.06);
-        transform-origin: center;
       }
     }
 
@@ -329,13 +329,9 @@ export class WjSignalChain extends LitElement {
       opacity: 0.85;
     }
 
-    .tb-outer-slide {
-      will-change: transform;
-    }
-
     @media (prefers-reduced-motion: no-preference) {
       .tb-outer-slide {
-        transition: transform 150ms cubic-bezier(0.2, 0.8, 0.2, 1);
+        transition: transform 150ms var(--wj-ease-out, cubic-bezier(0.23, 1, 0.32, 1));
       }
     }
 
@@ -513,6 +509,79 @@ export class WjSignalChain extends LitElement {
     );
   }
 
+  override updated(): void {
+    if (typeof window === 'undefined') return;
+    if (this.synthPlaying && this.readWaveform) {
+      this.startLiveScope();
+    } else {
+      this.stopLiveScope();
+    }
+  }
+
+  override disconnectedCallback(): void {
+    super.disconnectedCallback();
+    this.stopLiveScope();
+  }
+
+  private startLiveScope(): void {
+    if (this.scopeRafId !== null || typeof window === 'undefined') return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+    const scopeEl = this.renderRoot.querySelector<HTMLElement>('.scope');
+    const pathEl = this.renderRoot.querySelector<SVGPathElement>('.wave-main');
+    if (!scopeEl || !pathEl) return;
+
+    const tick = () => {
+      if (!this.synthPlaying || !this.readWaveform) {
+        this.stopLiveScope();
+        return;
+      }
+      if (this.readWaveform(this.scopeBuffer)) {
+        scopeEl.setAttribute('data-live', 'true');
+        const step = 4;
+        let d = '';
+        const count = Math.floor(this.scopeBuffer.length / step);
+        for (let i = 0; i < count; i += 1) {
+          const sample = (this.scopeBuffer[i * step] - 128) / 128;
+          const x = 4 + (392 * i) / (count - 1);
+          const y = 28 + sample * 22;
+          d += `${i === 0 ? 'M' : 'L'} ${x.toFixed(1)} ${y.toFixed(1)} `;
+        }
+        pathEl.setAttribute('d', d.trim());
+      }
+      this.scopeRafId = window.requestAnimationFrame(tick);
+    };
+    this.scopeRafId = window.requestAnimationFrame(tick);
+  }
+
+  private stopLiveScope(): void {
+    if (this.scopeRafId !== null && typeof window !== 'undefined') {
+      window.cancelAnimationFrame(this.scopeRafId);
+      this.scopeRafId = null;
+    }
+    const scopeEl = this.renderRoot?.querySelector<HTMLElement>('.scope');
+    if (scopeEl) {
+      scopeEl.removeAttribute('data-live');
+    }
+  }
+
+  private handleChassisKeydown(event: KeyboardEvent): void {
+    if (event.metaKey || event.ctrlKey || event.altKey) return;
+    if (event.key >= '1' && event.key <= '7') {
+      const next = Number(event.key);
+      if (next !== this.slidePosition) {
+        this.slidePosition = next;
+        this.dispatchEvent(
+          new CustomEvent('wj-slide-change', {
+            detail: { position: next },
+            bubbles: true,
+            composed: true,
+          }),
+        );
+      }
+    }
+  }
+
   private handleHoldTone(): void {
     this.dispatchEvent(
       new CustomEvent('wj-hold-synth', {
@@ -628,13 +697,14 @@ export class WjSignalChain extends LitElement {
         aria-label="Interactive King 2B mute and pedal signal chain"
         data-en-theme=${chassisTheme}
         data-overdrive=${pedal.overdrive ? 'true' : 'false'}
+        @keydown=${this.handleChassisKeydown}
       >
         <div class="top-bar">
           <div class="route-chain">
             <strong>King 2B</strong>
-            <span class="route-arrow" aria-hidden="true">→</span>
+            <span class="route-arrow" aria-hidden="true">${iconArrowRight()}</span>
             <span>${mute.label}</span>
-            <span class="route-arrow" aria-hidden="true">→</span>
+            <span class="route-arrow" aria-hidden="true">${iconArrowRight()}</span>
             <span>${pedal.label}</span>
           </div>
           <en-badge variant=${pedal.overdrive ? 'danger' : 'accent'}>

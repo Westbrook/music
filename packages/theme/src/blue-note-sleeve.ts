@@ -8,6 +8,7 @@ import {
 
 const DISPLAY_CONDENSED = [
   'Barlow Condensed',
+  'Barlow Condensed Fallback',
   'Arial Narrow',
   'Helvetica Neue',
   'system-ui',
@@ -62,7 +63,7 @@ const SHARED_REID_MILES_GEOMETRY: TokenDocument = {
 };
 
 export interface BlueNoteMoodSpec {
-  readonly id: 'vermilion' | 'cyan' | 'cobalt' | 'ochre' | 'emerald' | 'plum';
+  readonly id: 'vermilion' | 'cyan' | 'cobalt' | 'ochre' | 'emerald' | 'indigo';
   readonly themeName: string;
   readonly label: string;
   readonly seedHex: string;
@@ -74,7 +75,7 @@ export const BLUE_NOTE_MOODS: readonly BlueNoteMoodSpec[] = [
   { id: 'cobalt', themeName: 'blue-note-cobalt', label: 'Cobalt', seedHex: '#1E4DB7' },
   { id: 'ochre', themeName: 'blue-note-ochre', label: 'Ochre', seedHex: '#9A5200' },
   { id: 'emerald', themeName: 'blue-note-emerald', label: 'Emerald', seedHex: '#0F6B4E' },
-  { id: 'plum', themeName: 'blue-note-plum', label: 'Plum', seedHex: '#7B24B5' },
+  { id: 'indigo', themeName: 'blue-note-indigo', label: 'Indigo', seedHex: '#243B6B' },
 ] as const;
 
 function hexToRgb(hex: string): [number, number, number] {

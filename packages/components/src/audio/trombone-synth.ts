@@ -23,6 +23,7 @@ export class TromboneSynth {
   private activeNodes: AudioNode[] = [];
   private activeOsc1: OscillatorNode | null = null;
   private activeOsc2: OscillatorNode | null = null;
+  private activeAnalyser: AnalyserNode | null = null;
   private sustaining = false;
 
   private ensureContext(): AudioContext | null {
@@ -58,7 +59,14 @@ export class TromboneSynth {
     this.activeNodes = [];
     this.activeOsc1 = null;
     this.activeOsc2 = null;
+    this.activeAnalyser = null;
     this.sustaining = false;
+  }
+
+  public getTimeDomainData(target: Uint8Array<ArrayBuffer>): boolean {
+    if (!this.activeAnalyser) return false;
+    this.activeAnalyser.getByteTimeDomainData(target);
+    return true;
   }
 
   public setSlidePosition(slidePosition: number): void {
@@ -304,9 +312,14 @@ export class TromboneSynth {
 
     const master = ctx.createGain();
     master.gain.setValueAtTime(0.85, now);
+    const analyser = ctx.createAnalyser();
+    analyser.fftSize = 256;
+    analyser.smoothingTimeConstant = 0.72;
     tail.connect(master);
-    master.connect(ctx.destination);
-    nodes.push(master);
+    master.connect(analyser);
+    analyser.connect(ctx.destination);
+    nodes.push(master, analyser);
+    this.activeAnalyser = analyser;
 
     osc1.start(now);
     osc2.start(now);

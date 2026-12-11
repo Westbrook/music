@@ -4,7 +4,7 @@
  * Do not edit directly; run `npm run build:theme`.
  */
 
-/* @en-reve/tokens 0.1.0; sha256:aead9906bf0ae65fbfe45901efe4071bbe5a41cbf30df734301b1a69a1a1b48e; paired full */
+/* @en-reve/tokens 0.1.0; sha256:f640f9cb125063897148c59801880e416e9b1bc309f2861cd442c2a3baee6281; paired full */
 @layer en.tokens {
   :where([data-en-theme="blue-note-sleeve"]) {
     color-scheme: light dark;
@@ -223,7 +223,7 @@
     --en-font-data-style: normal;
     --en-font-data-tracking: 0px;
     --en-font-data-weight: 400;
-    --en-font-heading-large-family: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", system-ui, sans-serif;
+    --en-font-heading-large-family: "Barlow Condensed", "Barlow Condensed Fallback", "Arial Narrow", "Helvetica Neue", system-ui, sans-serif;
     --en-font-heading-large-line-height: 1.2;
     --en-font-heading-large-size: 2rem;
     --en-font-heading-large-size-large: calc(var(--en-font-heading-large-size) * var(--en-size-type-scale-large));
@@ -232,7 +232,7 @@
     --en-font-heading-large-style: normal;
     --en-font-heading-large-tracking: 0px;
     --en-font-heading-large-weight: 800;
-    --en-font-heading-medium-family: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", system-ui, sans-serif;
+    --en-font-heading-medium-family: "Barlow Condensed", "Barlow Condensed Fallback", "Arial Narrow", "Helvetica Neue", system-ui, sans-serif;
     --en-font-heading-medium-line-height: 1.3;
     --en-font-heading-medium-size: 1.5rem;
     --en-font-heading-medium-size-large: calc(var(--en-font-heading-medium-size) * var(--en-size-type-scale-large));
@@ -241,7 +241,7 @@
     --en-font-heading-medium-style: normal;
     --en-font-heading-medium-tracking: 0px;
     --en-font-heading-medium-weight: 800;
-    --en-font-heading-small-family: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", system-ui, sans-serif;
+    --en-font-heading-small-family: "Barlow Condensed", "Barlow Condensed Fallback", "Arial Narrow", "Helvetica Neue", system-ui, sans-serif;
     --en-font-heading-small-line-height: 1.4;
     --en-font-heading-small-size: 1.125rem;
     --en-font-heading-small-size-large: calc(var(--en-font-heading-small-size) * var(--en-size-type-scale-large));
@@ -839,7 +839,7 @@
 }
 
 
-/* @en-reve/tokens 0.1.0; sha256:143e9e6cda2cc64a480148d4b45390bd1d9e68cbd6af1f2b2e6addde4bcb07a7; paired full */
+/* @en-reve/tokens 0.1.0; sha256:fa4e3e2c6ca56681120d707b501cf99936ca62764f6a52fdfff3aca6888a2821; paired full */
 @layer en.tokens {
   :where([data-en-theme="blue-note-cyan"]) {
     color-scheme: light dark;
@@ -1058,7 +1058,7 @@
     --en-font-data-style: normal;
     --en-font-data-tracking: 0px;
     --en-font-data-weight: 400;
-    --en-font-heading-large-family: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", system-ui, sans-serif;
+    --en-font-heading-large-family: "Barlow Condensed", "Barlow Condensed Fallback", "Arial Narrow", "Helvetica Neue", system-ui, sans-serif;
     --en-font-heading-large-line-height: 1.2;
     --en-font-heading-large-size: 2rem;
     --en-font-heading-large-size-large: calc(var(--en-font-heading-large-size) * var(--en-size-type-scale-large));
@@ -1067,7 +1067,7 @@
     --en-font-heading-large-style: normal;
     --en-font-heading-large-tracking: 0px;
     --en-font-heading-large-weight: 800;
-    --en-font-heading-medium-family: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", system-ui, sans-serif;
+    --en-font-heading-medium-family: "Barlow Condensed", "Barlow Condensed Fallback", "Arial Narrow", "Helvetica Neue", system-ui, sans-serif;
     --en-font-heading-medium-line-height: 1.3;
     --en-font-heading-medium-size: 1.5rem;
     --en-font-heading-medium-size-large: calc(var(--en-font-heading-medium-size) * var(--en-size-type-scale-large));
@@ -1076,7 +1076,7 @@
     --en-font-heading-medium-style: normal;
     --en-font-heading-medium-tracking: 0px;
     --en-font-heading-medium-weight: 800;
-    --en-font-heading-small-family: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", system-ui, sans-serif;
+    --en-font-heading-small-family: "Barlow Condensed", "Barlow Condensed Fallback", "Arial Narrow", "Helvetica Neue", system-ui, sans-serif;
     --en-font-heading-small-line-height: 1.4;
     --en-font-heading-small-size: 1.125rem;
     --en-font-heading-small-size-large: calc(var(--en-font-heading-small-size) * var(--en-size-type-scale-large));
@@ -1674,7 +1674,7 @@
 }
 
 
-/* @en-reve/tokens 0.1.0; sha256:4e49dba2e5db09c11a4c1e4229d7aa1ae968c38133df9e64a8ba53c794f6e27b; paired full */
+/* @en-reve/tokens 0.1.0; sha256:410a0597c77aaaa291a4ff56b0840a786f9611dd9cfa25fa5c7e0f752627abd6; paired full */
 @layer en.tokens {
   :where([data-en-theme="blue-note-cobalt"]) {
     color-scheme: light dark;
@@ -1893,7 +1893,7 @@
     --en-font-data-style: normal;
     --en-font-data-tracking: 0px;
     --en-font-data-weight: 400;
-    --en-font-heading-large-family: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", system-ui, sans-serif;
+    --en-font-heading-large-family: "Barlow Condensed", "Barlow Condensed Fallback", "Arial Narrow", "Helvetica Neue", system-ui, sans-serif;
     --en-font-heading-large-line-height: 1.2;
     --en-font-heading-large-size: 2rem;
     --en-font-heading-large-size-large: calc(var(--en-font-heading-large-size) * var(--en-size-type-scale-large));
@@ -1902,7 +1902,7 @@
     --en-font-heading-large-style: normal;
     --en-font-heading-large-tracking: 0px;
     --en-font-heading-large-weight: 800;
-    --en-font-heading-medium-family: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", system-ui, sans-serif;
+    --en-font-heading-medium-family: "Barlow Condensed", "Barlow Condensed Fallback", "Arial Narrow", "Helvetica Neue", system-ui, sans-serif;
     --en-font-heading-medium-line-height: 1.3;
     --en-font-heading-medium-size: 1.5rem;
     --en-font-heading-medium-size-large: calc(var(--en-font-heading-medium-size) * var(--en-size-type-scale-large));
@@ -1911,7 +1911,7 @@
     --en-font-heading-medium-style: normal;
     --en-font-heading-medium-tracking: 0px;
     --en-font-heading-medium-weight: 800;
-    --en-font-heading-small-family: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", system-ui, sans-serif;
+    --en-font-heading-small-family: "Barlow Condensed", "Barlow Condensed Fallback", "Arial Narrow", "Helvetica Neue", system-ui, sans-serif;
     --en-font-heading-small-line-height: 1.4;
     --en-font-heading-small-size: 1.125rem;
     --en-font-heading-small-size-large: calc(var(--en-font-heading-small-size) * var(--en-size-type-scale-large));
@@ -2509,7 +2509,7 @@
 }
 
 
-/* @en-reve/tokens 0.1.0; sha256:32aee35e43ae8398558ba9ae7e7acce5b36ff1261cb50185c64507f1f054d7ba; paired full */
+/* @en-reve/tokens 0.1.0; sha256:535de72c084c7a495959774eabc39af73cc53c1baa4349479408f80a66f1c8ed; paired full */
 @layer en.tokens {
   :where([data-en-theme="blue-note-ochre"]) {
     color-scheme: light dark;
@@ -2728,7 +2728,7 @@
     --en-font-data-style: normal;
     --en-font-data-tracking: 0px;
     --en-font-data-weight: 400;
-    --en-font-heading-large-family: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", system-ui, sans-serif;
+    --en-font-heading-large-family: "Barlow Condensed", "Barlow Condensed Fallback", "Arial Narrow", "Helvetica Neue", system-ui, sans-serif;
     --en-font-heading-large-line-height: 1.2;
     --en-font-heading-large-size: 2rem;
     --en-font-heading-large-size-large: calc(var(--en-font-heading-large-size) * var(--en-size-type-scale-large));
@@ -2737,7 +2737,7 @@
     --en-font-heading-large-style: normal;
     --en-font-heading-large-tracking: 0px;
     --en-font-heading-large-weight: 800;
-    --en-font-heading-medium-family: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", system-ui, sans-serif;
+    --en-font-heading-medium-family: "Barlow Condensed", "Barlow Condensed Fallback", "Arial Narrow", "Helvetica Neue", system-ui, sans-serif;
     --en-font-heading-medium-line-height: 1.3;
     --en-font-heading-medium-size: 1.5rem;
     --en-font-heading-medium-size-large: calc(var(--en-font-heading-medium-size) * var(--en-size-type-scale-large));
@@ -2746,7 +2746,7 @@
     --en-font-heading-medium-style: normal;
     --en-font-heading-medium-tracking: 0px;
     --en-font-heading-medium-weight: 800;
-    --en-font-heading-small-family: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", system-ui, sans-serif;
+    --en-font-heading-small-family: "Barlow Condensed", "Barlow Condensed Fallback", "Arial Narrow", "Helvetica Neue", system-ui, sans-serif;
     --en-font-heading-small-line-height: 1.4;
     --en-font-heading-small-size: 1.125rem;
     --en-font-heading-small-size-large: calc(var(--en-font-heading-small-size) * var(--en-size-type-scale-large));
@@ -3344,7 +3344,7 @@
 }
 
 
-/* @en-reve/tokens 0.1.0; sha256:b568efc77cfd67e936acd8a688688694ae36f0306fae42d80506b0fc8bcb91fc; paired full */
+/* @en-reve/tokens 0.1.0; sha256:f722a2df4fd144f48bd9e5d35fbf95f848fbe1d13ccd302558565df012c0bd41; paired full */
 @layer en.tokens {
   :where([data-en-theme="blue-note-emerald"]) {
     color-scheme: light dark;
@@ -3563,7 +3563,7 @@
     --en-font-data-style: normal;
     --en-font-data-tracking: 0px;
     --en-font-data-weight: 400;
-    --en-font-heading-large-family: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", system-ui, sans-serif;
+    --en-font-heading-large-family: "Barlow Condensed", "Barlow Condensed Fallback", "Arial Narrow", "Helvetica Neue", system-ui, sans-serif;
     --en-font-heading-large-line-height: 1.2;
     --en-font-heading-large-size: 2rem;
     --en-font-heading-large-size-large: calc(var(--en-font-heading-large-size) * var(--en-size-type-scale-large));
@@ -3572,7 +3572,7 @@
     --en-font-heading-large-style: normal;
     --en-font-heading-large-tracking: 0px;
     --en-font-heading-large-weight: 800;
-    --en-font-heading-medium-family: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", system-ui, sans-serif;
+    --en-font-heading-medium-family: "Barlow Condensed", "Barlow Condensed Fallback", "Arial Narrow", "Helvetica Neue", system-ui, sans-serif;
     --en-font-heading-medium-line-height: 1.3;
     --en-font-heading-medium-size: 1.5rem;
     --en-font-heading-medium-size-large: calc(var(--en-font-heading-medium-size) * var(--en-size-type-scale-large));
@@ -3581,7 +3581,7 @@
     --en-font-heading-medium-style: normal;
     --en-font-heading-medium-tracking: 0px;
     --en-font-heading-medium-weight: 800;
-    --en-font-heading-small-family: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", system-ui, sans-serif;
+    --en-font-heading-small-family: "Barlow Condensed", "Barlow Condensed Fallback", "Arial Narrow", "Helvetica Neue", system-ui, sans-serif;
     --en-font-heading-small-line-height: 1.4;
     --en-font-heading-small-size: 1.125rem;
     --en-font-heading-small-size-large: calc(var(--en-font-heading-small-size) * var(--en-size-type-scale-large));
@@ -4179,9 +4179,9 @@
 }
 
 
-/* @en-reve/tokens 0.1.0; sha256:9178a0f74b4d8ee8e9951f6c3e514956d3c50baae311fc09e1cc33db8e7060ac; paired full */
+/* @en-reve/tokens 0.1.0; sha256:b975380fef9d18ece178210fff51db920db02d21e860b2c17d2f2dede70a975e; paired full */
 @layer en.tokens {
-  :where([data-en-theme="blue-note-plum"]) {
+  :where([data-en-theme="blue-note-indigo"]) {
     color-scheme: light dark;
     --en-accordion-press-duration: initial;
     --en-accordion-pressed-background: initial;
@@ -4269,11 +4269,11 @@
     --en-choice-label-pressed-color: initial;
     --en-choice-size: initial;
     --en-cluster-gap: initial;
-    --en-color-accent-border: rgb(206.31548608 183.2265976 230.58473673 / 1);
-    --en-color-accent-subtle: rgb(232.82764576 222.93975853 243.09369798 / 1);
+    --en-color-accent-border: rgb(172.41082433 183.77510188 206.21056713 / 1);
+    --en-color-accent-subtle: rgb(219.10665328 223.57070708 233.56253342 / 1);
     --en-color-action: var(--en-palette-action);
-    --en-color-action-hover: rgb(107.63532455 31.04856564 159.89451853 / 1);
-    --en-color-action-pressed: rgb(94.55836444 26.20372224 141.20035003 / 1);
+    --en-color-action-hover: rgb(25.64244084 49.96999799 100.42715226 / 1);
+    --en-color-action-pressed: rgb(21.37868811 43.09133776 88.12498033 / 1);
     --en-color-action-text: var(--en-color-action);
     --en-color-boundary: var(--en-palette-boundary);
     --en-color-brand: var(--en-palette-accent);
@@ -4398,7 +4398,7 @@
     --en-font-data-style: normal;
     --en-font-data-tracking: 0px;
     --en-font-data-weight: 400;
-    --en-font-heading-large-family: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", system-ui, sans-serif;
+    --en-font-heading-large-family: "Barlow Condensed", "Barlow Condensed Fallback", "Arial Narrow", "Helvetica Neue", system-ui, sans-serif;
     --en-font-heading-large-line-height: 1.2;
     --en-font-heading-large-size: 2rem;
     --en-font-heading-large-size-large: calc(var(--en-font-heading-large-size) * var(--en-size-type-scale-large));
@@ -4407,7 +4407,7 @@
     --en-font-heading-large-style: normal;
     --en-font-heading-large-tracking: 0px;
     --en-font-heading-large-weight: 800;
-    --en-font-heading-medium-family: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", system-ui, sans-serif;
+    --en-font-heading-medium-family: "Barlow Condensed", "Barlow Condensed Fallback", "Arial Narrow", "Helvetica Neue", system-ui, sans-serif;
     --en-font-heading-medium-line-height: 1.3;
     --en-font-heading-medium-size: 1.5rem;
     --en-font-heading-medium-size-large: calc(var(--en-font-heading-medium-size) * var(--en-size-type-scale-large));
@@ -4416,7 +4416,7 @@
     --en-font-heading-medium-style: normal;
     --en-font-heading-medium-tracking: 0px;
     --en-font-heading-medium-weight: 800;
-    --en-font-heading-small-family: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", system-ui, sans-serif;
+    --en-font-heading-small-family: "Barlow Condensed", "Barlow Condensed Fallback", "Arial Narrow", "Helvetica Neue", system-ui, sans-serif;
     --en-font-heading-small-line-height: 1.4;
     --en-font-heading-small-size: 1.125rem;
     --en-font-heading-small-size-large: calc(var(--en-font-heading-small-size) * var(--en-size-type-scale-large));
@@ -4581,24 +4581,24 @@
     --en-pagination-gap: initial;
     --en-pagination-page-min-inline-size: initial;
     --en-pagination-status-gap: initial;
-    --en-palette-accent: rgb(121 36 179 / 1);
+    --en-palette-accent: rgb(30 57 113 / 1);
     --en-palette-action: var(--en-palette-accent);
-    --en-palette-boundary: rgb(83 73 90 / 1);
-    --en-palette-canvas: rgb(244 241 246 / 1);
+    --en-palette-boundary: rgb(73 79 90 / 1);
+    --en-palette-canvas: rgb(242 243 246 / 1);
     --en-palette-danger-text: rgb(181 32 8 / 1);
     --en-palette-emphasis: rgb(0 0 0 / 1);
-    --en-palette-focus: rgb(121 36 179 / 1);
-    --en-palette-foreground-dark: rgb(21 18 23 / 1);
+    --en-palette-focus: rgb(30 57 113 / 1);
+    --en-palette-foreground-dark: rgb(18 19 23 / 1);
     --en-palette-foreground-light: rgb(255 255 255 / 1);
-    --en-palette-line: rgb(21 18 23 / 1);
+    --en-palette-line: rgb(18 19 23 / 1);
     --en-palette-on-action: rgb(255 255 255 / 1);
-    --en-palette-selected: rgb(235 220 244 / 1);
+    --en-palette-selected: rgb(223 229 241 / 1);
     --en-palette-success-text: rgb(18 105 71 / 1);
-    --en-palette-surface: rgb(249 247 250 / 1);
+    --en-palette-surface: rgb(248 248 250 / 1);
     --en-palette-surface-raised: rgb(255 255 255 / 1);
-    --en-palette-surface-subtle: rgb(233 227 237 / 1);
-    --en-palette-text: rgb(21 18 23 / 1);
-    --en-palette-text-muted: rgb(83 73 90 / 1);
+    --en-palette-surface-subtle: rgb(228 231 236 / 1);
+    --en-palette-text: rgb(18 19 23 / 1);
+    --en-palette-text-muted: rgb(73 79 90 / 1);
     --en-palette-warning-text: rgb(143 74 0 / 1);
     --en-popup-enter-duration: initial;
     --en-popup-enter-ease: initial;
@@ -4931,83 +4931,83 @@
     --en-validation-summary-radius: initial;
   }
   @media (prefers-color-scheme: dark) {
-    :where([data-en-theme="blue-note-plum"]):where(:not([data-en-appearance="light"], [data-en-appearance="dark"])) {
-      --en-color-accent-border: rgb(72.23402477 48.2025058 88.27136704 / 1);
-      --en-color-accent-subtle: rgb(43.17739977 30.29718277 51.43727124 / 1);
-      --en-color-action-hover: rgb(190.61342017 126.95928471 234.55220676 / 1);
-      --en-color-action-pressed: rgb(196.22482411 138.61351783 236.9891035 / 1);
-      --en-color-on-action: rgb(16 11 20 / 1);
-      --en-color-on-brand: rgb(16 11 20 / 1);
-      --en-palette-accent: rgb(185 115 232 / 1);
-      --en-palette-boundary: rgb(131 112 143 / 1);
-      --en-palette-canvas: rgb(17 13 20 / 1);
+    :where([data-en-theme="blue-note-indigo"]):where(:not([data-en-appearance="light"], [data-en-appearance="dark"])) {
+      --en-color-accent-border: rgb(46.12143707 59.58703403 87.30220594 / 1);
+      --en-color-accent-subtle: rgb(30.14838379 36.87284948 50.46364775 / 1);
+      --en-color-action-hover: rgb(117.3713729 154.94318535 233.59742103 / 1);
+      --en-color-action-pressed: rgb(128.83595049 163.80860979 236.08464121 / 1);
+      --en-color-on-action: rgb(11 14 20 / 1);
+      --en-color-on-brand: rgb(11 14 20 / 1);
+      --en-palette-accent: rgb(106 146 231 / 1);
+      --en-palette-boundary: rgb(112 122 143 / 1);
+      --en-palette-canvas: rgb(14 16 19 / 1);
       --en-palette-danger-text: rgb(255 133 110 / 1);
       --en-palette-emphasis: rgb(255 255 255 / 1);
-      --en-palette-focus: rgb(197 134 238 / 1);
-      --en-palette-foreground-dark: rgb(16 11 20 / 1);
-      --en-palette-line: rgb(68 57 76 / 1);
-      --en-palette-on-action: rgb(16 11 20 / 1);
-      --en-palette-selected: rgb(52 29 68 / 1);
+      --en-palette-focus: rgb(125 161 237 / 1);
+      --en-palette-foreground-dark: rgb(11 14 20 / 1);
+      --en-palette-line: rgb(57 63 76 / 1);
+      --en-palette-on-action: rgb(11 14 20 / 1);
+      --en-palette-selected: rgb(34 43 63 / 1);
       --en-palette-success-text: rgb(98 221 168 / 1);
-      --en-palette-surface: rgb(27 20 31 / 1);
-      --en-palette-surface-raised: rgb(46 36 53 / 1);
-      --en-palette-surface-subtle: rgb(38 30 44 / 1);
-      --en-palette-text: rgb(240 237 242 / 1);
-      --en-palette-text-muted: rgb(175 165 182 / 1);
+      --en-palette-surface: rgb(21 24 30 / 1);
+      --en-palette-surface-raised: rgb(38 42 51 / 1);
+      --en-palette-surface-subtle: rgb(31 35 42 / 1);
+      --en-palette-text: rgb(237 239 242 / 1);
+      --en-palette-text-muted: rgb(165 171 182 / 1);
       --en-palette-warning-text: rgb(255 209 122 / 1);
     }
   }
-  :where([data-en-theme="blue-note-plum"]):where([data-en-appearance="light"]) { color-scheme: light; }
-  :where([data-en-theme="blue-note-plum"]):where([data-en-appearance="dark"]) {
+  :where([data-en-theme="blue-note-indigo"]):where([data-en-appearance="light"]) { color-scheme: light; }
+  :where([data-en-theme="blue-note-indigo"]):where([data-en-appearance="dark"]) {
     color-scheme: dark;
-    --en-color-accent-border: rgb(72.23402477 48.2025058 88.27136704 / 1);
-    --en-color-accent-subtle: rgb(43.17739977 30.29718277 51.43727124 / 1);
-    --en-color-action-hover: rgb(190.61342017 126.95928471 234.55220676 / 1);
-    --en-color-action-pressed: rgb(196.22482411 138.61351783 236.9891035 / 1);
-    --en-color-on-action: rgb(16 11 20 / 1);
-    --en-color-on-brand: rgb(16 11 20 / 1);
-    --en-palette-accent: rgb(185 115 232 / 1);
-    --en-palette-boundary: rgb(131 112 143 / 1);
-    --en-palette-canvas: rgb(17 13 20 / 1);
+    --en-color-accent-border: rgb(46.12143707 59.58703403 87.30220594 / 1);
+    --en-color-accent-subtle: rgb(30.14838379 36.87284948 50.46364775 / 1);
+    --en-color-action-hover: rgb(117.3713729 154.94318535 233.59742103 / 1);
+    --en-color-action-pressed: rgb(128.83595049 163.80860979 236.08464121 / 1);
+    --en-color-on-action: rgb(11 14 20 / 1);
+    --en-color-on-brand: rgb(11 14 20 / 1);
+    --en-palette-accent: rgb(106 146 231 / 1);
+    --en-palette-boundary: rgb(112 122 143 / 1);
+    --en-palette-canvas: rgb(14 16 19 / 1);
     --en-palette-danger-text: rgb(255 133 110 / 1);
     --en-palette-emphasis: rgb(255 255 255 / 1);
-    --en-palette-focus: rgb(197 134 238 / 1);
-    --en-palette-foreground-dark: rgb(16 11 20 / 1);
-    --en-palette-line: rgb(68 57 76 / 1);
-    --en-palette-on-action: rgb(16 11 20 / 1);
-    --en-palette-selected: rgb(52 29 68 / 1);
+    --en-palette-focus: rgb(125 161 237 / 1);
+    --en-palette-foreground-dark: rgb(11 14 20 / 1);
+    --en-palette-line: rgb(57 63 76 / 1);
+    --en-palette-on-action: rgb(11 14 20 / 1);
+    --en-palette-selected: rgb(34 43 63 / 1);
     --en-palette-success-text: rgb(98 221 168 / 1);
-    --en-palette-surface: rgb(27 20 31 / 1);
-    --en-palette-surface-raised: rgb(46 36 53 / 1);
-    --en-palette-surface-subtle: rgb(38 30 44 / 1);
-    --en-palette-text: rgb(240 237 242 / 1);
-    --en-palette-text-muted: rgb(175 165 182 / 1);
+    --en-palette-surface: rgb(21 24 30 / 1);
+    --en-palette-surface-raised: rgb(38 42 51 / 1);
+    --en-palette-surface-subtle: rgb(31 35 42 / 1);
+    --en-palette-text: rgb(237 239 242 / 1);
+    --en-palette-text-muted: rgb(165 171 182 / 1);
     --en-palette-warning-text: rgb(255 209 122 / 1);
   }
   @supports (color: light-dark(white, black)) {
-    :where([data-en-theme="blue-note-plum"]) {
-      --en-color-accent-border: light-dark(rgb(206.31548608 183.2265976 230.58473673 / 1), rgb(72.23402477 48.2025058 88.27136704 / 1));
-      --en-color-accent-subtle: light-dark(rgb(232.82764576 222.93975853 243.09369798 / 1), rgb(43.17739977 30.29718277 51.43727124 / 1));
-      --en-color-action-hover: light-dark(rgb(107.63532455 31.04856564 159.89451853 / 1), rgb(190.61342017 126.95928471 234.55220676 / 1));
-      --en-color-action-pressed: light-dark(rgb(94.55836444 26.20372224 141.20035003 / 1), rgb(196.22482411 138.61351783 236.9891035 / 1));
-      --en-color-on-action: light-dark(rgb(255 255 255 / 1), rgb(16 11 20 / 1));
-      --en-color-on-brand: light-dark(rgb(255 255 255 / 1), rgb(16 11 20 / 1));
-      --en-palette-accent: light-dark(rgb(121 36 179 / 1), rgb(185 115 232 / 1));
-      --en-palette-boundary: light-dark(rgb(83 73 90 / 1), rgb(131 112 143 / 1));
-      --en-palette-canvas: light-dark(rgb(244 241 246 / 1), rgb(17 13 20 / 1));
+    :where([data-en-theme="blue-note-indigo"]) {
+      --en-color-accent-border: light-dark(rgb(172.41082433 183.77510188 206.21056713 / 1), rgb(46.12143707 59.58703403 87.30220594 / 1));
+      --en-color-accent-subtle: light-dark(rgb(219.10665328 223.57070708 233.56253342 / 1), rgb(30.14838379 36.87284948 50.46364775 / 1));
+      --en-color-action-hover: light-dark(rgb(25.64244084 49.96999799 100.42715226 / 1), rgb(117.3713729 154.94318535 233.59742103 / 1));
+      --en-color-action-pressed: light-dark(rgb(21.37868811 43.09133776 88.12498033 / 1), rgb(128.83595049 163.80860979 236.08464121 / 1));
+      --en-color-on-action: light-dark(rgb(255 255 255 / 1), rgb(11 14 20 / 1));
+      --en-color-on-brand: light-dark(rgb(255 255 255 / 1), rgb(11 14 20 / 1));
+      --en-palette-accent: light-dark(rgb(30 57 113 / 1), rgb(106 146 231 / 1));
+      --en-palette-boundary: light-dark(rgb(73 79 90 / 1), rgb(112 122 143 / 1));
+      --en-palette-canvas: light-dark(rgb(242 243 246 / 1), rgb(14 16 19 / 1));
       --en-palette-danger-text: light-dark(rgb(181 32 8 / 1), rgb(255 133 110 / 1));
       --en-palette-emphasis: light-dark(rgb(0 0 0 / 1), rgb(255 255 255 / 1));
-      --en-palette-focus: light-dark(rgb(121 36 179 / 1), rgb(197 134 238 / 1));
-      --en-palette-foreground-dark: light-dark(rgb(21 18 23 / 1), rgb(16 11 20 / 1));
-      --en-palette-line: light-dark(rgb(21 18 23 / 1), rgb(68 57 76 / 1));
-      --en-palette-on-action: light-dark(rgb(255 255 255 / 1), rgb(16 11 20 / 1));
-      --en-palette-selected: light-dark(rgb(235 220 244 / 1), rgb(52 29 68 / 1));
+      --en-palette-focus: light-dark(rgb(30 57 113 / 1), rgb(125 161 237 / 1));
+      --en-palette-foreground-dark: light-dark(rgb(18 19 23 / 1), rgb(11 14 20 / 1));
+      --en-palette-line: light-dark(rgb(18 19 23 / 1), rgb(57 63 76 / 1));
+      --en-palette-on-action: light-dark(rgb(255 255 255 / 1), rgb(11 14 20 / 1));
+      --en-palette-selected: light-dark(rgb(223 229 241 / 1), rgb(34 43 63 / 1));
       --en-palette-success-text: light-dark(rgb(18 105 71 / 1), rgb(98 221 168 / 1));
-      --en-palette-surface: light-dark(rgb(249 247 250 / 1), rgb(27 20 31 / 1));
-      --en-palette-surface-raised: light-dark(rgb(255 255 255 / 1), rgb(46 36 53 / 1));
-      --en-palette-surface-subtle: light-dark(rgb(233 227 237 / 1), rgb(38 30 44 / 1));
-      --en-palette-text: light-dark(rgb(21 18 23 / 1), rgb(240 237 242 / 1));
-      --en-palette-text-muted: light-dark(rgb(83 73 90 / 1), rgb(175 165 182 / 1));
+      --en-palette-surface: light-dark(rgb(248 248 250 / 1), rgb(21 24 30 / 1));
+      --en-palette-surface-raised: light-dark(rgb(255 255 255 / 1), rgb(38 42 51 / 1));
+      --en-palette-surface-subtle: light-dark(rgb(228 231 236 / 1), rgb(31 35 42 / 1));
+      --en-palette-text: light-dark(rgb(18 19 23 / 1), rgb(237 239 242 / 1));
+      --en-palette-text-muted: light-dark(rgb(73 79 90 / 1), rgb(165 171 182 / 1));
       --en-palette-warning-text: light-dark(rgb(143 74 0 / 1), rgb(255 209 122 / 1));
     }
   }

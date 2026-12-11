@@ -1,6 +1,7 @@
 import { LitElement, css, html } from 'lit';
 import type { AudioSnapshot } from './audio/audio-manager.js';
 import type { MusicalWork } from './data/catalog.js';
+import { iconArrowUp, iconArrowUpRight } from './icons.js';
 
 export class WjLinerSheet extends LitElement {
   static properties = {
@@ -89,12 +90,19 @@ export class WjLinerSheet extends LitElement {
       align-items: stretch;
       cursor: pointer;
       font: inherit;
+      transition:
+        background-color 140ms var(--wj-ease-out, ease-out),
+        transform 120ms var(--wj-ease-out, ease-out);
     }
 
-    @media (hover: hover) {
+    @media (hover: hover) and (pointer: fine) {
       .index-btn:hover {
         background: var(--en-color-surface-subtle);
       }
+    }
+
+    .index-btn:active {
+      transform: scale(0.985);
     }
 
     .index-btn:focus-visible {
@@ -113,29 +121,14 @@ export class WjLinerSheet extends LitElement {
       font-variant-numeric: tabular-nums;
       color: var(--en-color-text);
       transition:
-        background-color 140ms ease,
-        color 140ms ease;
-    }
-
-    @media (prefers-reduced-motion: no-preference) {
-      .index-num {
-        transition:
-          background-color 140ms ease,
-          color 140ms ease,
-          rotate 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
-          scale 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
-      }
+        background-color 150ms var(--wj-ease-out, ease-out),
+        color 150ms var(--wj-ease-out, ease-out);
     }
 
     .index-btn[aria-pressed='true'] .index-num {
       background: var(--en-color-action);
       color: var(--en-color-on-action);
       border-inline-end-color: var(--en-color-action);
-      position: relative;
-      z-index: 1;
-      rotate: -3deg;
-      scale: 1.06;
-      box-shadow: 3px 3px 0 var(--en-color-text);
     }
 
     .index-text {
@@ -221,6 +214,21 @@ export class WjLinerSheet extends LitElement {
       flex: none;
     }
 
+    .art-frame::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      outline: 1px solid oklch(0 0 0 / 0.12);
+      outline-offset: -1px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      .art-frame::after {
+        outline-color: oklch(1 0 0 / 0.12);
+      }
+    }
+
     @media (max-width: 600px) {
       .art-frame {
         width: min(14rem, 100%);
@@ -232,7 +240,9 @@ export class WjLinerSheet extends LitElement {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: filter 220ms ease;
+      @media (prefers-reduced-motion: no-preference) {
+        transition: transform 220ms var(--wj-ease-out, ease-out);
+      }
     }
 
     .art-frame[data-tone='mono'] img {
@@ -249,12 +259,9 @@ export class WjLinerSheet extends LitElement {
       opacity: 0.9;
     }
 
-    @media (hover: hover) {
-      .art-frame[data-tone='mono']:hover img,
-      .art-frame[data-tone='cyan']:hover img {
-        filter: none;
-        mix-blend-mode: normal;
-        opacity: 1;
+    @media (hover: hover) and (pointer: fine) {
+      .art-frame:hover img {
+        transform: scale(1.02);
       }
     }
 
@@ -353,6 +360,7 @@ export class WjLinerSheet extends LitElement {
       font-size: 0.9375rem;
       line-height: 1.62;
       color: var(--en-color-text);
+      text-wrap: pretty;
       break-inside: avoid;
     }
 
@@ -384,7 +392,35 @@ export class WjLinerSheet extends LitElement {
       font-size: 1.125rem;
       text-transform: uppercase;
       letter-spacing: 0.02em;
+      text-wrap: balance;
       color: var(--en-color-text);
+    }
+
+    .bandcamp-toggle-btn {
+      min-inline-size: 12rem;
+    }
+
+    .bandcamp-toggle-btn::part(control) {
+      width: 100%;
+      justify-content: center;
+    }
+
+    .inline-icon-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
     }
 
     .track-grid {
@@ -528,10 +564,11 @@ export class WjLinerSheet extends LitElement {
 
         ${work
           ? html`
-              <article class="reading-col" aria-live="polite" aria-label="Liner notes for ${work.title}">
+              <article class="reading-col" aria-label="Liner notes for ${work.title}">
+                <p class="sr-only" aria-live="polite">Showing liner notes for ${work.title}</p>
                 <div class="back-to-list-row">
                   <en-button size="small" variant="secondary" @click=${this.handleBackToList}>
-                    ↑ Back to List
+                    <span class="inline-icon-label">${iconArrowUp()} Back to List</span>
                   </en-button>
                 </div>
 
@@ -542,6 +579,8 @@ export class WjLinerSheet extends LitElement {
                           <img
                             src=${work.artwork.src}
                             alt=${work.artwork.alt}
+                            width="400"
+                            height="400"
                             loading="lazy"
                             decoding="async"
                           />
@@ -579,6 +618,7 @@ export class WjLinerSheet extends LitElement {
                         <div class="block-head">
                           <h4 class="sub-heading">Bandcamp Player</h4>
                           <en-button
+                            class="bandcamp-toggle-btn"
                             size="small"
                             variant=${bandcampOpen ? 'secondary' : 'primary'}
                             @click=${() => this.handleActivateBandcamp(work.bandcamp!.albumId)}
@@ -643,7 +683,7 @@ export class WjLinerSheet extends LitElement {
                   ${work.links.map(
                     (link) => html`
                       <en-link href=${link.href} target="_blank" rel="noopener noreferrer">
-                        ${link.label} ↗
+                        <span class="inline-icon-label">${link.label} ${iconArrowUpRight()}</span>
                       </en-link>
                     `,
                   )}

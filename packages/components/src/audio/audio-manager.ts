@@ -347,6 +347,11 @@ export class CentralAudioManager {
     this.notify();
   }
 
+  public readSynthWaveform(target: Uint8Array<ArrayBuffer>): boolean {
+    if (!this.isPlaying.get() || this.activeTrack.get()?.kind !== 'synth') return false;
+    return this.synth?.getTimeDomainData(target) ?? false;
+  }
+
   public dispose(): void {
     this.stop();
     this.synth?.dispose();

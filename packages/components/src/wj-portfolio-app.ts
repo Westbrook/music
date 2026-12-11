@@ -22,6 +22,7 @@ import {
   type PortfolioStore,
 } from './state/portfolio-state.js';
 import { UnityDotsController } from './motion/unity-dots-controller.js';
+import { iconArrowUp, iconArrowUpRight } from './icons.js';
 
 const STORAGE_KEY = 'color-scheme';
 const MOOD_STORAGE_KEY = 'wj-mood';
@@ -33,16 +34,23 @@ export class WjPortfolioApp extends LitElement {
   private readonly unityDots = new UnityDotsController();
   private unsubscribeAudio: (() => void) | null = null;
   private storageListener: ((e: StorageEvent) => void) | null = null;
+  private colorSchemeQuery: MediaQueryList | null = null;
+  private colorSchemeListener: ((e: MediaQueryListEvent) => void) | null = null;
+  private globalKeydownListener: ((e: KeyboardEvent) => void) | null = null;
   private contactSubmitted = false;
   private contactMailtoHref = '';
   private appearanceMenuOpen = false;
   private dotsPaused = false;
+  private dotsReady = false;
+  private systemPrefersDark = false;
 
   static properties = {
     contactSubmitted: { type: Boolean, state: true },
     contactMailtoHref: { type: String, state: true },
     appearanceMenuOpen: { type: Boolean, state: true },
     dotsPaused: { type: Boolean, state: true },
+    dotsReady: { type: Boolean, state: true },
+    systemPrefersDark: { type: Boolean, state: true },
   };
 
   static styles = css`
@@ -162,12 +170,27 @@ export class WjPortfolioApp extends LitElement {
       padding: 0.85rem;
       max-width: calc(100vw - 1.5rem);
       box-sizing: border-box;
-      box-shadow: 0 12px 28px color-mix(in srgb, #000000 18%, transparent);
+      overscroll-behavior: contain;
+      transform-origin: top right;
+      @media (prefers-reduced-motion: no-preference) {
+        transition:
+          opacity 150ms var(--wj-ease-out, ease-out),
+          transform 150ms var(--wj-ease-out, ease-out),
+          display 150ms allow-discrete,
+          overlay 150ms allow-discrete;
+      }
     }
 
     .appearance-popover:popover-open {
       display: grid;
       gap: 0.85rem;
+      opacity: 1;
+      transform: scale(1) translateY(0);
+
+      @starting-style {
+        opacity: 0;
+        transform: scale(0.95) translateY(-4px);
+      }
     }
 
     @supports (position-area: block-end) {
@@ -204,32 +227,26 @@ export class WjPortfolioApp extends LitElement {
 
     .mood-swatches {
       display: grid;
-      grid-template-columns: repeat(6, 2rem);
+      grid-template-columns: repeat(6, 2.5rem);
       justify-content: space-between;
-      gap: 0.45rem;
+      gap: 0.5rem;
     }
 
     .mood-swatch {
       appearance: none;
-      width: 2rem;
-      height: 2rem;
+      width: 2.5rem;
+      height: 2.5rem;
       padding: 0;
       border: 2px solid var(--en-color-line);
       cursor: pointer;
       position: relative;
       transition:
-        border-color 140ms ease,
-        box-shadow 140ms ease;
+        border-color 140ms var(--wj-ease-out, ease-out),
+        transform 120ms var(--wj-ease-out, ease-out);
     }
 
-    @media (prefers-reduced-motion: no-preference) {
-      .mood-swatch {
-        transition:
-          border-color 140ms ease,
-          box-shadow 140ms ease,
-          rotate 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
-          scale 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
-      }
+    .mood-swatch:active {
+      transform: scale(0.95);
     }
 
     .mood-swatch:focus-visible {
@@ -239,24 +256,20 @@ export class WjPortfolioApp extends LitElement {
 
     .mood-swatch[aria-pressed='true'] {
       border-color: var(--en-color-text);
-      rotate: -5deg;
-      scale: 1.12;
-      z-index: 1;
-      box-shadow: 2px 2px 0 var(--en-color-text);
     }
 
     .mood-swatch[aria-pressed='true']::after {
       content: '';
       position: absolute;
       inset: 5px;
-      border: 2px solid #ffffff;
+      border: 2px solid var(--en-color-on-action);
     }
 
     #about en-segmented-control::part(options) {
       background: transparent;
       border: none;
-      padding: 0.3rem 0.15rem;
-      gap: 0.5rem;
+      padding: 0.25rem 0;
+      gap: 0.45rem;
       overflow: visible;
     }
 
@@ -270,30 +283,20 @@ export class WjPortfolioApp extends LitElement {
       letter-spacing: 0.03em;
       text-transform: uppercase;
       transition:
-        background-color 150ms ease,
-        color 150ms ease,
-        border-color 150ms ease;
+        background-color 150ms var(--wj-ease-out, ease-out),
+        color 150ms var(--wj-ease-out, ease-out),
+        border-color 150ms var(--wj-ease-out, ease-out),
+        transform 120ms var(--wj-ease-out, ease-out);
     }
 
-    @media (prefers-reduced-motion: no-preference) {
-      #about en-segmented-control::part(option) {
-        transition:
-          background-color 150ms ease,
-          color 150ms ease,
-          border-color 150ms ease,
-          rotate 180ms cubic-bezier(0.2, 0.8, 0.2, 1),
-          scale 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
-      }
+    #about en-segmented-control::part(option):active {
+      transform: scale(0.97);
     }
 
     #about en-segmented-control::part(option-selected) {
       background: var(--en-color-action);
       color: var(--en-color-on-action);
       border-bottom-color: var(--en-color-action);
-      rotate: -3deg;
-      scale: 1.05;
-      z-index: 1;
-      box-shadow: 3px 3px 0 var(--en-color-text);
     }
 
     main {
@@ -374,7 +377,9 @@ export class WjPortfolioApp extends LitElement {
     }
 
     .dots-motion-btn {
+      position: relative;
       appearance: none;
+      min-inline-size: 6.75rem;
       background: var(--en-color-canvas);
       border: 1px solid var(--en-color-boundary);
       color: var(--en-color-text-muted);
@@ -383,8 +388,22 @@ export class WjPortfolioApp extends LitElement {
       font-weight: 600;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      padding: 0.2rem 0.5rem;
+      padding: 0.25rem 0.5rem;
       cursor: pointer;
+      transition:
+        color 140ms var(--wj-ease-out, ease-out),
+        border-color 140ms var(--wj-ease-out, ease-out),
+        transform 120ms var(--wj-ease-out, ease-out);
+    }
+
+    .dots-motion-btn::before {
+      content: '';
+      position: absolute;
+      inset: -10px;
+    }
+
+    .dots-motion-btn:active {
+      transform: scale(0.96);
     }
 
     .dots-motion-btn:focus-visible {
@@ -392,7 +411,7 @@ export class WjPortfolioApp extends LitElement {
       outline-offset: 2px;
     }
 
-    @media (hover: hover) {
+    @media (hover: hover) and (pointer: fine) {
       .dots-motion-btn:hover {
         color: var(--en-color-text);
         border-color: var(--en-color-text);
@@ -416,6 +435,7 @@ export class WjPortfolioApp extends LitElement {
       line-height: 0.82;
       letter-spacing: -0.03em;
       text-transform: uppercase;
+      text-wrap: balance;
       color: var(--en-color-text);
       pointer-events: auto;
     }
@@ -438,6 +458,12 @@ export class WjPortfolioApp extends LitElement {
       inset: 0;
       pointer-events: none;
       z-index: 0;
+      opacity: 0;
+      transition: opacity 240ms var(--wj-ease-out, ease-out);
+    }
+
+    .unity-dots[data-ready='true'] {
+      opacity: 1;
     }
 
     .unity-dot {
@@ -495,11 +521,11 @@ export class WjPortfolioApp extends LitElement {
       transform-origin: center;
       text-align: center;
       margin: 0 auto;
-      font-family: 'Syne', var(--en-font-heading-large-family);
+      font-family: var(--en-font-heading-large-family);
       font-weight: 800;
-      font-size: clamp(1.75rem, 4vw, 3rem);
-      line-height: 0.96;
-      letter-spacing: -0.03em;
+      font-size: clamp(2.25rem, 5vw, 3.75rem);
+      line-height: 0.9;
+      letter-spacing: 0.02em;
       text-transform: uppercase;
       color: var(--en-color-text);
     }
@@ -514,6 +540,7 @@ export class WjPortfolioApp extends LitElement {
       margin: 0;
       font-size: 1rem;
       line-height: 1.55;
+      text-wrap: pretty;
       color: var(--en-color-text-muted);
     }
 
@@ -521,6 +548,66 @@ export class WjPortfolioApp extends LitElement {
       display: flex;
       flex-wrap: wrap;
       gap: 0.75rem;
+    }
+
+    .cta-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      min-height: 2.5rem;
+      padding: 0.5rem 1rem;
+      font-family: var(--en-font-ui-family, inherit);
+      font-size: 0.9375rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid var(--en-color-line);
+      background: var(--en-color-surface);
+      color: var(--en-color-text);
+      transition:
+        background-color 140ms var(--wj-ease-out, ease-out),
+        color 140ms var(--wj-ease-out, ease-out),
+        border-color 140ms var(--wj-ease-out, ease-out),
+        transform 120ms var(--wj-ease-out, ease-out);
+    }
+
+    .cta-link[data-variant='primary'] {
+      background: var(--en-color-action);
+      border-color: var(--en-color-action);
+      color: var(--en-color-on-action);
+    }
+
+    .cta-link[data-size='small'] {
+      min-height: 2.125rem;
+      padding: 0.35rem 0.75rem;
+      font-size: 0.8125rem;
+    }
+
+    .cta-link:active {
+      transform: scale(0.97);
+    }
+
+    .cta-link:focus-visible {
+      outline: 2px solid var(--en-color-focus);
+      outline-offset: 2px;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .cta-link:hover {
+        border-color: var(--en-color-text);
+        background: var(--en-color-surface-subtle);
+      }
+
+      .cta-link[data-variant='primary']:hover {
+        background: var(--en-color-action);
+        filter: brightness(1.06);
+      }
+    }
+
+    .inline-icon-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
     }
 
     /* Section Headers — Zero Eyebrows, Bold Condensed Poster Rules */
@@ -535,21 +622,6 @@ export class WjPortfolioApp extends LitElement {
       border-bottom: 2px solid var(--en-color-text);
     }
 
-    .heading-lockup {
-      display: flex;
-      align-items: baseline;
-      gap: 0.75rem;
-    }
-
-    .side-index {
-      font-family: var(--en-font-heading-medium-family);
-      font-weight: 800;
-      font-size: clamp(1.5rem, 3vw, 2.25rem);
-      line-height: 1;
-      color: var(--en-color-action);
-      font-variant-numeric: tabular-nums;
-    }
-
     h2 {
       margin: 0;
       font-family: var(--en-font-heading-medium-family);
@@ -558,6 +630,7 @@ export class WjPortfolioApp extends LitElement {
       line-height: 0.92;
       letter-spacing: -0.02em;
       text-transform: uppercase;
+      text-wrap: balance;
       color: var(--en-color-text);
     }
 
@@ -859,38 +932,10 @@ export class WjPortfolioApp extends LitElement {
       gap: var(--en-space-4, 1rem);
     }
 
-    .drawer-meta {
-      margin: 0;
-      font-family: var(--en-font-code-family, ui-monospace, monospace);
-      font-size: 0.8125rem;
-      color: var(--en-color-text-muted);
-    }
-
-    .drawer-heading {
-      margin: 0 0 0.35rem;
-      font-family: var(--en-font-heading-small-family);
-      font-size: 1.0625rem;
-      text-transform: uppercase;
-      color: var(--en-color-action-text);
-    }
-
     .drawer-prose {
       margin: 0;
       line-height: 1.6;
-    }
-
-    .track-list {
-      margin: 0;
-      padding-inline-start: 1.35rem;
-      display: grid;
-      gap: 0.35rem;
-      font-variant-numeric: tabular-nums;
-    }
-
-    .drawer-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: var(--en-space-3, 0.75rem);
+      text-wrap: pretty;
     }
 
     form.contact-form {
@@ -906,13 +951,41 @@ export class WjPortfolioApp extends LitElement {
       this.requestUpdate();
     });
     if (typeof window !== 'undefined') {
+      this.colorSchemeQuery = window.matchMedia('(prefers-color-scheme: dark)');
+      this.systemPrefersDark = this.colorSchemeQuery.matches;
+      this.colorSchemeListener = (event: MediaQueryListEvent) => {
+        this.systemPrefersDark = event.matches;
+        this.syncThemeColorMeta();
+        this.requestUpdate();
+      };
+      this.colorSchemeQuery.addEventListener('change', this.colorSchemeListener);
+
       this.syncInitialAppearance();
+      this.hydrateUrlState();
+
       this.storageListener = (event: StorageEvent) => {
-        if (event.key === STORAGE_KEY) {
+        if (event.key === STORAGE_KEY || event.key === MOOD_STORAGE_KEY) {
           this.syncInitialAppearance();
         }
       };
       window.addEventListener('storage', this.storageListener);
+
+      this.globalKeydownListener = (event: KeyboardEvent) => {
+        if (event.code !== 'Space' || event.metaKey || event.ctrlKey || event.altKey) return;
+        if (!this.audio.snapshot.get().activeTrack) return;
+        const path = event.composedPath();
+        const inInteractive = path.some(
+          (node) =>
+            node instanceof HTMLElement &&
+            /^(INPUT|TEXTAREA|SELECT|BUTTON|A|EN-BUTTON|EN-LINK|EN-TEXT-FIELD|EN-TEXTAREA|EN-SLIDER|EN-SEGMENTED-ITEM)$/.test(
+              node.tagName,
+            ),
+        );
+        if (inInteractive) return;
+        event.preventDefault();
+        void this.audio.togglePlayPause();
+      };
+      window.addEventListener('keydown', this.globalKeydownListener);
     }
   }
 
@@ -927,6 +1000,7 @@ export class WjPortfolioApp extends LitElement {
     );
     if (posterUpper && dots.length > 0) {
       this.unityDots.attach(posterUpper, dots, obstacles);
+      this.dotsReady = true;
       if (typeof document !== 'undefined' && document.fonts?.ready) {
         void document.fonts.ready.then(() => {
           this.unityDots.measure(false);
@@ -941,15 +1015,86 @@ export class WjPortfolioApp extends LitElement {
     this.unsubscribeAudio?.();
     this.unsubscribeAudio = null;
     this.audio.dispose();
+    if (this.colorSchemeQuery && this.colorSchemeListener) {
+      this.colorSchemeQuery.removeEventListener('change', this.colorSchemeListener);
+      this.colorSchemeQuery = null;
+      this.colorSchemeListener = null;
+    }
     if (typeof window !== 'undefined' && this.storageListener) {
       window.removeEventListener('storage', this.storageListener);
       this.storageListener = null;
+    }
+    if (typeof window !== 'undefined' && this.globalKeydownListener) {
+      window.removeEventListener('keydown', this.globalKeydownListener);
+      this.globalKeydownListener = null;
     }
   }
 
   private toggleDotsMotion(): void {
     this.dotsPaused = !this.dotsPaused;
     this.unityDots.setPaused(this.dotsPaused);
+  }
+
+  private syncThemeColorMeta(): void {
+    if (typeof document === 'undefined' || typeof window === 'undefined') return;
+    const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (!meta) return;
+    const canvas = window
+      .getComputedStyle(document.documentElement)
+      .getPropertyValue('--en-color-canvas')
+      .trim();
+    if (canvas) {
+      meta.content = canvas;
+    }
+  }
+
+  private hydrateUrlState(): void {
+    if (typeof window === 'undefined') return;
+    const params = new URLSearchParams(window.location.search);
+    const workId = params.get('work');
+    if (workId && this.store.filteredWorks.get().some((w) => w.id === workId)) {
+      this.store.selectedWorkId.set(workId);
+    }
+    const mute = params.get('mute') as MuteId | null;
+    if (mute && ['open-bell', 'harmon', 'plunger', 'cd-r', 'chicago-stinger'].includes(mute)) {
+      this.store.muteId.set(mute);
+    }
+    const pedal = params.get('pedal') as PedalId | null;
+    if (pedal && ['bypass', 'boss-me-50', 'particle-1'].includes(pedal)) {
+      this.store.pedalId.set(pedal);
+    }
+    const pos = Number(params.get('pos'));
+    if (Number.isInteger(pos) && pos >= 1 && pos <= 7) {
+      this.store.slidePosition.set(pos);
+    }
+  }
+
+  private syncUrlState(): void {
+    if (typeof window === 'undefined') return;
+    try {
+      const url = new URL(window.location.href);
+      const selected = this.store.selectedWork.get();
+      if (selected && selected.id !== this.store.filteredWorks.get()[0]?.id) {
+        url.searchParams.set('work', selected.id);
+      } else {
+        url.searchParams.delete('work');
+      }
+      const mute = this.store.muteId.get();
+      if (mute !== 'open-bell') url.searchParams.set('mute', mute);
+      else url.searchParams.delete('mute');
+
+      const pedal = this.store.pedalId.get();
+      if (pedal !== 'bypass') url.searchParams.set('pedal', pedal);
+      else url.searchParams.delete('pedal');
+
+      const pos = this.store.slidePosition.get();
+      if (pos !== 1) url.searchParams.set('pos', String(pos));
+      else url.searchParams.delete('pos');
+
+      window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+    } catch {
+      // Ignore restricted history contexts.
+    }
   }
 
   private syncInitialAppearance(): void {
@@ -967,7 +1112,13 @@ export class WjPortfolioApp extends LitElement {
     this.store.appearance.set(next);
     this.applyDocumentAppearance(next);
 
-    const matchedMood = MOOD_OPTIONS.find((m) => m.id === storedMood);
+    const prePaintMood =
+      typeof document !== 'undefined'
+        ? document.documentElement.getAttribute('data-wj-mood')
+        : null;
+    const matchedMood =
+      MOOD_OPTIONS.find((m) => m.id === storedMood) ??
+      MOOD_OPTIONS.find((m) => m.id === prePaintMood);
     const chosenMood: MoodId = matchedMood
       ? matchedMood.id
       : MOOD_OPTIONS[Math.floor(Math.random() * MOOD_OPTIONS.length)].id;
@@ -984,12 +1135,15 @@ export class WjPortfolioApp extends LitElement {
     if (meta) {
       meta.content = mode === 'auto' ? 'light dark' : mode;
     }
+    requestAnimationFrame(() => this.syncThemeColorMeta());
   }
 
   private applyDocumentMood(moodId: MoodId): void {
     if (typeof document === 'undefined') return;
     const option = MOOD_OPTIONS.find((m) => m.id === moodId) ?? MOOD_OPTIONS[0];
     document.documentElement.setAttribute('data-en-theme', option.themeName);
+    document.documentElement.setAttribute('data-wj-mood', option.id);
+    requestAnimationFrame(() => this.syncThemeColorMeta());
   }
 
   private handleSelectMood(moodId: MoodId): void {
@@ -1057,6 +1211,7 @@ export class WjPortfolioApp extends LitElement {
       this.store.slidePosition.get(),
       this.buildSynthSubtitle(),
     );
+    this.syncUrlState();
     this.requestUpdate();
   }
 
@@ -1068,12 +1223,14 @@ export class WjPortfolioApp extends LitElement {
       this.store.slidePosition.get(),
       this.buildSynthSubtitle(),
     );
+    this.syncUrlState();
     this.requestUpdate();
   }
 
   private handleSlideChange(event: CustomEvent<{ position: number }>): void {
     this.store.slidePosition.set(event.detail.position);
     this.audio.updateSynthSlide(event.detail.position, this.buildSynthSubtitle());
+    this.syncUrlState();
     this.requestUpdate();
   }
 
@@ -1119,6 +1276,7 @@ export class WjPortfolioApp extends LitElement {
 
   private handleSelectWork(event: CustomEvent<{ workId: string }>): void {
     this.store.selectedWorkId.set(event.detail.workId);
+    this.syncUrlState();
     this.requestUpdate();
   }
 
@@ -1211,11 +1369,17 @@ export class WjPortfolioApp extends LitElement {
   }
 
   private handleAnchorClick(event: Event, id: string): void {
+    if (
+      event instanceof MouseEvent &&
+      (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0)
+    ) {
+      return;
+    }
     event.preventDefault();
     this.scrollToSection(id);
     if (typeof window !== 'undefined') {
       try {
-        window.history.replaceState(null, '', `#${id}`);
+        window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#${id}`);
       } catch {
         // Ignore history restrictions.
       }
@@ -1371,6 +1535,7 @@ export class WjPortfolioApp extends LitElement {
           <div class="poster-upper">
             <div
               class="unity-dots"
+              data-ready=${this.dotsReady ? 'true' : 'false'}
               data-playing=${audioSnap.isPlaying ? 'true' : 'false'}
               data-paused=${this.dotsPaused ? 'true' : 'false'}
               aria-hidden="true"
@@ -1426,12 +1591,20 @@ export class WjPortfolioApp extends LitElement {
                 effects pedals, written scores, and unrepeatable Brooklyn ensemble improvisation.
               </p>
               <div class="hero-actions">
-                <en-button variant="primary" @click=${() => this.scrollToSection('listen')}>
+                <a
+                  class="cta-link cta-link-primary"
+                  href="#listen"
+                  @click=${(e: Event) => this.handleAnchorClick(e, 'listen')}
+                >
                   Spin Recordings
-                </en-button>
-                <en-button variant="secondary" @click=${() => this.scrollToSection('bench')}>
+                </a>
+                <a
+                  class="cta-link cta-link-secondary"
+                  href="#bench"
+                  @click=${(e: Event) => this.handleAnchorClick(e, 'bench')}
+                >
                   Try the Mute Bench
-                </en-button>
+                </a>
               </div>
             </div>
           </div>
@@ -1451,6 +1624,7 @@ export class WjPortfolioApp extends LitElement {
             .synthPlaying=${synthPlaying}
             .synthHeld=${synthHeld}
             .pageTheme=${moodThemeName}
+            .readWaveform=${(buf: Uint8Array<ArrayBuffer>) => this.audio.readSynthWaveform(buf)}
             @wj-mute-change=${this.handleMuteChange}
             @wj-pedal-change=${this.handlePedalChange}
             @wj-slide-change=${this.handleSlideChange}
@@ -1468,10 +1642,7 @@ export class WjPortfolioApp extends LitElement {
             .works=${filteredWorks}
             .selectedWork=${selectedWork}
             .audioSnap=${audioSnap}
-            .colorScheme=${appearance === 'dark' ||
-            (appearance === 'auto' &&
-              typeof window !== 'undefined' &&
-              window.matchMedia('(prefers-color-scheme: dark)').matches)
+            .colorScheme=${appearance === 'dark' || (appearance === 'auto' && this.systemPrefersDark)
               ? 'dark'
               : 'light'}
             @wj-select-work=${this.handleSelectWork}
@@ -1483,9 +1654,13 @@ export class WjPortfolioApp extends LitElement {
         <section id="rig" aria-labelledby="rig-heading">
           <div class="section-head">
             <h2 id="rig-heading">The Hardware</h2>
-            <en-button size="small" variant="secondary" @click=${() => this.scrollToSection('bench')}>
-              Audition on Bench ↑
-            </en-button>
+            <a
+              class="cta-link cta-link-secondary cta-link-sm"
+              href="#bench"
+              @click=${(e: Event) => this.handleAnchorClick(e, 'bench')}
+            >
+              Audition on Bench ${iconArrowUp()}
+            </a>
           </div>
 
           <div class="hardware-grid">
@@ -1596,8 +1771,8 @@ export class WjPortfolioApp extends LitElement {
 
             <article class="notation-col">
               <div class="notation-head">
-                <span class="notation-kicker">Custom Notation · 2009 · Brooklyn</span>
                 <h3>Three Roads Diverged</h3>
+                <span class="notation-kicker">Custom Notation · 2009 · Brooklyn</span>
               </div>
               <p>
                 Premiered during Westbrook’s 2009 solo trombone debut at Freddy’s Backroom in
@@ -1659,7 +1834,7 @@ export class WjPortfolioApp extends LitElement {
                   rel="noopener noreferrer"
                   size="small"
                 >
-                  ${link.label} ↗
+                  ${link.label} ${iconArrowUpRight()}
                 </en-link>
               `,
             )}
@@ -1690,14 +1865,16 @@ export class WjPortfolioApp extends LitElement {
       >
         ${this.contactSubmitted
           ? html`
-              <div class="drawer-stack">
+              <div class="drawer-stack" aria-live="polite">
                 <en-badge variant="success">Email Ready</en-badge>
                 <p class="drawer-prose">
                   Your mail app should open a pre-filled draft to
                   <strong>${CONTACT_EMAIL}</strong>. If it didn’t open automatically, use the
                   link below.
                 </p>
-                <en-link href=${this.contactMailtoHref}>Open Draft in Mail App ↗</en-link>
+                <en-link href=${this.contactMailtoHref}>
+                  Open Draft in Mail App ${iconArrowUpRight()}
+                </en-link>
               </div>
               <en-button slot="footer" variant="secondary" @click=${this.closeContactDrawer}>
                 Close
@@ -1712,12 +1889,14 @@ export class WjPortfolioApp extends LitElement {
                 <en-text-field
                   label="Your name"
                   name="name"
+                  autocomplete="name"
                   required
                   placeholder="Alex Rivera"
                 ></en-text-field>
                 <en-text-field
                   label="Subject"
                   name="subject"
+                  autocomplete="off"
                   placeholder="Booking / Music Inquiry"
                 ></en-text-field>
                 <en-textarea
@@ -1725,7 +1904,7 @@ export class WjPortfolioApp extends LitElement {
                   name="message"
                   rows="4"
                   required
-                  placeholder="Tell me about the gig, recording session, or project..."
+                  placeholder="Tell me about the gig, recording session, or project…"
                 ></en-textarea>
               </form>
               <en-button slot="footer" variant="secondary" @click=${this.closeContactDrawer}>

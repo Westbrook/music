@@ -97,6 +97,7 @@ test.describe('Westbrook Johnson Blue Note artist portfolio', () => {
 
     // 09 NYSWU Ibeam Trombone Festival 2010 — The Three Roads Band with full personnel
     await linerSheet.getByRole('button', { name: /NYSWU Ibeam Trombone Festival 2010/i }).click();
+    await expect(page).toHaveURL(/\?.*work=three-roads-nyswu-ibeam-2010/);
     await expect(linerSheet.getByText('The Three Roads Band').first()).toBeVisible();
     const personnel = linerSheet.locator('.personnel-bar');
     await expect(personnel).toContainText('Alex Vallejo');
@@ -159,12 +160,12 @@ test.describe('Westbrook Johnson Blue Note artist portfolio', () => {
     const lightResults = await new AxeBuilder({ page }).analyze();
     expect(lightResults.violations).toEqual([]);
 
-    // Switch to Midnight (dark) + Plum mood while popover is open
+    // Switch to Midnight (dark) + Indigo mood while popover is open
     await panel.locator('en-segmented-item', { hasText: 'Midnight' }).click();
     await expect(page.locator('html')).toHaveAttribute('data-en-appearance', 'dark');
     await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute('content', 'dark');
-    await panel.getByRole('button', { name: 'Plum' }).click();
-    await expect(page.locator('html')).toHaveAttribute('data-en-theme', 'blue-note-plum');
+    await panel.getByRole('button', { name: 'Indigo' }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-en-theme', 'blue-note-indigo');
 
     // Verify native light-dismiss closes #appearance-panel when clicking outside
     await page.getByRole('heading', { level: 1 }).click();
