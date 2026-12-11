@@ -738,6 +738,19 @@ export class WjPortfolioApp extends LitElement {
       color: var(--en-color-text);
     }
 
+    .notation-score-plate {
+      background: #ffffff;
+      color: #111214;
+      border: 1px solid var(--en-color-line);
+      padding: 0.65rem 0.75rem 0.5rem;
+      overflow-x: auto;
+    }
+
+    .notation-score-plate music-staff {
+      display: block;
+      width: 100%;
+    }
+
     .notation-diagram {
       margin-top: auto;
       display: grid;
@@ -1592,10 +1605,36 @@ export class WjPortfolioApp extends LitElement {
                 notation system that gives equal weight to written composition and in-the-moment
                 improvisation on every single note.
               </p>
+              <div class="notation-score-plate">
+                <music-staff
+                  notation="three-roads"
+                  label="3 roads"
+                  meter="4/4"
+                  max-measures="2"
+                  data-diagnostics-presentation="errors"
+                  aria-label="Three Roads notation example: chosen reference pitch with written rhythm across higher, same, and lower roads"
+                >
+                  <music-measure>
+                    <music-direction text="Top: higher · mid: same · bottom: lower"></music-direction>
+                    <music-road direction="same" duration="quarter"></music-road>
+                    <music-road direction="higher" duration="eighth"></music-road>
+                    <music-road direction="higher" duration="eighth"></music-road>
+                    <music-road direction="same" duration="quarter"></music-road>
+                    <music-road direction="lower" duration="quarter"></music-road>
+                  </music-measure>
+                  <music-measure end-bar="final">
+                    <music-direction text="Rests keep the reference pitch"></music-direction>
+                    <music-road direction="lower" duration="quarter"></music-road>
+                    <music-rest duration="quarter"></music-rest>
+                    <music-road direction="higher" duration="quarter"></music-road>
+                    <music-road direction="same" duration="quarter"></music-road>
+                  </music-measure>
+                </music-staff>
+              </div>
               <div class="notation-diagram" aria-hidden="true">
-                <span>WRITTEN PITCH<br />&amp; STRUCTURE</span>
-                <span class="diagram-pivot">⇄<br />EQUAL WEIGHT</span>
-                <span>LIVE TIMBRE<br />&amp; CHOICE</span>
+                <span>TOP ROAD<br />ANY HIGHER PITCH</span>
+                <span class="diagram-pivot">MIDDLE ROAD<br />SAME PITCH</span>
+                <span>BOTTOM ROAD<br />ANY LOWER PITCH</span>
               </div>
             </article>
           </div>

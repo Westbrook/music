@@ -23,6 +23,7 @@
     "@en-reve/tokens": "file:vendor/en-reve/en-reve-tokens.tgz",
     "@lit-labs/ssr-client": "^1.1.8",
     "lit": "^3.3.3",
+    "music-notes": "file:vendor/music-notes/music-notes.tgz",
     "signal-polyfill": "^0.2.2",
     "signal-utils": "^0.21.1"
   },

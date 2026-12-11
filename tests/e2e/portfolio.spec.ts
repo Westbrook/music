@@ -117,6 +117,11 @@ test.describe('Westbrook Johnson Blue Note artist portfolio', () => {
     await expect(linerSheet.locator('.typo-plate')).toBeVisible();
     await expect(linerSheet.locator('wj-audio-clip')).toHaveCount(11);
 
+    // Three Roads Diverged: music-staff from Westbrook/music-notes engraves live SVG
+    const musicStaff = page.locator('music-staff[notation="three-roads"]');
+    await expect(musicStaff).toBeVisible();
+    await expect(musicStaff.locator('svg.notation-svg').first()).toBeVisible();
+
     // Booking & Inquiries drawer: footer Send Inquiry builds a mailto:kwjtrio@gmail.com draft
     await page.getByRole('button', { name: 'Send an Inquiry' }).click();
     const drawer = page.locator('en-drawer');
