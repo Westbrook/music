@@ -227,16 +227,19 @@ export const MUSICAL_WORKS: readonly MusicalWork[] = [
     title: 'SOUNDWRDS',
     ensemble: 'Patrick Brennan & Arteidolia Press',
     role: 'Trombone',
-    year: '2026',
+    year: '2026–2027',
     categories: ['ensembles', 'live'],
     formatLabel: 'Ensemble Performance',
     summary:
       'Ensemble interfacing voice, musical sound, political essay, and poetry — performing “The Thing They Cannot Imagine is Us” and Randee Silv’s wordslab “Disarray.”',
     linerNotes:
-      'Presented by Arteidolia Press at DADA in Ridgewood, Queens (June 2 & November 10, 2026), weaving trombone with voice, electronics, bassoon, guitar, and percussion.',
+      'Presented by Arteidolia Press at DADA in Ridgewood, Queens (June 2 & November 10, 2026; February 16, March 16, April 27, & May 11, 2027 at 8pm), weaving trombone with voice, electronics, bassoon, guitar, and percussion.',
     personnel:
       'Westbrook Johnson (trombone) · Patrick Brennan (composition, conducting, sax, voice) · On Ka’a Davis (guitar) · Claire de Brunner (bassoon, voice) · Susan Hwang (voice) · Dafna Naphtali (voice, electronics) · Michael T.A. Thompson (percussion)',
-    links: [{ label: 'SOUNDWRDS at Arteidolia', href: 'https://www.arteidolia.com/soundwrds/' }],
+    links: [
+      { label: 'SOUNDWRDS at Arteidolia', href: 'https://www.arteidolia.com/soundwrds/' },
+      { label: 'DADA (dadabar.nyc)', href: 'https://www.dadabar.nyc/' },
+    ],
   },
   {
     id: 'transparency-kestra',
