@@ -23,6 +23,7 @@ import {
   type PortfolioStore,
 } from './state/portfolio-state.js';
 import { UnityDotsController } from './motion/unity-dots-controller.js';
+import { registerPortfolioWebMcpTools } from './webmcp/portfolio-tools.js';
 
 const STORAGE_KEY = 'color-scheme';
 const MOOD_STORAGE_KEY = 'wj-mood';
@@ -33,6 +34,7 @@ export class WjPortfolioApp extends LitElement {
   private readonly audio: CentralAudioManager = createAudioManager();
   private readonly unityDots = new UnityDotsController();
   private unsubscribeAudio: (() => void) | null = null;
+  private unregisterWebMcp: (() => void) | null = null;
   private storageListener: ((e: StorageEvent) => void) | null = null;
   private contactSubmitted = false;
   private contactMailtoHref = '';
@@ -979,6 +981,7 @@ export class WjPortfolioApp extends LitElement {
         }
       };
       window.addEventListener('storage', this.storageListener);
+      this.unregisterWebMcp = registerPortfolioWebMcpTools();
     }
   }
 
@@ -1004,6 +1007,8 @@ export class WjPortfolioApp extends LitElement {
   override disconnectedCallback(): void {
     super.disconnectedCallback();
     this.unityDots.detach();
+    this.unregisterWebMcp?.();
+    this.unregisterWebMcp = null;
     this.unsubscribeAudio?.();
     this.unsubscribeAudio = null;
     this.audio.dispose();
