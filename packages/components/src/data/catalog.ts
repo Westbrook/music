@@ -73,6 +73,17 @@ export interface MusicalWork {
   readonly audioClips?: readonly AudioClipRef[];
 }
 
+export interface UpcomingShow {
+  readonly id: string;
+  readonly date: string;
+  readonly time: string;
+  readonly project: string;
+  readonly venue: string;
+  readonly location: string;
+  readonly href: string;
+  readonly note?: string;
+}
+
 export const ARTIST_BIO_FULL =
   'Westbrook Johnson deconstructs the sound of the trombone using an array of traditional and improvised mutes or guitar effects pedals. He takes the sound apart, tone by tone, revealing its rawest elements before piecing it back together, whether through his own compositions, which sit at the intersection of written and improvised music, or as a member of improvising ensembles led by artists such as Patrick Brennan and the late Karl Berger. Originally from Texas, Westbrook made his way to Brooklyn in 2006, by way of Vermont and Bennington College. Since then, he has continued to explore the boundaries of sonic creation through the trombone and the role of technology in shaping unique, unrepeatable musical experiences.';
 
@@ -218,6 +229,49 @@ export const PEDAL_SPECS: readonly PedalSpec[] = [
 ];
 
 const SHFL_BASE = 'https://kwjtrio.com/music/Live%20at%20Super%20Happy%20Fun%20Land';
+
+export const UPCOMING_SHOWS: readonly UpcomingShow[] = [
+  {
+    id: 'soundwrds-2027-02-16',
+    date: 'Feb 16, 2027',
+    time: '8:00 PM',
+    project: 'SOUNDWRDS',
+    venue: 'DADA',
+    location: 'Ridgewood, Queens',
+    href: 'https://www.dadabar.nyc/',
+    note: 'Patrick Brennan & Arteidolia Press',
+  },
+  {
+    id: 'soundwrds-2027-03-16',
+    date: 'Mar 16, 2027',
+    time: '8:00 PM',
+    project: 'SOUNDWRDS',
+    venue: 'DADA',
+    location: 'Ridgewood, Queens',
+    href: 'https://www.dadabar.nyc/',
+    note: 'Patrick Brennan & Arteidolia Press',
+  },
+  {
+    id: 'soundwrds-2027-04-27',
+    date: 'Apr 27, 2027',
+    time: '8:00 PM',
+    project: 'SOUNDWRDS',
+    venue: 'DADA',
+    location: 'Ridgewood, Queens',
+    href: 'https://www.dadabar.nyc/',
+    note: 'Patrick Brennan & Arteidolia Press',
+  },
+  {
+    id: 'soundwrds-2027-05-11',
+    date: 'May 11, 2027',
+    time: '8:00 PM',
+    project: 'SOUNDWRDS',
+    venue: 'DADA',
+    location: 'Ridgewood, Queens',
+    href: 'https://www.dadabar.nyc/',
+    note: 'Patrick Brennan & Arteidolia Press',
+  },
+];
 
 // Ordered chronologically (newest to oldest)
 export const MUSICAL_WORKS: readonly MusicalWork[] = [

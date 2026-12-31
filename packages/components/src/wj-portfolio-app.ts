@@ -5,6 +5,7 @@ import {
   BIO_SIGNAL_BLOCKS,
   HARDWARE_RIG,
   MUSIC_EXTERNAL_LINKS,
+  UPCOMING_SHOWS,
   type AudioClipRef,
   type MuteId,
   type PedalId,
@@ -533,6 +534,84 @@ export class WjPortfolioApp extends LitElement {
       margin-bottom: var(--en-space-5, 1.25rem);
       padding-bottom: 0.65rem;
       border-bottom: 2px solid var(--en-color-text);
+    }
+
+    .shows-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      border-top: 1px solid var(--en-color-line);
+    }
+
+    .show-row {
+      display: grid;
+      grid-template-columns: minmax(9.5rem, 12rem) minmax(0, 1fr) auto;
+      align-items: baseline;
+      gap: 0.35rem 1.25rem;
+      padding-block: 0.9rem;
+      border-bottom: 1px solid var(--en-color-line);
+    }
+
+    .show-date {
+      font-family: var(--en-font-heading-small-family);
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: 0.02em;
+      text-transform: uppercase;
+      color: var(--en-color-text);
+    }
+
+    .show-time {
+      display: block;
+      font-family: inherit;
+      font-weight: 500;
+      font-size: 0.875rem;
+      letter-spacing: 0;
+      text-transform: none;
+      color: var(--en-color-muted, var(--en-color-text));
+    }
+
+    .show-details {
+      display: grid;
+      gap: 0.15rem;
+      min-width: 0;
+    }
+
+    .show-project {
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--en-color-text);
+    }
+
+    .show-note {
+      font-size: 0.875rem;
+      color: var(--en-color-muted, var(--en-color-text));
+    }
+
+    .show-venue {
+      text-align: end;
+      display: grid;
+      gap: 0.15rem;
+      justify-items: end;
+      font-size: 0.9375rem;
+    }
+
+    .show-location {
+      font-size: 0.8125rem;
+      color: var(--en-color-muted, var(--en-color-text));
+    }
+
+    @media (max-width: 640px) {
+      .show-row {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.25rem;
+      }
+
+      .show-venue {
+        text-align: start;
+        justify-items: start;
+      }
     }
 
     .heading-lockup {
@@ -1254,6 +1333,13 @@ export class WjPortfolioApp extends LitElement {
 
           <nav class="nav-links" aria-label="Primary">
             <en-link
+              href="#shows"
+              size="small"
+              @click=${(e: Event) => this.handleAnchorClick(e, 'shows')}
+            >
+              Shows
+            </en-link>
+            <en-link
               href="#bench"
               size="small"
               @click=${(e: Event) => this.handleAnchorClick(e, 'bench')}
@@ -1422,6 +1508,35 @@ export class WjPortfolioApp extends LitElement {
               </div>
             </div>
           </div>
+        </section>
+
+        <section id="shows" aria-labelledby="shows-heading">
+          <div class="section-head">
+            <h2 id="shows-heading">Upcoming Shows</h2>
+          </div>
+
+          <ul class="shows-list" aria-label="Upcoming performances">
+            ${UPCOMING_SHOWS.map(
+              (show) => html`
+                <li class="show-row">
+                  <div class="show-date">
+                    ${show.date}
+                    <span class="show-time">${show.time}</span>
+                  </div>
+                  <div class="show-details">
+                    <span class="show-project">${show.project}</span>
+                    ${show.note ? html`<span class="show-note">${show.note}</span>` : ''}
+                  </div>
+                  <div class="show-venue">
+                    <en-link href=${show.href} target="_blank" rel="noopener noreferrer">
+                      ${show.venue}
+                    </en-link>
+                    <span class="show-location">${show.location}</span>
+                  </div>
+                </li>
+              `,
+            )}
+          </ul>
         </section>
 
         <section id="bench" aria-labelledby="bench-heading">
